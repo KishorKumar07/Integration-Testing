@@ -1,0 +1,684 @@
+{
+  "collection": {
+    "item": [
+      {
+        "id": "544354e7-73df-419d-b38a-871aa1cb7525",
+        "name": "List Products (Public)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "products"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [
+              {
+                "key": "category",
+                "value": "electronics"
+              },
+              {
+                "key": "minPrice",
+                "value": "50"
+              },
+              {
+                "key": "maxPrice",
+                "value": "200"
+              },
+              {
+                "key": "sortBy",
+                "value": "price"
+              },
+              {
+                "key": "order",
+                "value": "asc"
+              },
+              {
+                "key": "page",
+                "value": "1"
+              },
+              {
+                "key": "limit",
+                "value": "5"
+              }
+            ],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": []
+      },
+      {
+        "id": "f1003743-d1d2-406c-9f2c-18df87e5190a",
+        "name": "Create Order (Customer)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "orders"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{accessToken}}"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"items\": [\n    { \"product\": \"{{productId}}\", \"quantity\": 2 }\n  ]\n}"
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "795f0cea-eedd-4bb5-9a28-dfd6a6dc1170",
+              "type": "text/javascript",
+              "exec": [
+                "const json = pm.response.json();",
+                "if (json.order && json.order._id) pm.collectionVariables.set('orderId', json.order._id);"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "cce470bd-494d-41fe-bce4-81bb7c5b0483",
+        "name": "My Orders (Customer)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "orders",
+              "me"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{accessToken}}"
+            }
+          ],
+          "method": "GET"
+        },
+        "response": [],
+        "event": []
+      },
+      {
+        "id": "db6c9aeb-5208-4f8b-9b9f-02b8c8551df8",
+        "name": "List Orders (Admin)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "orders"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{adminAccessToken}}"
+            }
+          ],
+          "method": "GET"
+        },
+        "response": [],
+        "event": []
+      },
+      {
+        "id": "338e72b0-75a4-4928-bc4a-94a5308514b6",
+        "name": "Update Order Status (Admin)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "orders",
+              "{{orderId}}",
+              "status"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{adminAccessToken}}"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "PATCH",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"status\": \"shipped\"\n}"
+          }
+        },
+        "response": [],
+        "event": []
+      }
+    ],
+    "event": [
+      {
+        "listen": "prerequest",
+        "script": {
+          "id": "2d028817-91de-40a1-bf33-e8bcf961f4e6",
+          "type": "text/javascript",
+          "exec": [
+            "// Collection-level test script for order module",
+            "// Generated automatically for integration testing",
+            "",
+            "pm.test(\"Module order - Collection Status\", function () {",
+            "    console.log(\"Starting order module execution\");",
+            "    console.log(\"Requests in this module: 5\");",
+            "    console.log(\"Dependencies: \");",
+            "});",
+            "",
+            "pm.test(\"Environment Variables Check\", function () {",
+            "    // Check if required environment variables are set",
+            "    const requiredVars = [\"base_url\"];  // Add more as needed",
+            "    ",
+            "    requiredVars.forEach(varName => {",
+            "        const value = pm.environment.get(varName);",
+            "        pm.expect(value).to.not.be.undefined;",
+            "        console.log(`✓ ${varName}: ${value}`);",
+            "    });",
+            "});",
+            "",
+            "// Set collection start time",
+            "pm.globals.set(\"order_start_time\", new Date().getTime());"
+          ],
+          "_lastExecutionId": "2982d4da-3ae0-4dcf-836a-0a065537eb22"
+        }
+      }
+    ],
+    "variable": [
+      {
+        "type": "any",
+        "value": "http://localhost:4000",
+        "key": "baseUrl"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "accessToken"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "refreshToken"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "adminAccessToken"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "productId"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "orderId"
+      },
+      {
+        "type": "any",
+        "value": "Jane Doe",
+        "key": "customerName"
+      },
+      {
+        "type": "any",
+        "value": "jane.customer@example.com",
+        "key": "customerEmail"
+      },
+      {
+        "type": "any",
+        "value": "Password123!",
+        "key": "customerPassword"
+      },
+      {
+        "type": "any",
+        "value": "admin@example.com",
+        "key": "adminEmail"
+      },
+      {
+        "type": "any",
+        "value": "AdminPass123!",
+        "key": "adminPassword"
+      }
+    ],
+    "info": {
+      "_postman_id": "76ea89bb-88f6-427d-bcc5-851b4c239c99",
+      "name": "E-Commerce API - order",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+      "description": {
+        "content": "Module for order related functionality",
+        "type": "text/plain"
+      }
+    }
+  },
+  "environment": {
+    "id": "9de5c7eb-7a08-44cc-9d81-33ec4915daa8-environment",
+    "name": "Integration Test Environment - 9de5c7eb-7a08-44cc-9d81-33ec4915daa8",
+    "values": [
+      {
+        "type": "any",
+        "value": "https://api.example.com",
+        "key": "base_url"
+      },
+      {
+        "type": "any",
+        "value": "9de5c7eb-7a08-44cc-9d81-33ec4915daa8",
+        "key": "session_id"
+      },
+      {
+        "type": "any",
+        "value": "2025-10-17T07:13:54.455042",
+        "key": "timestamp"
+      }
+    ]
+  },
+  "globals": {
+    "id": "1eb1aaef-8985-4b5f-b47f-65c86cdac676",
+    "values": [
+      {
+        "type": "any",
+        "value": 1760665437037,
+        "key": "order_start_time"
+      }
+    ]
+  },
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 1,
+        "pending": 0,
+        "failed": 1
+      },
+      "tests": {
+        "total": 0,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 2,
+        "pending": 0,
+        "failed": 0
+      },
+      "testScripts": {
+        "total": 0,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "timings": {
+      "responseAverage": 0,
+      "responseMin": 0,
+      "responseMax": 0,
+      "responseSd": 0,
+      "dnsAverage": 0,
+      "dnsMin": 0,
+      "dnsMax": 0,
+      "dnsSd": 0,
+      "firstByteAverage": 0,
+      "firstByteMin": 0,
+      "firstByteMax": 0,
+      "firstByteSd": 0,
+      "started": 1760665437004,
+      "completed": 1760665437101
+    },
+    "executions": [
+      {
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 5,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "6d1d6b28-bc7f-4404-8aed-60b1f231fd52",
+          "httpRequestId": "954e0db9-4ef2-4c7d-9315-0da7c36e8c72"
+        },
+        "item": {
+          "id": "544354e7-73df-419d-b38a-871aa1cb7525",
+          "name": "List Products (Public)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "products"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "electronics"
+                },
+                {
+                  "key": "minPrice",
+                  "value": "50"
+                },
+                {
+                  "key": "maxPrice",
+                  "value": "200"
+                },
+                {
+                  "key": "sortBy",
+                  "value": "price"
+                },
+                {
+                  "key": "order",
+                  "value": "asc"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": []
+        },
+        "assertions": [
+          {
+            "assertion": "Module order - Collection Status",
+            "skipped": false
+          },
+          {
+            "assertion": "Environment Variables Check",
+            "skipped": false
+          }
+        ],
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "4000",
+            "path": [
+              "api",
+              "products"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [
+              {
+                "key": "category",
+                "value": "electronics"
+              },
+              {
+                "key": "minPrice",
+                "value": "50"
+              },
+              {
+                "key": "maxPrice",
+                "value": "200"
+              },
+              {
+                "key": "sortBy",
+                "value": "price"
+              },
+              {
+                "key": "order",
+                "value": "asc"
+              },
+              {
+                "key": "page",
+                "value": "1"
+              },
+              {
+                "key": "limit",
+                "value": "5"
+              }
+            ],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "d608ad96-fedb-465c-a8cd-11dc4728a3c6",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:4000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "id": "544354e7-73df-419d-b38a-871aa1cb7525",
+        "requestError": {
+          "errno": -4078,
+          "code": "ECONNREFUSED",
+          "syscall": "connect",
+          "address": "127.0.0.1",
+          "port": 4000
+        }
+      }
+    ],
+    "transfers": {
+      "responseTotal": 0
+    },
+    "failures": [
+      {
+        "error": {
+          "errno": -4078,
+          "code": "ECONNREFUSED",
+          "syscall": "connect",
+          "address": "127.0.0.1",
+          "port": 4000,
+          "name": "Error",
+          "message": "connect ECONNREFUSED 127.0.0.1:4000",
+          "stack": "Error: connect ECONNREFUSED 127.0.0.1:4000\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1606:16)",
+          "checksum": "de7fc8a0d16a57e85f5dad383eefb587",
+          "id": "846a4a30-56df-4cd0-9994-d89da7c60e6f",
+          "timestamp": 1760665437097,
+          "stacktrace": [
+            {
+              "fileName": "node:net",
+              "lineNumber": 1606,
+              "functionName": "TCPConnectWrap.afterConnect [as oncomplete]",
+              "typeName": "TCPConnectWrap",
+              "methodName": "afterConnect [as oncomplete]",
+              "columnNumber": 16,
+              "native": false
+            }
+          ]
+        },
+        "at": "request",
+        "source": {
+          "id": "544354e7-73df-419d-b38a-871aa1cb7525",
+          "name": "List Products (Public)",
+          "request": {
+            "url": {
+              "protocol": "http",
+              "port": "4000",
+              "path": [
+                "api",
+                "products"
+              ],
+              "host": [
+                "localhost"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "electronics"
+                },
+                {
+                  "key": "minPrice",
+                  "value": "50"
+                },
+                {
+                  "key": "maxPrice",
+                  "value": "200"
+                },
+                {
+                  "key": "sortBy",
+                  "value": "price"
+                },
+                {
+                  "key": "order",
+                  "value": "asc"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "User-Agent",
+                "value": "PostmanRuntime/7.39.1",
+                "system": true
+              },
+              {
+                "key": "Accept",
+                "value": "*/*",
+                "system": true
+              },
+              {
+                "key": "Cache-Control",
+                "value": "no-cache",
+                "system": true
+              },
+              {
+                "key": "Postman-Token",
+                "value": "d608ad96-fedb-465c-a8cd-11dc4728a3c6",
+                "system": true
+              },
+              {
+                "key": "Host",
+                "value": "localhost:4000",
+                "system": true
+              },
+              {
+                "key": "Accept-Encoding",
+                "value": "gzip, deflate, br",
+                "system": true
+              },
+              {
+                "key": "Connection",
+                "value": "keep-alive",
+                "system": true
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": []
+        },
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 5,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "6d1d6b28-bc7f-4404-8aed-60b1f231fd52",
+          "httpRequestId": "954e0db9-4ef2-4c7d-9315-0da7c36e8c72"
+        }
+      }
+    ],
+    "error": null
+  }
+}

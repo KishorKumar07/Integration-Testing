@@ -1,0 +1,2896 @@
+{
+  "collection": {
+    "item": [
+      {
+        "id": "f4d145f6-f1cd-4d31-b30b-4ca6ae91e16f",
+        "name": "Create Product (Admin)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "products"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{adminAccessToken}}"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"title\": \"Acme Wireless Headphones\",\n  \"description\": \"Noise-cancelling over-ear Bluetooth headphones.\",\n  \"price\": 129.99,\n  \"stock\": 50,\n  \"category\": \"electronics\",\n  \"images\": [\"https://picsum.photos/seed/headphones/800/600\"]\n}"
+          },
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "type": "string",
+                "value": "{{accessToken}}",
+                "key": "token"
+              }
+            ]
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "a0e3f7ec-3a26-4ce4-aa2b-333cbebcc53c",
+              "type": "text/javascript",
+              "packages": {},
+              "exec": [
+                "const json = pm.response.json();",
+                "if (json.product && json.product._id) pm.collectionVariables.set('productId', json.product._id);"
+              ],
+              "_lastExecutionId": "0941ca3c-f1e7-4db2-addf-40db0575fe8e"
+            }
+          }
+        ]
+      },
+      {
+        "id": "c7b29fe1-c3cf-4e1b-af63-f439398a26c5",
+        "name": "List Products (Public)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "products"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [
+              {
+                "key": "category",
+                "value": "electronics"
+              },
+              {
+                "key": "minPrice",
+                "value": "50"
+              },
+              {
+                "key": "maxPrice",
+                "value": "200"
+              },
+              {
+                "key": "sortBy",
+                "value": "price"
+              },
+              {
+                "key": "order",
+                "value": "asc"
+              },
+              {
+                "key": "page",
+                "value": "1"
+              },
+              {
+                "key": "limit",
+                "value": "5"
+              }
+            ],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": []
+      },
+      {
+        "id": "8d97594f-0604-4192-9ebe-0c718367d330",
+        "name": "Get Product (Public)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "products",
+              "{{productId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": []
+      },
+      {
+        "id": "3c9b8eed-eb84-4452-bb0c-2248d9cf0c04",
+        "name": "Update Product (Admin)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "products",
+              "{{productId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{adminAccessToken}}"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"price\": 119.99,\n  \"stock\": 45\n}"
+          }
+        },
+        "response": [],
+        "event": []
+      },
+      {
+        "id": "eb585a02-a9c9-434f-a24f-bb17d27c8ee7",
+        "name": "Delete Product (Admin)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "products",
+              "{{productId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{adminAccessToken}}"
+            }
+          ],
+          "method": "DELETE"
+        },
+        "response": [],
+        "event": []
+      }
+    ],
+    "event": [
+      {
+        "listen": "prerequest",
+        "script": {
+          "id": "8b96d064-7bf5-43e8-a467-77d5210b15e2",
+          "type": "text/javascript",
+          "exec": [
+            "// Collection-level test script for product module",
+            "// Generated automatically for integration testing",
+            "",
+            "pm.test(\"Module product - Collection Status\", function () {",
+            "    console.log(\"Starting product module execution\");",
+            "    console.log(\"Requests in this module: 5\");",
+            "    console.log(\"Dependencies: \");",
+            "});",
+            "",
+            "pm.test(\"Environment Variables Check\", function () {",
+            "    // Check if required environment variables are set",
+            "    const requiredVars = [\"base_url\"];  // Add more as needed",
+            "    ",
+            "    requiredVars.forEach(varName => {",
+            "        const value = pm.environment.get(varName);",
+            "        pm.expect(value).to.not.be.undefined;",
+            "        console.log(`✓ ${varName}: ${value}`);",
+            "    });",
+            "});",
+            "",
+            "// Set collection start time",
+            "pm.globals.set(\"product_start_time\", new Date().getTime());"
+          ],
+          "_lastExecutionId": "1d0e3dcf-8f87-4310-83eb-a53cd5a93aa1"
+        }
+      }
+    ],
+    "variable": [
+      {
+        "type": "any",
+        "value": "http://localhost:4000",
+        "key": "baseUrl"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "accessToken"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "refreshToken"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "adminAccessToken"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "productId"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "orderId"
+      },
+      {
+        "type": "any",
+        "value": "Jane Doe",
+        "key": "customerName"
+      },
+      {
+        "type": "any",
+        "value": "jane.customer@example.com",
+        "key": "customerEmail"
+      },
+      {
+        "type": "any",
+        "value": "Password123!",
+        "key": "customerPassword"
+      },
+      {
+        "type": "any",
+        "value": "admin@example.com",
+        "key": "adminEmail"
+      },
+      {
+        "type": "any",
+        "value": "AdminPass123!",
+        "key": "adminPassword"
+      }
+    ],
+    "info": {
+      "_postman_id": "e3e6e71d-c4be-484a-bf4e-7dab06761b1b",
+      "name": "E-Commerce API - product",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+      "description": {
+        "content": "Module for product related functionality",
+        "type": "text/plain"
+      }
+    }
+  },
+  "environment": {
+    "id": "7d2b61eb-77e9-4454-818b-e0f50b0d8955-environment",
+    "name": "Integration Test Environment - 7d2b61eb-77e9-4454-818b-e0f50b0d8955",
+    "values": [
+      {
+        "type": "any",
+        "value": "http://localhost:4000",
+        "key": "baseUrl"
+      },
+      {
+        "type": "any",
+        "value": "http://localhost:4000",
+        "key": "base_url"
+      },
+      {
+        "type": "any",
+        "value": "http://localhost:4000",
+        "key": "api_base_url"
+      },
+      {
+        "type": "any",
+        "value": "localhost:4000",
+        "key": "host"
+      },
+      {
+        "type": "any",
+        "value": "7d2b61eb-77e9-4454-818b-e0f50b0d8955",
+        "key": "session_id"
+      },
+      {
+        "type": "any",
+        "value": "2025-10-17T08:15:02.238178",
+        "key": "timestamp"
+      },
+      {
+        "type": "any",
+        "value": "test@example.com",
+        "key": "test_username"
+      },
+      {
+        "type": "any",
+        "value": "password123",
+        "key": "test_password"
+      }
+    ]
+  },
+  "globals": {
+    "id": "f226732f-cc1f-4582-8785-91163075807e",
+    "values": [
+      {
+        "type": "any",
+        "value": 1760669106187,
+        "key": "product_start_time"
+      }
+    ]
+  },
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 5,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 6,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 5,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 5,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 5,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 10,
+        "pending": 0,
+        "failed": 0
+      },
+      "testScripts": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 5,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "timings": {
+      "responseAverage": 121,
+      "responseMin": 8,
+      "responseMax": 377,
+      "responseSd": 145.33409785731632,
+      "dnsAverage": 16.57589999999982,
+      "dnsMin": 16.57589999999982,
+      "dnsMax": 16.57589999999982,
+      "dnsSd": 0,
+      "firstByteAverage": 103.60997999999981,
+      "firstByteMin": 3.786699999999655,
+      "firstByteMax": 303.64339999999993,
+      "firstByteSd": 121.45228587636225,
+      "started": 1760669105207,
+      "completed": 1760669106257
+    },
+    "executions": [
+      {
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 5,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "82206d92-1f5f-4a1e-9766-16234b0498f2",
+          "httpRequestId": "f92e7488-c347-4fae-8fad-243581c32048"
+        },
+        "item": {
+          "id": "f4d145f6-f1cd-4d31-b30b-4ca6ae91e16f",
+          "name": "Create Product (Admin)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "products"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminAccessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Acme Wireless Headphones\",\n  \"description\": \"Noise-cancelling over-ear Bluetooth headphones.\",\n  \"price\": 129.99,\n  \"stock\": 50,\n  \"category\": \"electronics\",\n  \"images\": [\"https://picsum.photos/seed/headphones/800/600\"]\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "type": "string",
+                  "value": "{{accessToken}}",
+                  "key": "token"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "a0e3f7ec-3a26-4ce4-aa2b-333cbebcc53c",
+                "type": "text/javascript",
+                "packages": {},
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.product && json.product._id) pm.collectionVariables.set('productId', json.product._id);"
+                ],
+                "_lastExecutionId": "0941ca3c-f1e7-4db2-addf-40db0575fe8e"
+              }
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "assertion": "Module product - Collection Status",
+            "skipped": false
+          },
+          {
+            "assertion": "Environment Variables Check",
+            "skipped": false
+          }
+        ],
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "4000",
+            "path": [
+              "api",
+              "products"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer "
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "c4161e82-24f4-4a91-8591-0b16dde181a5",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:4000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "235",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"title\": \"Acme Wireless Headphones\",\n  \"description\": \"Noise-cancelling over-ear Bluetooth headphones.\",\n  \"price\": 129.99,\n  \"stock\": 50,\n  \"category\": \"electronics\",\n  \"images\": [\"https://picsum.photos/seed/headphones/800/600\"]\n}"
+          },
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "type": "string",
+                "value": "",
+                "key": "token"
+              }
+            ]
+          }
+        },
+        "response": {
+          "id": "17d0f0cc-2790-4149-89bc-1c67c3758d2f",
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "http://localhost:5173"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "Access-Control-Allow-Credentials",
+              "value": "true"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "37"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"25-SetIB6wLsPt3Ogr5oCd0XHpTaMw\""
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 17 Oct 2025 02:45:05 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              65,
+              117,
+              116,
+              104,
+              101,
+              110,
+              116,
+              105,
+              99,
+              97,
+              116,
+              105,
+              111,
+              110,
+              32,
+              114,
+              101,
+              113,
+              117,
+              105,
+              114,
+              101,
+              100,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 377,
+          "responseSize": 37
+        },
+        "id": "f4d145f6-f1cd-4d31-b30b-4ca6ae91e16f"
+      },
+      {
+        "cursor": {
+          "ref": "ead22d49-3ce3-4a21-88be-ba3676b6e96a",
+          "length": 5,
+          "cycles": 1,
+          "position": 1,
+          "iteration": 0,
+          "httpRequestId": "d97c5ba8-2cc0-43c1-a765-de81992dbaae"
+        },
+        "item": {
+          "id": "c7b29fe1-c3cf-4e1b-af63-f439398a26c5",
+          "name": "List Products (Public)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "products"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "electronics"
+                },
+                {
+                  "key": "minPrice",
+                  "value": "50"
+                },
+                {
+                  "key": "maxPrice",
+                  "value": "200"
+                },
+                {
+                  "key": "sortBy",
+                  "value": "price"
+                },
+                {
+                  "key": "order",
+                  "value": "asc"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": []
+        },
+        "assertions": [
+          {
+            "assertion": "Module product - Collection Status",
+            "skipped": false
+          },
+          {
+            "assertion": "Environment Variables Check",
+            "skipped": false
+          }
+        ],
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "4000",
+            "path": [
+              "api",
+              "products"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [
+              {
+                "key": "category",
+                "value": "electronics"
+              },
+              {
+                "key": "minPrice",
+                "value": "50"
+              },
+              {
+                "key": "maxPrice",
+                "value": "200"
+              },
+              {
+                "key": "sortBy",
+                "value": "price"
+              },
+              {
+                "key": "order",
+                "value": "asc"
+              },
+              {
+                "key": "page",
+                "value": "1"
+              },
+              {
+                "key": "limit",
+                "value": "5"
+              }
+            ],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "defe7fa7-d0a3-4eda-b34c-0fb2682583df",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:4000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "39cc0792-cf14-41f1-bd91-8b6667cab37c",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "http://localhost:5173"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "Access-Control-Allow-Credentials",
+              "value": "true"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "735"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"2df-8ed2jnBYrYqTxFdJHISdPEXyNDM\""
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 17 Oct 2025 02:45:05 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              116,
+              101,
+              109,
+              115,
+              34,
+              58,
+              91,
+              123,
+              34,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              54,
+              56,
+              102,
+              49,
+              50,
+              102,
+              98,
+              56,
+              98,
+              48,
+              55,
+              102,
+              52,
+              98,
+              52,
+              97,
+              51,
+              53,
+              98,
+              49,
+              51,
+              53,
+              53,
+              48,
+              34,
+              44,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              65,
+              99,
+              109,
+              101,
+              32,
+              87,
+              105,
+              114,
+              101,
+              108,
+              101,
+              115,
+              115,
+              32,
+              72,
+              101,
+              97,
+              100,
+              112,
+              104,
+              111,
+              110,
+              101,
+              115,
+              34,
+              44,
+              34,
+              100,
+              101,
+              115,
+              99,
+              114,
+              105,
+              112,
+              116,
+              105,
+              111,
+              110,
+              34,
+              58,
+              34,
+              78,
+              111,
+              105,
+              115,
+              101,
+              45,
+              99,
+              97,
+              110,
+              99,
+              101,
+              108,
+              108,
+              105,
+              110,
+              103,
+              32,
+              111,
+              118,
+              101,
+              114,
+              45,
+              101,
+              97,
+              114,
+              32,
+              66,
+              108,
+              117,
+              101,
+              116,
+              111,
+              111,
+              116,
+              104,
+              32,
+              104,
+              101,
+              97,
+              100,
+              112,
+              104,
+              111,
+              110,
+              101,
+              115,
+              46,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              99,
+              101,
+              34,
+              58,
+              49,
+              49,
+              57,
+              46,
+              57,
+              57,
+              44,
+              34,
+              115,
+              116,
+              111,
+              99,
+              107,
+              34,
+              58,
+              52,
+              53,
+              44,
+              34,
+              99,
+              97,
+              116,
+              101,
+              103,
+              111,
+              114,
+              121,
+              34,
+              58,
+              34,
+              101,
+              108,
+              101,
+              99,
+              116,
+              114,
+              111,
+              110,
+              105,
+              99,
+              115,
+              34,
+              44,
+              34,
+              105,
+              109,
+              97,
+              103,
+              101,
+              115,
+              34,
+              58,
+              91,
+              34,
+              104,
+              116,
+              116,
+              112,
+              115,
+              58,
+              47,
+              47,
+              112,
+              105,
+              99,
+              115,
+              117,
+              109,
+              46,
+              112,
+              104,
+              111,
+              116,
+              111,
+              115,
+              47,
+              115,
+              101,
+              101,
+              100,
+              47,
+              104,
+              101,
+              97,
+              100,
+              112,
+              104,
+              111,
+              110,
+              101,
+              115,
+              47,
+              56,
+              48,
+              48,
+              47,
+              54,
+              48,
+              48,
+              34,
+              93,
+              44,
+              34,
+              105,
+              115,
+              65,
+              99,
+              116,
+              105,
+              118,
+              101,
+              34,
+              58,
+              116,
+              114,
+              117,
+              101,
+              44,
+              34,
+              99,
+              114,
+              101,
+              97,
+              116,
+              101,
+              100,
+              65,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              53,
+              45,
+              49,
+              48,
+              45,
+              49,
+              54,
+              84,
+              49,
+              55,
+              58,
+              52,
+              55,
+              58,
+              51,
+              54,
+              46,
+              49,
+              56,
+              54,
+              90,
+              34,
+              44,
+              34,
+              117,
+              112,
+              100,
+              97,
+              116,
+              101,
+              100,
+              65,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              53,
+              45,
+              49,
+              48,
+              45,
+              49,
+              54,
+              84,
+              49,
+              55,
+              58,
+              52,
+              56,
+              58,
+              53,
+              51,
+              46,
+              50,
+              54,
+              51,
+              90,
+              34,
+              44,
+              34,
+              95,
+              95,
+              118,
+              34,
+              58,
+              48,
+              125,
+              44,
+              123,
+              34,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              54,
+              56,
+              102,
+              49,
+              51,
+              48,
+              54,
+              55,
+              98,
+              48,
+              55,
+              102,
+              52,
+              98,
+              52,
+              97,
+              51,
+              53,
+              98,
+              49,
+              51,
+              53,
+              53,
+              97,
+              34,
+              44,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              65,
+              99,
+              109,
+              101,
+              32,
+              87,
+              105,
+              114,
+              101,
+              108,
+              101,
+              115,
+              115,
+              32,
+              72,
+              101,
+              97,
+              100,
+              112,
+              104,
+              111,
+              110,
+              101,
+              115,
+              32,
+              45,
+              49,
+              34,
+              44,
+              34,
+              100,
+              101,
+              115,
+              99,
+              114,
+              105,
+              112,
+              116,
+              105,
+              111,
+              110,
+              34,
+              58,
+              34,
+              78,
+              111,
+              105,
+              115,
+              101,
+              45,
+              99,
+              97,
+              110,
+              99,
+              101,
+              108,
+              108,
+              105,
+              110,
+              103,
+              32,
+              111,
+              118,
+              101,
+              114,
+              45,
+              101,
+              97,
+              114,
+              32,
+              66,
+              108,
+              117,
+              101,
+              116,
+              111,
+              111,
+              116,
+              104,
+              32,
+              104,
+              101,
+              97,
+              100,
+              112,
+              104,
+              111,
+              110,
+              101,
+              115,
+              46,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              99,
+              101,
+              34,
+              58,
+              49,
+              50,
+              57,
+              46,
+              57,
+              57,
+              44,
+              34,
+              115,
+              116,
+              111,
+              99,
+              107,
+              34,
+              58,
+              52,
+              56,
+              44,
+              34,
+              99,
+              97,
+              116,
+              101,
+              103,
+              111,
+              114,
+              121,
+              34,
+              58,
+              34,
+              101,
+              108,
+              101,
+              99,
+              116,
+              114,
+              111,
+              110,
+              105,
+              99,
+              115,
+              34,
+              44,
+              34,
+              105,
+              109,
+              97,
+              103,
+              101,
+              115,
+              34,
+              58,
+              91,
+              34,
+              104,
+              116,
+              116,
+              112,
+              115,
+              58,
+              47,
+              47,
+              112,
+              105,
+              99,
+              115,
+              117,
+              109,
+              46,
+              112,
+              104,
+              111,
+              116,
+              111,
+              115,
+              47,
+              115,
+              101,
+              101,
+              100,
+              47,
+              104,
+              101,
+              97,
+              100,
+              112,
+              104,
+              111,
+              110,
+              101,
+              115,
+              47,
+              56,
+              48,
+              48,
+              47,
+              54,
+              48,
+              48,
+              34,
+              93,
+              44,
+              34,
+              105,
+              115,
+              65,
+              99,
+              116,
+              105,
+              118,
+              101,
+              34,
+              58,
+              116,
+              114,
+              117,
+              101,
+              44,
+              34,
+              99,
+              114,
+              101,
+              97,
+              116,
+              101,
+              100,
+              65,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              53,
+              45,
+              49,
+              48,
+              45,
+              49,
+              54,
+              84,
+              49,
+              55,
+              58,
+              53,
+              48,
+              58,
+              51,
+              49,
+              46,
+              53,
+              52,
+              56,
+              90,
+              34,
+              44,
+              34,
+              117,
+              112,
+              100,
+              97,
+              116,
+              101,
+              100,
+              65,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              53,
+              45,
+              49,
+              48,
+              45,
+              49,
+              54,
+              84,
+              49,
+              55,
+              58,
+              53,
+              48,
+              58,
+              51,
+              53,
+              46,
+              52,
+              52,
+              51,
+              90,
+              34,
+              44,
+              34,
+              95,
+              95,
+              118,
+              34,
+              58,
+              48,
+              125,
+              93,
+              44,
+              34,
+              116,
+              111,
+              116,
+              97,
+              108,
+              34,
+              58,
+              50,
+              44,
+              34,
+              112,
+              97,
+              103,
+              101,
+              34,
+              58,
+              49,
+              44,
+              34,
+              112,
+              97,
+              103,
+              101,
+              115,
+              34,
+              58,
+              49,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 190,
+          "responseSize": 735
+        },
+        "id": "c7b29fe1-c3cf-4e1b-af63-f439398a26c5"
+      },
+      {
+        "cursor": {
+          "ref": "2e94992a-46f6-482e-af02-6a66987386e6",
+          "length": 5,
+          "cycles": 1,
+          "position": 2,
+          "iteration": 0,
+          "httpRequestId": "dbf92d30-c851-426d-bf1e-e9090fad1e31"
+        },
+        "item": {
+          "id": "8d97594f-0604-4192-9ebe-0c718367d330",
+          "name": "Get Product (Public)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "products",
+                "{{productId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": []
+        },
+        "assertions": [
+          {
+            "assertion": "Module product - Collection Status",
+            "skipped": false
+          },
+          {
+            "assertion": "Environment Variables Check",
+            "skipped": false
+          }
+        ],
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "4000",
+            "path": [
+              "api",
+              "products",
+              ""
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "b8f0a432-4d3d-4712-b852-4c453306ad7d",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:4000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "93ca4f4b-55c5-4e1a-a630-952d80d02d7f",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "http://localhost:5173"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "Access-Control-Allow-Credentials",
+              "value": "true"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "735"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"2df-GJHRMtf00n3Qz509ivpz7F1EYRU\""
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 17 Oct 2025 02:45:06 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              116,
+              101,
+              109,
+              115,
+              34,
+              58,
+              91,
+              123,
+              34,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              54,
+              56,
+              102,
+              49,
+              51,
+              48,
+              54,
+              55,
+              98,
+              48,
+              55,
+              102,
+              52,
+              98,
+              52,
+              97,
+              51,
+              53,
+              98,
+              49,
+              51,
+              53,
+              53,
+              97,
+              34,
+              44,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              65,
+              99,
+              109,
+              101,
+              32,
+              87,
+              105,
+              114,
+              101,
+              108,
+              101,
+              115,
+              115,
+              32,
+              72,
+              101,
+              97,
+              100,
+              112,
+              104,
+              111,
+              110,
+              101,
+              115,
+              32,
+              45,
+              49,
+              34,
+              44,
+              34,
+              100,
+              101,
+              115,
+              99,
+              114,
+              105,
+              112,
+              116,
+              105,
+              111,
+              110,
+              34,
+              58,
+              34,
+              78,
+              111,
+              105,
+              115,
+              101,
+              45,
+              99,
+              97,
+              110,
+              99,
+              101,
+              108,
+              108,
+              105,
+              110,
+              103,
+              32,
+              111,
+              118,
+              101,
+              114,
+              45,
+              101,
+              97,
+              114,
+              32,
+              66,
+              108,
+              117,
+              101,
+              116,
+              111,
+              111,
+              116,
+              104,
+              32,
+              104,
+              101,
+              97,
+              100,
+              112,
+              104,
+              111,
+              110,
+              101,
+              115,
+              46,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              99,
+              101,
+              34,
+              58,
+              49,
+              50,
+              57,
+              46,
+              57,
+              57,
+              44,
+              34,
+              115,
+              116,
+              111,
+              99,
+              107,
+              34,
+              58,
+              52,
+              56,
+              44,
+              34,
+              99,
+              97,
+              116,
+              101,
+              103,
+              111,
+              114,
+              121,
+              34,
+              58,
+              34,
+              101,
+              108,
+              101,
+              99,
+              116,
+              114,
+              111,
+              110,
+              105,
+              99,
+              115,
+              34,
+              44,
+              34,
+              105,
+              109,
+              97,
+              103,
+              101,
+              115,
+              34,
+              58,
+              91,
+              34,
+              104,
+              116,
+              116,
+              112,
+              115,
+              58,
+              47,
+              47,
+              112,
+              105,
+              99,
+              115,
+              117,
+              109,
+              46,
+              112,
+              104,
+              111,
+              116,
+              111,
+              115,
+              47,
+              115,
+              101,
+              101,
+              100,
+              47,
+              104,
+              101,
+              97,
+              100,
+              112,
+              104,
+              111,
+              110,
+              101,
+              115,
+              47,
+              56,
+              48,
+              48,
+              47,
+              54,
+              48,
+              48,
+              34,
+              93,
+              44,
+              34,
+              105,
+              115,
+              65,
+              99,
+              116,
+              105,
+              118,
+              101,
+              34,
+              58,
+              116,
+              114,
+              117,
+              101,
+              44,
+              34,
+              99,
+              114,
+              101,
+              97,
+              116,
+              101,
+              100,
+              65,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              53,
+              45,
+              49,
+              48,
+              45,
+              49,
+              54,
+              84,
+              49,
+              55,
+              58,
+              53,
+              48,
+              58,
+              51,
+              49,
+              46,
+              53,
+              52,
+              56,
+              90,
+              34,
+              44,
+              34,
+              117,
+              112,
+              100,
+              97,
+              116,
+              101,
+              100,
+              65,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              53,
+              45,
+              49,
+              48,
+              45,
+              49,
+              54,
+              84,
+              49,
+              55,
+              58,
+              53,
+              48,
+              58,
+              51,
+              53,
+              46,
+              52,
+              52,
+              51,
+              90,
+              34,
+              44,
+              34,
+              95,
+              95,
+              118,
+              34,
+              58,
+              48,
+              125,
+              44,
+              123,
+              34,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              54,
+              56,
+              102,
+              49,
+              50,
+              102,
+              98,
+              56,
+              98,
+              48,
+              55,
+              102,
+              52,
+              98,
+              52,
+              97,
+              51,
+              53,
+              98,
+              49,
+              51,
+              53,
+              53,
+              48,
+              34,
+              44,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              65,
+              99,
+              109,
+              101,
+              32,
+              87,
+              105,
+              114,
+              101,
+              108,
+              101,
+              115,
+              115,
+              32,
+              72,
+              101,
+              97,
+              100,
+              112,
+              104,
+              111,
+              110,
+              101,
+              115,
+              34,
+              44,
+              34,
+              100,
+              101,
+              115,
+              99,
+              114,
+              105,
+              112,
+              116,
+              105,
+              111,
+              110,
+              34,
+              58,
+              34,
+              78,
+              111,
+              105,
+              115,
+              101,
+              45,
+              99,
+              97,
+              110,
+              99,
+              101,
+              108,
+              108,
+              105,
+              110,
+              103,
+              32,
+              111,
+              118,
+              101,
+              114,
+              45,
+              101,
+              97,
+              114,
+              32,
+              66,
+              108,
+              117,
+              101,
+              116,
+              111,
+              111,
+              116,
+              104,
+              32,
+              104,
+              101,
+              97,
+              100,
+              112,
+              104,
+              111,
+              110,
+              101,
+              115,
+              46,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              99,
+              101,
+              34,
+              58,
+              49,
+              49,
+              57,
+              46,
+              57,
+              57,
+              44,
+              34,
+              115,
+              116,
+              111,
+              99,
+              107,
+              34,
+              58,
+              52,
+              53,
+              44,
+              34,
+              99,
+              97,
+              116,
+              101,
+              103,
+              111,
+              114,
+              121,
+              34,
+              58,
+              34,
+              101,
+              108,
+              101,
+              99,
+              116,
+              114,
+              111,
+              110,
+              105,
+              99,
+              115,
+              34,
+              44,
+              34,
+              105,
+              109,
+              97,
+              103,
+              101,
+              115,
+              34,
+              58,
+              91,
+              34,
+              104,
+              116,
+              116,
+              112,
+              115,
+              58,
+              47,
+              47,
+              112,
+              105,
+              99,
+              115,
+              117,
+              109,
+              46,
+              112,
+              104,
+              111,
+              116,
+              111,
+              115,
+              47,
+              115,
+              101,
+              101,
+              100,
+              47,
+              104,
+              101,
+              97,
+              100,
+              112,
+              104,
+              111,
+              110,
+              101,
+              115,
+              47,
+              56,
+              48,
+              48,
+              47,
+              54,
+              48,
+              48,
+              34,
+              93,
+              44,
+              34,
+              105,
+              115,
+              65,
+              99,
+              116,
+              105,
+              118,
+              101,
+              34,
+              58,
+              116,
+              114,
+              117,
+              101,
+              44,
+              34,
+              99,
+              114,
+              101,
+              97,
+              116,
+              101,
+              100,
+              65,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              53,
+              45,
+              49,
+              48,
+              45,
+              49,
+              54,
+              84,
+              49,
+              55,
+              58,
+              52,
+              55,
+              58,
+              51,
+              54,
+              46,
+              49,
+              56,
+              54,
+              90,
+              34,
+              44,
+              34,
+              117,
+              112,
+              100,
+              97,
+              116,
+              101,
+              100,
+              65,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              53,
+              45,
+              49,
+              48,
+              45,
+              49,
+              54,
+              84,
+              49,
+              55,
+              58,
+              52,
+              56,
+              58,
+              53,
+              51,
+              46,
+              50,
+              54,
+              51,
+              90,
+              34,
+              44,
+              34,
+              95,
+              95,
+              118,
+              34,
+              58,
+              48,
+              125,
+              93,
+              44,
+              34,
+              116,
+              111,
+              116,
+              97,
+              108,
+              34,
+              58,
+              50,
+              44,
+              34,
+              112,
+              97,
+              103,
+              101,
+              34,
+              58,
+              49,
+              44,
+              34,
+              112,
+              97,
+              103,
+              101,
+              115,
+              34,
+              58,
+              49,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 21,
+          "responseSize": 735
+        },
+        "id": "8d97594f-0604-4192-9ebe-0c718367d330"
+      },
+      {
+        "cursor": {
+          "ref": "7beda1eb-eb92-4e3a-85e3-79280c8f9058",
+          "length": 5,
+          "cycles": 1,
+          "position": 3,
+          "iteration": 0,
+          "httpRequestId": "af9d00ed-8824-4c4d-b4f7-b45c386bbc6f"
+        },
+        "item": {
+          "id": "3c9b8eed-eb84-4452-bb0c-2248d9cf0c04",
+          "name": "Update Product (Admin)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "products",
+                "{{productId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminAccessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 119.99,\n  \"stock\": 45\n}"
+            }
+          },
+          "response": [],
+          "event": []
+        },
+        "assertions": [
+          {
+            "assertion": "Module product - Collection Status",
+            "skipped": false
+          },
+          {
+            "assertion": "Environment Variables Check",
+            "skipped": false
+          }
+        ],
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "4000",
+            "path": [
+              "api",
+              "products",
+              ""
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer "
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "7862f788-36a5-4cda-bb3e-36c482faeb14",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:4000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "36",
+              "system": true
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"price\": 119.99,\n  \"stock\": 45\n}"
+          }
+        },
+        "response": {
+          "id": "4af7eaf2-8e4a-4c12-afab-300a517a1391",
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "http://localhost:5173"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "Access-Control-Allow-Credentials",
+              "value": "true"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "23"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"17-SuRA/yvUWUo8rK6x7dKURLeBo+0\""
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 17 Oct 2025 02:45:06 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              78,
+              111,
+              116,
+              32,
+              70,
+              111,
+              117,
+              110,
+              100,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 9,
+          "responseSize": 23
+        },
+        "id": "3c9b8eed-eb84-4452-bb0c-2248d9cf0c04"
+      },
+      {
+        "cursor": {
+          "ref": "8d6162d5-aeb4-46c0-a3a1-e47ae8320a97",
+          "length": 5,
+          "cycles": 1,
+          "position": 4,
+          "iteration": 0,
+          "httpRequestId": "68ec53c2-1f54-49da-989b-71d31af64601"
+        },
+        "item": {
+          "id": "eb585a02-a9c9-434f-a24f-bb17d27c8ee7",
+          "name": "Delete Product (Admin)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "products",
+                "{{productId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminAccessToken}}"
+              }
+            ],
+            "method": "DELETE"
+          },
+          "response": [],
+          "event": []
+        },
+        "assertions": [
+          {
+            "assertion": "Module product - Collection Status",
+            "skipped": false
+          },
+          {
+            "assertion": "Environment Variables Check",
+            "skipped": false
+          }
+        ],
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "4000",
+            "path": [
+              "api",
+              "products",
+              ""
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer "
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "3d5eb858-a157-4523-b326-739e37e51736",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:4000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "DELETE"
+        },
+        "response": {
+          "id": "3ee89597-2ebb-488e-82c5-f6ff9f954318",
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "http://localhost:5173"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "Access-Control-Allow-Credentials",
+              "value": "true"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "23"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"17-SuRA/yvUWUo8rK6x7dKURLeBo+0\""
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 17 Oct 2025 02:45:06 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              78,
+              111,
+              116,
+              32,
+              70,
+              111,
+              117,
+              110,
+              100,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 8,
+          "responseSize": 23
+        },
+        "id": "eb585a02-a9c9-434f-a24f-bb17d27c8ee7"
+      }
+    ],
+    "transfers": {
+      "responseTotal": 1553
+    },
+    "failures": [],
+    "error": null
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "session_id": "5c2f433c-43b6-4ce2-9be0-81c428417b5c",
+  "timestamp": "2025-10-17T08:44:27.641158",
+  "summary": {
+    "total_modules": 3,
+    "completed_modules": 0,
+    "failed_modules": 3,
+    "partial_modules": 0,
+    "total_requests": 0,
+    "total_passed_requests": 0,
+    "total_failed_requests": 0,
+    "total_duration_seconds": 4.192017,
+    "success_rate_percentage": 0,
+    "module_success_rate_percentage": 0.0
+  },
+  "ai_analysis": {
+    "analysis_summary": "AI Analysis Summary:\n- Total modules identified: 3\n- Total requests: 9\n- Modules with dependencies: 0\n- Estimated total execution time: 45 seconds\n\nModule Details:\n- auth: 3 requests\n- user: 3 requests\n- general: 3 requests",
+    "module_flows": [
+      {
+        "module_name": "auth",
+        "description": "Module for auth related functionality",
+        "requests": [
+          "Register Test User",
+          "Login Test User",
+          "Get User Profile"
+        ],
+        "dependencies": [],
+        "estimated_duration": 15
+      },
+      {
+        "module_name": "user",
+        "description": "Module for user related functionality",
+        "requests": [
+          "Register Test User",
+          "Login Test User",
+          "Get User Profile"
+        ],
+        "dependencies": [],
+        "estimated_duration": 15
+      },
+      {
+        "module_name": "general",
+        "description": "General API requests",
+        "requests": [
+          "Register Test User",
+          "Login Test User",
+          "Get User Profile"
+        ],
+        "dependencies": [],
+        "estimated_duration": 15
+      }
+    ]
+  },
+  "module_results": [
+    {
+      "module_name": "auth",
+      "collection_path": "sub_collections/5c2f433c-43b6-4ce2-9be0-81c428417b5c_auth_collection.json",
+      "status": "failed",
+      "start_time": "2025-10-17T08:44:23.439615",
+      "end_time": "2025-10-17T08:44:25.074296",
+      "duration_seconds": 1.634681,
+      "total_requests": 0,
+      "passed_requests": 0,
+      "failed_requests": 0,
+      "success_rate": 0,
+      "test_results": [],
+      "error_message": "'charmap' codec can't decode byte 0x9d in position 4763: character maps to <undefined>",
+      "newman_output_preview": null
+    },
+    {
+      "module_name": "user",
+      "collection_path": "sub_collections/5c2f433c-43b6-4ce2-9be0-81c428417b5c_user_collection.json",
+      "status": "failed",
+      "start_time": "2025-10-17T08:44:25.077815",
+      "end_time": "2025-10-17T08:44:26.302144",
+      "duration_seconds": 1.224329,
+      "total_requests": 0,
+      "passed_requests": 0,
+      "failed_requests": 0,
+      "success_rate": 0,
+      "test_results": [],
+      "error_message": "'charmap' codec can't decode byte 0x9d in position 4763: character maps to <undefined>",
+      "newman_output_preview": null
+    },
+    {
+      "module_name": "general",
+      "collection_path": "sub_collections/5c2f433c-43b6-4ce2-9be0-81c428417b5c_general_collection.json",
+      "status": "failed",
+      "start_time": "2025-10-17T08:44:26.304151",
+      "end_time": "2025-10-17T08:44:27.637158",
+      "duration_seconds": 1.333007,
+      "total_requests": 0,
+      "passed_requests": 0,
+      "failed_requests": 0,
+      "success_rate": 0,
+      "test_results": [],
+      "error_message": "'charmap' codec can't decode byte 0x9d in position 4763: character maps to <undefined>",
+      "newman_output_preview": null
+    }
+  ],
+  "failed_requests": [],
+  "performance_metrics": {}
+}

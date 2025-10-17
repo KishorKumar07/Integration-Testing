@@ -1,0 +1,20 @@
+Simple Test API Functional Requirements
+
+This API provides basic authentication functionality:
+
+1. User Registration
+   - Users can register with name, email, and password
+   - Returns access token for authenticated requests
+
+2. User Login
+   - Users can login with email and password  
+   - Returns access token and refresh token
+
+3. User Profile
+   - Authenticated users can retrieve their profile information
+   - Requires valid access token
+
+Authentication Module:
+- All endpoints use JSON format
+- Access tokens are required for protected endpoints
+- Base URL: http://localhost:4000

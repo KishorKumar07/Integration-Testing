@@ -1,0 +1,221 @@
+{
+  "info": {
+    "name": "Simple Test Collection - auth",
+    "description": "Module for auth related functionality",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register Test User",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/register",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "if (pm.response.code === 201) {",
+              "    const jsonData = pm.response.json();",
+              "    if (jsonData.accessToken) {",
+              "        pm.environment.set(\"accessToken\", jsonData.accessToken);",
+              "        console.log(\"\u2713 Registration successful, access token saved\");",
+              "    }",
+              "    if (jsonData.user && jsonData.user._id) {",
+              "        pm.environment.set(\"userId\", jsonData.user._id);",
+              "    }",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login Test User",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "if (pm.response.code === 200) {",
+              "    const jsonData = pm.response.json();",
+              "    if (jsonData.accessToken) {",
+              "        pm.environment.set(\"accessToken\", jsonData.accessToken);",
+              "        console.log(\"\u2713 Access token saved:\", jsonData.accessToken.substring(0, 20) + \"...\");",
+              "    }",
+              "    if (jsonData.refreshToken) {",
+              "        pm.environment.set(\"refreshToken\", jsonData.refreshToken);",
+              "    }",
+              "    // Check if this is admin login",
+              "    if (jsonData.user && jsonData.user.role === \"admin\") {",
+              "        pm.environment.set(\"adminAccessToken\", jsonData.accessToken);",
+              "        console.log(\"\u2713 Admin access token saved\");",
+              "    }",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get User Profile",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/me",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "me"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "// Basic response validation",
+              "if (pm.response.code < 400) {",
+              "    console.log(\"\u2713 Request successful:\", pm.info.requestName);",
+              "} else {",
+              "    console.log(\"\u274c Request failed:\", pm.info.requestName, \"Status:\", pm.response.code);",
+              "}"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Collection-level test script for auth module",
+          "// Generated automatically for integration testing",
+          "",
+          "// Authentication Setup for Customer",
+          "if (!pm.environment.get(\"accessToken\")) {",
+          "    console.log(\"Setting up customer authentication...\");",
+          "    ",
+          "    // Get customer login credentials",
+          "    const customerEmail = pm.environment.get(\"customerEmail\") || \"customer@test.com\";",
+          "    const customerPassword = pm.environment.get(\"customerPassword\") || \"password123\";",
+          "    ",
+          "    // Customer login request",
+          "    pm.sendRequest({",
+          "        url: pm.environment.get(\"baseUrl\") + \"/api/auth/login\",",
+          "        method: 'POST',",
+          "        header: {",
+          "            'Content-Type': 'application/json'",
+          "        },",
+          "        body: {",
+          "            mode: 'raw',",
+          "            raw: JSON.stringify({",
+          "                email: customerEmail,",
+          "                password: customerPassword",
+          "            })",
+          "        }",
+          "    }, function (err, response) {",
+          "        if (!err && response.code === 200) {",
+          "            const jsonData = response.json();",
+          "            if (jsonData.accessToken) {",
+          "                pm.environment.set(\"accessToken\", jsonData.accessToken);",
+          "                console.log(\"\u2713 Customer access token obtained\");",
+          "            }",
+          "            if (jsonData.refreshToken) {",
+          "                pm.environment.set(\"refreshToken\", jsonData.refreshToken);",
+          "            }",
+          "        } else {",
+          "            console.log(\"\u274c Failed to get customer token:\", err || response.code);",
+          "        }",
+          "    });",
+          "}",
+          "",
+          "pm.test(\"Module auth - Collection Status\", function () {",
+          "    console.log(\"Starting auth module execution\");",
+          "    console.log(\"Requests in this module: 3\");",
+          "    console.log(\"Dependencies: \");",
+          "});",
+          "",
+          "pm.test(\"Environment Variables Check\", function () {",
+          "    // Check if required environment variables are set",
+          "    const requiredVars = [\"baseUrl\", \"customerEmail\"];",
+          "    ",
+          "    requiredVars.forEach(varName => {",
+          "        const value = pm.environment.get(varName);",
+          "        pm.expect(value).to.not.be.undefined;",
+          "        console.log(`\u2713 ${varName}: ${value}`);",
+          "    });",
+          "});",
+          "",
+          "// Set collection start time",
+          "pm.globals.set(\"auth_start_time\", new Date().getTime());"
+        ]
+      }
+    }
+  ]
+}

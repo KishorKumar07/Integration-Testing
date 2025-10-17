@@ -1,0 +1,311 @@
+2025-10-17 07:03:55 - root - INFO - Logging configured - Level: INFO, File: logs/integration_testing_20251017.log
+2025-10-17 07:03:55 - __main__ - INFO - Application started - directories created
+2025-10-17 07:04:00 - __main__ - INFO - Starting new testing session: ed77db94-bc48-4673-a4ef-08799604248f
+2025-10-17 07:04:00 - utils.file_manager - INFO - File saved: uploads\ed77db94-bc48-4673-a4ef-08799604248f_collection.json
+2025-10-17 07:04:00 - utils.file_manager - INFO - File saved: uploads\ed77db94-bc48-4673-a4ef-08799604248f_frd.txt
+2025-10-17 07:04:00 - __main__ - INFO - Files uploaded: uploads\ed77db94-bc48-4673-a4ef-08799604248f_collection.json, uploads\ed77db94-bc48-4673-a4ef-08799604248f_frd.txt
+2025-10-17 07:04:00 - utils.file_manager - INFO - JSON file loaded: uploads\ed77db94-bc48-4673-a4ef-08799604248f_collection.json
+2025-10-17 07:04:00 - utils.file_manager - WARNING - File uploads\ed77db94-bc48-4673-a4ef-08799604248f_frd.txt appears to be a PDF. Consider using a PDF parser for better text extraction.
+2025-10-17 07:04:00 - utils.file_manager - WARNING - Failed to decode uploads\ed77db94-bc48-4673-a4ef-08799604248f_frd.txt with utf-8 encoding, trying next...
+2025-10-17 07:04:00 - utils.file_manager - WARNING - Failed to decode uploads\ed77db94-bc48-4673-a4ef-08799604248f_frd.txt with utf-8-sig encoding, trying next...
+2025-10-17 07:04:00 - utils.file_manager - WARNING - Failed to decode uploads\ed77db94-bc48-4673-a4ef-08799604248f_frd.txt with windows-1252 encoding, trying next...
+2025-10-17 07:04:00 - utils.file_manager - INFO - Text file loaded with latin-1 encoding: uploads\ed77db94-bc48-4673-a4ef-08799604248f_frd.txt
+2025-10-17 07:04:00 - __main__ - INFO - Starting AI analysis...
+2025-10-17 07:04:00 - services.ai_analyzer - INFO - Starting AI analysis for session: ed77db94-bc48-4673-a4ef-08799604248f
+2025-10-17 07:04:00 - services.ai_analyzer - INFO - Extracted 12 requests from collection
+2025-10-17 07:04:00 - services.ai_analyzer - INFO - Identified 2 modules from FRD
+2025-10-17 07:04:00 - services.ai_analyzer - INFO - Grouped requests into 3 module flows
+2025-10-17 07:04:00 - services.ai_analyzer - INFO - Saved sub-collection: sub_collections/ed77db94-bc48-4673-a4ef-08799604248f_product_collection.json
+2025-10-17 07:04:00 - services.ai_analyzer - INFO - Saved sub-collection: sub_collections/ed77db94-bc48-4673-a4ef-08799604248f_order_collection.json
+2025-10-17 07:04:00 - services.ai_analyzer - INFO - Saved sub-collection: sub_collections/ed77db94-bc48-4673-a4ef-08799604248f_general_collection.json
+2025-10-17 07:04:00 - services.ai_analyzer - INFO - AI analysis completed for session: ed77db94-bc48-4673-a4ef-08799604248f
+2025-10-17 07:04:00 - __main__ - INFO - Starting Newman execution...
+2025-10-17 07:04:00 - services.newman_executor - INFO - Starting Newman execution for session: ed77db94-bc48-4673-a4ef-08799604248f
+2025-10-17 07:04:00 - services.newman_executor - INFO - Created environment file: temp_env_ed77db94-bc48-4673-a4ef-08799604248f.json
+2025-10-17 07:04:00 - services.newman_executor - INFO - Executing module: product
+2025-10-17 07:04:00 - services.newman_executor - INFO - Running Newman command: newman run sub_collections/ed77db94-bc48-4673-a4ef-08799604248f_product_collection.json -e temp_env_ed77db94-bc48-4673-a4ef-08799604248f.json --reporters json --reporter-json-export reports/json/ed77db94-bc48-4673-a4ef-08799604248f_product_newman.json --timeout-request 30000 --timeout-script 10000 --bail --verbose
+2025-10-17 07:04:00 - services.newman_executor - ERROR - Error executing module product: [WinError 2] The system cannot find the file specified
+2025-10-17 07:04:00 - services.newman_executor - WARNING - Module product execution failed: [WinError 2] The system cannot find the file specified
+2025-10-17 07:04:00 - services.newman_executor - INFO - Executing module: order
+2025-10-17 07:04:00 - services.newman_executor - INFO - Running Newman command: newman run sub_collections/ed77db94-bc48-4673-a4ef-08799604248f_order_collection.json -e temp_env_ed77db94-bc48-4673-a4ef-08799604248f.json --reporters json --reporter-json-export reports/json/ed77db94-bc48-4673-a4ef-08799604248f_order_newman.json --timeout-request 30000 --timeout-script 10000 --bail --verbose
+2025-10-17 07:04:00 - services.newman_executor - ERROR - Error executing module order: [WinError 2] The system cannot find the file specified
+2025-10-17 07:04:00 - services.newman_executor - WARNING - Module order execution failed: [WinError 2] The system cannot find the file specified
+2025-10-17 07:04:00 - services.newman_executor - INFO - Executing module: general
+2025-10-17 07:04:00 - services.newman_executor - INFO - Running Newman command: newman run sub_collections/ed77db94-bc48-4673-a4ef-08799604248f_general_collection.json -e temp_env_ed77db94-bc48-4673-a4ef-08799604248f.json --reporters json --reporter-json-export reports/json/ed77db94-bc48-4673-a4ef-08799604248f_general_newman.json --timeout-request 30000 --timeout-script 10000 --bail --verbose
+2025-10-17 07:04:00 - services.newman_executor - ERROR - Error executing module general: [WinError 2] The system cannot find the file specified
+2025-10-17 07:04:00 - services.newman_executor - WARNING - Module general execution failed: [WinError 2] The system cannot find the file specified
+2025-10-17 07:04:00 - services.newman_executor - INFO - Newman execution completed for session: ed77db94-bc48-4673-a4ef-08799604248f
+2025-10-17 07:04:00 - services.newman_executor - INFO - Cleaned up temp file: temp_env_ed77db94-bc48-4673-a4ef-08799604248f.json
+2025-10-17 07:04:00 - __main__ - INFO - Generating reports...
+2025-10-17 07:04:00 - services.report_generator - INFO - Generating reports for session: ed77db94-bc48-4673-a4ef-08799604248f
+2025-10-17 07:04:00 - services.report_generator - INFO - JSON report saved: reports/json/ed77db94-bc48-4673-a4ef-08799604248f_report.json
+2025-10-17 07:04:00 - services.report_generator - INFO - PDF report saved: reports/pdf/ed77db94-bc48-4673-a4ef-08799604248f_report.pdf
+2025-10-17 07:04:00 - services.report_generator - INFO - Reports generated successfully for session: ed77db94-bc48-4673-a4ef-08799604248f
+2025-10-17 07:04:00 - __main__ - INFO - Testing session completed: ed77db94-bc48-4673-a4ef-08799604248f
+2025-10-17 07:10:10 - root - INFO - Logging configured - Level: INFO, File: logs/integration_testing_20251017.log
+2025-10-17 07:10:10 - __main__ - INFO - Application started - directories created
+2025-10-17 07:10:39 - __main__ - INFO - Starting new testing session: 1002c3a3-66a2-4479-bb8f-cb3614ca56b4
+2025-10-17 07:10:39 - utils.file_manager - INFO - File saved: uploads\1002c3a3-66a2-4479-bb8f-cb3614ca56b4_collection.json
+2025-10-17 07:10:39 - utils.file_manager - INFO - File saved: uploads\1002c3a3-66a2-4479-bb8f-cb3614ca56b4_frd.txt
+2025-10-17 07:10:39 - __main__ - INFO - Files uploaded: uploads\1002c3a3-66a2-4479-bb8f-cb3614ca56b4_collection.json, uploads\1002c3a3-66a2-4479-bb8f-cb3614ca56b4_frd.txt
+2025-10-17 07:10:39 - utils.file_manager - INFO - JSON file loaded: uploads\1002c3a3-66a2-4479-bb8f-cb3614ca56b4_collection.json
+2025-10-17 07:10:39 - utils.file_manager - WARNING - File uploads\1002c3a3-66a2-4479-bb8f-cb3614ca56b4_frd.txt appears to be a PDF. Consider using a PDF parser for better text extraction.
+2025-10-17 07:10:39 - utils.file_manager - WARNING - Failed to decode uploads\1002c3a3-66a2-4479-bb8f-cb3614ca56b4_frd.txt with utf-8 encoding, trying next...
+2025-10-17 07:10:39 - utils.file_manager - WARNING - Failed to decode uploads\1002c3a3-66a2-4479-bb8f-cb3614ca56b4_frd.txt with utf-8-sig encoding, trying next...
+2025-10-17 07:10:39 - utils.file_manager - WARNING - Failed to decode uploads\1002c3a3-66a2-4479-bb8f-cb3614ca56b4_frd.txt with windows-1252 encoding, trying next...
+2025-10-17 07:10:39 - utils.file_manager - INFO - Text file loaded with latin-1 encoding: uploads\1002c3a3-66a2-4479-bb8f-cb3614ca56b4_frd.txt
+2025-10-17 07:10:39 - __main__ - INFO - Starting AI analysis...
+2025-10-17 07:10:39 - services.ai_analyzer - INFO - Starting AI analysis for session: 1002c3a3-66a2-4479-bb8f-cb3614ca56b4
+2025-10-17 07:10:39 - services.ai_analyzer - INFO - Extracted 12 requests from collection
+2025-10-17 07:10:39 - services.ai_analyzer - INFO - Identified 2 modules from FRD
+2025-10-17 07:10:39 - services.ai_analyzer - INFO - Grouped requests into 3 module flows
+2025-10-17 07:10:39 - services.ai_analyzer - INFO - Saved sub-collection: sub_collections/1002c3a3-66a2-4479-bb8f-cb3614ca56b4_product_collection.json
+2025-10-17 07:10:39 - services.ai_analyzer - INFO - Saved sub-collection: sub_collections/1002c3a3-66a2-4479-bb8f-cb3614ca56b4_order_collection.json
+2025-10-17 07:10:39 - services.ai_analyzer - INFO - Saved sub-collection: sub_collections/1002c3a3-66a2-4479-bb8f-cb3614ca56b4_general_collection.json
+2025-10-17 07:10:39 - services.ai_analyzer - INFO - AI analysis completed for session: 1002c3a3-66a2-4479-bb8f-cb3614ca56b4
+2025-10-17 07:10:39 - __main__ - INFO - Starting Newman execution...
+2025-10-17 07:10:39 - services.newman_executor - INFO - Starting Newman execution for session: 1002c3a3-66a2-4479-bb8f-cb3614ca56b4
+2025-10-17 07:10:39 - services.newman_executor - INFO - Created environment file: temp_env_1002c3a3-66a2-4479-bb8f-cb3614ca56b4.json
+2025-10-17 07:10:39 - services.newman_executor - INFO - Executing module: product
+2025-10-17 07:10:39 - services.newman_executor - INFO - Running Newman command: newman run sub_collections/1002c3a3-66a2-4479-bb8f-cb3614ca56b4_product_collection.json -e temp_env_1002c3a3-66a2-4479-bb8f-cb3614ca56b4.json --reporters json --reporter-json-export reports/json/1002c3a3-66a2-4479-bb8f-cb3614ca56b4_product_newman.json --timeout-request 30000 --timeout-script 10000 --bail --verbose
+2025-10-17 07:10:39 - services.newman_executor - ERROR - Error executing module product: [WinError 2] The system cannot find the file specified
+2025-10-17 07:10:39 - services.newman_executor - WARNING - Module product execution failed: [WinError 2] The system cannot find the file specified
+2025-10-17 07:10:39 - services.newman_executor - INFO - Executing module: order
+2025-10-17 07:10:39 - services.newman_executor - INFO - Running Newman command: newman run sub_collections/1002c3a3-66a2-4479-bb8f-cb3614ca56b4_order_collection.json -e temp_env_1002c3a3-66a2-4479-bb8f-cb3614ca56b4.json --reporters json --reporter-json-export reports/json/1002c3a3-66a2-4479-bb8f-cb3614ca56b4_order_newman.json --timeout-request 30000 --timeout-script 10000 --bail --verbose
+2025-10-17 07:10:39 - services.newman_executor - ERROR - Error executing module order: [WinError 2] The system cannot find the file specified
+2025-10-17 07:10:39 - services.newman_executor - WARNING - Module order execution failed: [WinError 2] The system cannot find the file specified
+2025-10-17 07:10:39 - services.newman_executor - INFO - Executing module: general
+2025-10-17 07:10:39 - services.newman_executor - INFO - Running Newman command: newman run sub_collections/1002c3a3-66a2-4479-bb8f-cb3614ca56b4_general_collection.json -e temp_env_1002c3a3-66a2-4479-bb8f-cb3614ca56b4.json --reporters json --reporter-json-export reports/json/1002c3a3-66a2-4479-bb8f-cb3614ca56b4_general_newman.json --timeout-request 30000 --timeout-script 10000 --bail --verbose
+2025-10-17 07:10:39 - services.newman_executor - ERROR - Error executing module general: [WinError 2] The system cannot find the file specified
+2025-10-17 07:10:39 - services.newman_executor - WARNING - Module general execution failed: [WinError 2] The system cannot find the file specified
+2025-10-17 07:10:39 - services.newman_executor - INFO - Newman execution completed for session: 1002c3a3-66a2-4479-bb8f-cb3614ca56b4
+2025-10-17 07:10:39 - services.newman_executor - INFO - Cleaned up temp file: temp_env_1002c3a3-66a2-4479-bb8f-cb3614ca56b4.json
+2025-10-17 07:10:39 - __main__ - INFO - Generating reports...
+2025-10-17 07:10:39 - services.report_generator - INFO - Generating reports for session: 1002c3a3-66a2-4479-bb8f-cb3614ca56b4
+2025-10-17 07:10:39 - services.report_generator - INFO - JSON report saved: reports/json/1002c3a3-66a2-4479-bb8f-cb3614ca56b4_report.json
+2025-10-17 07:10:39 - services.report_generator - INFO - PDF report saved: reports/pdf/1002c3a3-66a2-4479-bb8f-cb3614ca56b4_report.pdf
+2025-10-17 07:10:39 - services.report_generator - INFO - Reports generated successfully for session: 1002c3a3-66a2-4479-bb8f-cb3614ca56b4
+2025-10-17 07:10:39 - __main__ - INFO - Testing session completed: 1002c3a3-66a2-4479-bb8f-cb3614ca56b4
+2025-10-17 07:11:22 - __main__ - INFO - Application shutting down
+2025-10-17 07:13:17 - root - INFO - Logging configured - Level: INFO, File: logs/integration_testing_20251017.log
+2025-10-17 07:13:17 - __main__ - INFO - Application started - directories created
+2025-10-17 07:13:54 - __main__ - INFO - Starting new testing session: 9de5c7eb-7a08-44cc-9d81-33ec4915daa8
+2025-10-17 07:13:54 - utils.file_manager - INFO - File saved: uploads\9de5c7eb-7a08-44cc-9d81-33ec4915daa8_collection.json
+2025-10-17 07:13:54 - utils.file_manager - INFO - File saved: uploads\9de5c7eb-7a08-44cc-9d81-33ec4915daa8_frd.txt
+2025-10-17 07:13:54 - __main__ - INFO - Files uploaded: uploads\9de5c7eb-7a08-44cc-9d81-33ec4915daa8_collection.json, uploads\9de5c7eb-7a08-44cc-9d81-33ec4915daa8_frd.txt
+2025-10-17 07:13:54 - utils.file_manager - INFO - JSON file loaded: uploads\9de5c7eb-7a08-44cc-9d81-33ec4915daa8_collection.json
+2025-10-17 07:13:54 - utils.file_manager - WARNING - File uploads\9de5c7eb-7a08-44cc-9d81-33ec4915daa8_frd.txt appears to be a PDF. Consider using a PDF parser for better text extraction.
+2025-10-17 07:13:54 - utils.file_manager - WARNING - Failed to decode uploads\9de5c7eb-7a08-44cc-9d81-33ec4915daa8_frd.txt with utf-8 encoding, trying next...
+2025-10-17 07:13:54 - utils.file_manager - WARNING - Failed to decode uploads\9de5c7eb-7a08-44cc-9d81-33ec4915daa8_frd.txt with utf-8-sig encoding, trying next...
+2025-10-17 07:13:54 - utils.file_manager - WARNING - Failed to decode uploads\9de5c7eb-7a08-44cc-9d81-33ec4915daa8_frd.txt with windows-1252 encoding, trying next...
+2025-10-17 07:13:54 - utils.file_manager - INFO - Text file loaded with latin-1 encoding: uploads\9de5c7eb-7a08-44cc-9d81-33ec4915daa8_frd.txt
+2025-10-17 07:13:54 - __main__ - INFO - Starting AI analysis...
+2025-10-17 07:13:54 - services.ai_analyzer - INFO - Starting AI analysis for session: 9de5c7eb-7a08-44cc-9d81-33ec4915daa8
+2025-10-17 07:13:54 - services.ai_analyzer - INFO - Extracted 12 requests from collection
+2025-10-17 07:13:54 - services.ai_analyzer - INFO - Identified 2 modules from FRD
+2025-10-17 07:13:54 - services.ai_analyzer - INFO - Grouped requests into 3 module flows
+2025-10-17 07:13:54 - services.ai_analyzer - INFO - Saved sub-collection: sub_collections/9de5c7eb-7a08-44cc-9d81-33ec4915daa8_product_collection.json
+2025-10-17 07:13:54 - services.ai_analyzer - INFO - Saved sub-collection: sub_collections/9de5c7eb-7a08-44cc-9d81-33ec4915daa8_order_collection.json
+2025-10-17 07:13:54 - services.ai_analyzer - INFO - Saved sub-collection: sub_collections/9de5c7eb-7a08-44cc-9d81-33ec4915daa8_general_collection.json
+2025-10-17 07:13:54 - services.ai_analyzer - INFO - AI analysis completed for session: 9de5c7eb-7a08-44cc-9d81-33ec4915daa8
+2025-10-17 07:13:54 - __main__ - INFO - Starting Newman execution...
+2025-10-17 07:13:54 - services.newman_executor - INFO - Starting Newman execution for session: 9de5c7eb-7a08-44cc-9d81-33ec4915daa8
+2025-10-17 07:13:54 - services.newman_executor - INFO - Created environment file: temp_env_9de5c7eb-7a08-44cc-9d81-33ec4915daa8.json
+2025-10-17 07:13:54 - services.newman_executor - INFO - Executing module: product
+2025-10-17 07:13:54 - services.newman_executor - INFO - Running Newman command: C:\Users\ACER\AppData\Roaming\npm\newman.CMD run sub_collections/9de5c7eb-7a08-44cc-9d81-33ec4915daa8_product_collection.json -e temp_env_9de5c7eb-7a08-44cc-9d81-33ec4915daa8.json --reporters json --reporter-json-export reports/json/9de5c7eb-7a08-44cc-9d81-33ec4915daa8_product_newman.json --timeout-request 30000 --timeout-script 10000 --bail --verbose
+2025-10-17 07:13:55 - services.newman_executor - INFO - Module product completed: 0/1 requests passed
+2025-10-17 07:13:55 - services.newman_executor - INFO - Executing module: order
+2025-10-17 07:13:55 - services.newman_executor - INFO - Running Newman command: C:\Users\ACER\AppData\Roaming\npm\newman.CMD run sub_collections/9de5c7eb-7a08-44cc-9d81-33ec4915daa8_order_collection.json -e temp_env_9de5c7eb-7a08-44cc-9d81-33ec4915daa8.json --reporters json --reporter-json-export reports/json/9de5c7eb-7a08-44cc-9d81-33ec4915daa8_order_newman.json --timeout-request 30000 --timeout-script 10000 --bail --verbose
+2025-10-17 07:13:57 - services.newman_executor - INFO - Module order completed: 0/1 requests passed
+2025-10-17 07:13:57 - services.newman_executor - INFO - Executing module: general
+2025-10-17 07:13:57 - services.newman_executor - INFO - Running Newman command: C:\Users\ACER\AppData\Roaming\npm\newman.CMD run sub_collections/9de5c7eb-7a08-44cc-9d81-33ec4915daa8_general_collection.json -e temp_env_9de5c7eb-7a08-44cc-9d81-33ec4915daa8.json --reporters json --reporter-json-export reports/json/9de5c7eb-7a08-44cc-9d81-33ec4915daa8_general_newman.json --timeout-request 30000 --timeout-script 10000 --bail --verbose
+2025-10-17 07:13:58 - services.newman_executor - INFO - Module general completed: 0/1 requests passed
+2025-10-17 07:13:58 - services.newman_executor - INFO - Newman execution completed for session: 9de5c7eb-7a08-44cc-9d81-33ec4915daa8
+2025-10-17 07:13:58 - services.newman_executor - INFO - Cleaned up temp file: temp_env_9de5c7eb-7a08-44cc-9d81-33ec4915daa8.json
+2025-10-17 07:13:58 - __main__ - INFO - Generating reports...
+2025-10-17 07:13:58 - services.report_generator - INFO - Generating reports for session: 9de5c7eb-7a08-44cc-9d81-33ec4915daa8
+2025-10-17 07:13:58 - services.report_generator - INFO - JSON report saved: reports/json/9de5c7eb-7a08-44cc-9d81-33ec4915daa8_report.json
+2025-10-17 07:13:58 - services.report_generator - INFO - PDF report saved: reports/pdf/9de5c7eb-7a08-44cc-9d81-33ec4915daa8_report.pdf
+2025-10-17 07:13:58 - services.report_generator - INFO - Reports generated successfully for session: 9de5c7eb-7a08-44cc-9d81-33ec4915daa8
+2025-10-17 07:13:58 - __main__ - INFO - Testing session completed: 9de5c7eb-7a08-44cc-9d81-33ec4915daa8
+2025-10-17 07:17:02 - __main__ - INFO - Application shutting down
+2025-10-17 08:03:09 - root - INFO - Logging configured - Level: INFO, File: logs/integration_testing_20251017.log
+2025-10-17 08:03:10 - __main__ - WARNING - LangGraph AI analyzer not available: cannot import name 'InputTokenDetails' from 'langchain_core.messages.ai' (C:\Users\ACER\AppData\Local\Programs\Python\Python310\lib\site-packages\langchain_core\messages\ai.py)
+2025-10-17 08:03:10 - __main__ - INFO - Using pattern-based AI analyzer
+2025-10-17 08:03:10 - __main__ - INFO - Application started - directories created
+2025-10-17 08:03:48 - __main__ - INFO - Starting new testing session: eec07537-cead-4d97-9ffd-14c27eca0c52
+2025-10-17 08:03:48 - utils.file_manager - INFO - File saved: uploads\eec07537-cead-4d97-9ffd-14c27eca0c52_collection.json
+2025-10-17 08:03:48 - utils.file_manager - INFO - File saved: uploads\eec07537-cead-4d97-9ffd-14c27eca0c52_frd.txt
+2025-10-17 08:03:48 - __main__ - INFO - Files uploaded: uploads\eec07537-cead-4d97-9ffd-14c27eca0c52_collection.json, uploads\eec07537-cead-4d97-9ffd-14c27eca0c52_frd.txt
+2025-10-17 08:03:48 - utils.file_manager - INFO - JSON file loaded: uploads\eec07537-cead-4d97-9ffd-14c27eca0c52_collection.json
+2025-10-17 08:03:48 - utils.file_manager - WARNING - File uploads\eec07537-cead-4d97-9ffd-14c27eca0c52_frd.txt appears to be a PDF. Consider using a PDF parser for better text extraction.
+2025-10-17 08:03:48 - utils.file_manager - WARNING - Failed to decode uploads\eec07537-cead-4d97-9ffd-14c27eca0c52_frd.txt with utf-8 encoding, trying next...
+2025-10-17 08:03:48 - utils.file_manager - WARNING - Failed to decode uploads\eec07537-cead-4d97-9ffd-14c27eca0c52_frd.txt with utf-8-sig encoding, trying next...
+2025-10-17 08:03:48 - utils.file_manager - WARNING - Failed to decode uploads\eec07537-cead-4d97-9ffd-14c27eca0c52_frd.txt with windows-1252 encoding, trying next...
+2025-10-17 08:03:48 - utils.file_manager - INFO - Text file loaded with latin-1 encoding: uploads\eec07537-cead-4d97-9ffd-14c27eca0c52_frd.txt
+2025-10-17 08:03:48 - __main__ - INFO - Starting AI analysis...
+2025-10-17 08:03:48 - services.ai_analyzer - INFO - Starting AI analysis for session: eec07537-cead-4d97-9ffd-14c27eca0c52
+2025-10-17 08:03:48 - services.ai_analyzer - INFO - Extracted 12 requests from collection
+2025-10-17 08:03:48 - services.ai_analyzer - INFO - Identified 2 modules from FRD
+2025-10-17 08:03:48 - services.ai_analyzer - INFO - Grouped requests into 3 module flows
+2025-10-17 08:03:48 - services.ai_analyzer - INFO - Saved sub-collection: sub_collections/eec07537-cead-4d97-9ffd-14c27eca0c52_product_collection.json
+2025-10-17 08:03:48 - services.ai_analyzer - INFO - Saved sub-collection: sub_collections/eec07537-cead-4d97-9ffd-14c27eca0c52_order_collection.json
+2025-10-17 08:03:48 - services.ai_analyzer - INFO - Saved sub-collection: sub_collections/eec07537-cead-4d97-9ffd-14c27eca0c52_general_collection.json
+2025-10-17 08:03:48 - services.ai_analyzer - INFO - AI analysis completed for session: eec07537-cead-4d97-9ffd-14c27eca0c52
+2025-10-17 08:03:48 - __main__ - INFO - Starting Newman execution...
+2025-10-17 08:03:48 - services.newman_executor - INFO - Starting Newman execution for session: eec07537-cead-4d97-9ffd-14c27eca0c52
+2025-10-17 08:03:48 - services.newman_executor - INFO - Created environment file: temp_env_eec07537-cead-4d97-9ffd-14c27eca0c52.json
+2025-10-17 08:03:48 - services.newman_executor - INFO - Executing module: product
+2025-10-17 08:03:48 - services.newman_executor - INFO - Running Newman command: C:\Users\ACER\AppData\Roaming\npm\newman.CMD run sub_collections/eec07537-cead-4d97-9ffd-14c27eca0c52_product_collection.json -e temp_env_eec07537-cead-4d97-9ffd-14c27eca0c52.json --reporters json --reporter-json-export reports/json/eec07537-cead-4d97-9ffd-14c27eca0c52_product_newman.json --timeout-request 30000 --timeout-script 10000 --bail --verbose
+2025-10-17 08:03:50 - services.newman_executor - INFO - Module product completed: 0/1 requests passed
+2025-10-17 08:03:50 - services.newman_executor - INFO - Executing module: order
+2025-10-17 08:03:50 - services.newman_executor - INFO - Running Newman command: C:\Users\ACER\AppData\Roaming\npm\newman.CMD run sub_collections/eec07537-cead-4d97-9ffd-14c27eca0c52_order_collection.json -e temp_env_eec07537-cead-4d97-9ffd-14c27eca0c52.json --reporters json --reporter-json-export reports/json/eec07537-cead-4d97-9ffd-14c27eca0c52_order_newman.json --timeout-request 30000 --timeout-script 10000 --bail --verbose
+2025-10-17 08:03:52 - services.newman_executor - INFO - Module order completed: 0/1 requests passed
+2025-10-17 08:03:52 - services.newman_executor - INFO - Executing module: general
+2025-10-17 08:03:52 - services.newman_executor - INFO - Running Newman command: C:\Users\ACER\AppData\Roaming\npm\newman.CMD run sub_collections/eec07537-cead-4d97-9ffd-14c27eca0c52_general_collection.json -e temp_env_eec07537-cead-4d97-9ffd-14c27eca0c52.json --reporters json --reporter-json-export reports/json/eec07537-cead-4d97-9ffd-14c27eca0c52_general_newman.json --timeout-request 30000 --timeout-script 10000 --bail --verbose
+2025-10-17 08:03:53 - services.newman_executor - INFO - Module general completed: 0/1 requests passed
+2025-10-17 08:03:53 - services.newman_executor - INFO - Newman execution completed for session: eec07537-cead-4d97-9ffd-14c27eca0c52
+2025-10-17 08:03:53 - services.newman_executor - INFO - Cleaned up temp file: temp_env_eec07537-cead-4d97-9ffd-14c27eca0c52.json
+2025-10-17 08:03:53 - __main__ - INFO - Generating reports...
+2025-10-17 08:03:53 - services.report_generator - INFO - Generating reports for session: eec07537-cead-4d97-9ffd-14c27eca0c52
+2025-10-17 08:03:53 - services.report_generator - INFO - JSON report saved: reports/json/eec07537-cead-4d97-9ffd-14c27eca0c52_report.json
+2025-10-17 08:03:53 - services.report_generator - INFO - PDF report saved: reports/pdf/eec07537-cead-4d97-9ffd-14c27eca0c52_report.pdf
+2025-10-17 08:03:53 - services.report_generator - INFO - Reports generated successfully for session: eec07537-cead-4d97-9ffd-14c27eca0c52
+2025-10-17 08:03:53 - __main__ - INFO - Testing session completed: eec07537-cead-4d97-9ffd-14c27eca0c52
+2025-10-17 08:10:00 - __main__ - INFO - Application shutting down
+2025-10-17 08:14:57 - root - INFO - Logging configured - Level: INFO, File: logs/integration_testing_20251017.log
+2025-10-17 08:14:58 - __main__ - WARNING - LangGraph AI analyzer not available: cannot import name 'InputTokenDetails' from 'langchain_core.messages.ai' (C:\Users\ACER\AppData\Local\Programs\Python\Python310\lib\site-packages\langchain_core\messages\ai.py)
+2025-10-17 08:14:58 - __main__ - INFO - Using pattern-based AI analyzer
+2025-10-17 08:14:58 - __main__ - INFO - Application started - directories created
+2025-10-17 08:15:02 - __main__ - INFO - Starting new testing session: 7d2b61eb-77e9-4454-818b-e0f50b0d8955
+2025-10-17 08:15:02 - utils.file_manager - INFO - File saved: uploads\7d2b61eb-77e9-4454-818b-e0f50b0d8955_collection.json
+2025-10-17 08:15:02 - utils.file_manager - INFO - File saved: uploads\7d2b61eb-77e9-4454-818b-e0f50b0d8955_frd.txt
+2025-10-17 08:15:02 - __main__ - INFO - Files uploaded: uploads\7d2b61eb-77e9-4454-818b-e0f50b0d8955_collection.json, uploads\7d2b61eb-77e9-4454-818b-e0f50b0d8955_frd.txt
+2025-10-17 08:15:02 - utils.file_manager - INFO - JSON file loaded: uploads\7d2b61eb-77e9-4454-818b-e0f50b0d8955_collection.json
+2025-10-17 08:15:02 - utils.file_manager - WARNING - File uploads\7d2b61eb-77e9-4454-818b-e0f50b0d8955_frd.txt appears to be a PDF. Consider using a PDF parser for better text extraction.
+2025-10-17 08:15:02 - utils.file_manager - WARNING - Failed to decode uploads\7d2b61eb-77e9-4454-818b-e0f50b0d8955_frd.txt with utf-8 encoding, trying next...
+2025-10-17 08:15:02 - utils.file_manager - WARNING - Failed to decode uploads\7d2b61eb-77e9-4454-818b-e0f50b0d8955_frd.txt with utf-8-sig encoding, trying next...
+2025-10-17 08:15:02 - utils.file_manager - WARNING - Failed to decode uploads\7d2b61eb-77e9-4454-818b-e0f50b0d8955_frd.txt with windows-1252 encoding, trying next...
+2025-10-17 08:15:02 - utils.file_manager - INFO - Text file loaded with latin-1 encoding: uploads\7d2b61eb-77e9-4454-818b-e0f50b0d8955_frd.txt
+2025-10-17 08:15:02 - __main__ - INFO - Starting AI analysis...
+2025-10-17 08:15:02 - services.ai_analyzer - INFO - Starting AI analysis for session: 7d2b61eb-77e9-4454-818b-e0f50b0d8955
+2025-10-17 08:15:02 - services.ai_analyzer - INFO - Extracted 12 requests from collection
+2025-10-17 08:15:02 - services.ai_analyzer - INFO - Identified 2 modules from FRD
+2025-10-17 08:15:02 - services.ai_analyzer - INFO - Grouped requests into 3 module flows
+2025-10-17 08:15:02 - services.ai_analyzer - INFO - Saved sub-collection: sub_collections/7d2b61eb-77e9-4454-818b-e0f50b0d8955_product_collection.json
+2025-10-17 08:15:02 - services.ai_analyzer - INFO - Saved sub-collection: sub_collections/7d2b61eb-77e9-4454-818b-e0f50b0d8955_order_collection.json
+2025-10-17 08:15:02 - services.ai_analyzer - INFO - Saved sub-collection: sub_collections/7d2b61eb-77e9-4454-818b-e0f50b0d8955_general_collection.json
+2025-10-17 08:15:02 - services.ai_analyzer - INFO - AI analysis completed for session: 7d2b61eb-77e9-4454-818b-e0f50b0d8955
+2025-10-17 08:15:02 - __main__ - INFO - Starting Newman execution...
+2025-10-17 08:15:02 - services.newman_executor - INFO - Starting Newman execution for session: 7d2b61eb-77e9-4454-818b-e0f50b0d8955
+2025-10-17 08:15:02 - services.newman_executor - INFO - Created environment file: temp_env_7d2b61eb-77e9-4454-818b-e0f50b0d8955.json
+2025-10-17 08:15:02 - services.newman_executor - INFO - Executing module: product
+2025-10-17 08:15:02 - services.newman_executor - INFO - Running Newman command: C:\Users\ACER\AppData\Roaming\npm\newman.CMD run sub_collections/7d2b61eb-77e9-4454-818b-e0f50b0d8955_product_collection.json -e temp_env_7d2b61eb-77e9-4454-818b-e0f50b0d8955.json --reporters json --reporter-json-export reports/json/7d2b61eb-77e9-4454-818b-e0f50b0d8955_product_newman.json --timeout-request 30000 --timeout-script 10000 --bail --verbose
+2025-10-17 08:15:06 - services.newman_executor - INFO - Module product completed: 5/5 requests passed
+2025-10-17 08:15:06 - services.newman_executor - INFO - Executing module: order
+2025-10-17 08:15:06 - services.newman_executor - INFO - Running Newman command: C:\Users\ACER\AppData\Roaming\npm\newman.CMD run sub_collections/7d2b61eb-77e9-4454-818b-e0f50b0d8955_order_collection.json -e temp_env_7d2b61eb-77e9-4454-818b-e0f50b0d8955.json --reporters json --reporter-json-export reports/json/7d2b61eb-77e9-4454-818b-e0f50b0d8955_order_newman.json --timeout-request 30000 --timeout-script 10000 --bail --verbose
+2025-10-17 08:15:09 - services.newman_executor - INFO - Module order completed: 5/5 requests passed
+2025-10-17 08:15:09 - services.newman_executor - INFO - Executing module: general
+2025-10-17 08:15:09 - services.newman_executor - INFO - Running Newman command: C:\Users\ACER\AppData\Roaming\npm\newman.CMD run sub_collections/7d2b61eb-77e9-4454-818b-e0f50b0d8955_general_collection.json -e temp_env_7d2b61eb-77e9-4454-818b-e0f50b0d8955.json --reporters json --reporter-json-export reports/json/7d2b61eb-77e9-4454-818b-e0f50b0d8955_general_newman.json --timeout-request 30000 --timeout-script 10000 --bail --verbose
+2025-10-17 08:15:13 - services.newman_executor - INFO - Module general completed: 14/14 requests passed
+2025-10-17 08:15:13 - services.newman_executor - INFO - Newman execution completed for session: 7d2b61eb-77e9-4454-818b-e0f50b0d8955
+2025-10-17 08:15:13 - services.newman_executor - INFO - Cleaned up temp file: temp_env_7d2b61eb-77e9-4454-818b-e0f50b0d8955.json
+2025-10-17 08:15:13 - __main__ - INFO - Generating reports...
+2025-10-17 08:15:13 - services.report_generator - INFO - Generating reports for session: 7d2b61eb-77e9-4454-818b-e0f50b0d8955
+2025-10-17 08:15:13 - services.report_generator - INFO - JSON report saved: reports/json/7d2b61eb-77e9-4454-818b-e0f50b0d8955_report.json
+2025-10-17 08:15:13 - services.report_generator - INFO - PDF report saved: reports/pdf/7d2b61eb-77e9-4454-818b-e0f50b0d8955_report.pdf
+2025-10-17 08:15:13 - services.report_generator - INFO - Reports generated successfully for session: 7d2b61eb-77e9-4454-818b-e0f50b0d8955
+2025-10-17 08:15:13 - __main__ - INFO - Testing session completed: 7d2b61eb-77e9-4454-818b-e0f50b0d8955
+2025-10-17 08:28:57 - root - INFO - Logging configured - Level: INFO, File: logs/integration_testing_20251017.log
+2025-10-17 08:28:58 - __main__ - WARNING - LangGraph AI analyzer not available: cannot import name 'InputTokenDetails' from 'langchain_core.messages.ai' (C:\Users\ACER\AppData\Local\Programs\Python\Python310\lib\site-packages\langchain_core\messages\ai.py)
+2025-10-17 08:28:58 - __main__ - INFO - Using pattern-based AI analyzer
+2025-10-17 08:28:59 - __main__ - INFO - Application started - directories created
+2025-10-17 08:28:59 - __main__ - INFO - Application shutting down
+2025-10-17 08:29:15 - root - INFO - Logging configured - Level: INFO, File: logs/integration_testing_20251017.log
+2025-10-17 08:29:16 - __main__ - WARNING - LangGraph AI analyzer not available: cannot import name 'InputTokenDetails' from 'langchain_core.messages.ai' (C:\Users\ACER\AppData\Local\Programs\Python\Python310\lib\site-packages\langchain_core\messages\ai.py)
+2025-10-17 08:29:16 - __main__ - INFO - Using pattern-based AI analyzer
+2025-10-17 08:29:16 - __main__ - INFO - Application started - directories created
+2025-10-17 08:30:40 - __main__ - INFO - Starting new testing session: f17ceba3-32f0-4394-86c0-67c4f80f7997
+2025-10-17 08:30:40 - utils.file_manager - INFO - File saved: uploads\f17ceba3-32f0-4394-86c0-67c4f80f7997_collection.json
+2025-10-17 08:30:40 - utils.file_manager - INFO - File saved: uploads\f17ceba3-32f0-4394-86c0-67c4f80f7997_frd.txt
+2025-10-17 08:30:40 - __main__ - INFO - Files uploaded: uploads\f17ceba3-32f0-4394-86c0-67c4f80f7997_collection.json, uploads\f17ceba3-32f0-4394-86c0-67c4f80f7997_frd.txt
+2025-10-17 08:30:40 - utils.file_manager - INFO - JSON file loaded: uploads\f17ceba3-32f0-4394-86c0-67c4f80f7997_collection.json
+2025-10-17 08:30:40 - utils.file_manager - WARNING - File uploads\f17ceba3-32f0-4394-86c0-67c4f80f7997_frd.txt appears to be a PDF. Consider using a PDF parser for better text extraction.
+2025-10-17 08:30:40 - utils.file_manager - WARNING - Failed to decode uploads\f17ceba3-32f0-4394-86c0-67c4f80f7997_frd.txt with utf-8 encoding, trying next...
+2025-10-17 08:30:40 - utils.file_manager - WARNING - Failed to decode uploads\f17ceba3-32f0-4394-86c0-67c4f80f7997_frd.txt with utf-8-sig encoding, trying next...
+2025-10-17 08:30:40 - utils.file_manager - WARNING - Failed to decode uploads\f17ceba3-32f0-4394-86c0-67c4f80f7997_frd.txt with windows-1252 encoding, trying next...
+2025-10-17 08:30:40 - utils.file_manager - INFO - Text file loaded with latin-1 encoding: uploads\f17ceba3-32f0-4394-86c0-67c4f80f7997_frd.txt
+2025-10-17 08:30:40 - __main__ - INFO - Starting AI analysis...
+2025-10-17 08:30:40 - services.ai_analyzer - INFO - Starting AI analysis for session: f17ceba3-32f0-4394-86c0-67c4f80f7997
+2025-10-17 08:30:40 - services.ai_analyzer - INFO - Extracted 12 requests from collection
+2025-10-17 08:30:40 - services.ai_analyzer - INFO - Identified 2 modules from FRD
+2025-10-17 08:30:40 - services.ai_analyzer - INFO - Grouped requests into 3 module flows
+2025-10-17 08:30:40 - services.ai_analyzer - INFO - Saved sub-collection: sub_collections/f17ceba3-32f0-4394-86c0-67c4f80f7997_product_collection.json
+2025-10-17 08:30:40 - services.ai_analyzer - INFO - Saved sub-collection: sub_collections/f17ceba3-32f0-4394-86c0-67c4f80f7997_order_collection.json
+2025-10-17 08:30:40 - services.ai_analyzer - INFO - Saved sub-collection: sub_collections/f17ceba3-32f0-4394-86c0-67c4f80f7997_general_collection.json
+2025-10-17 08:30:40 - services.ai_analyzer - INFO - AI analysis completed for session: f17ceba3-32f0-4394-86c0-67c4f80f7997
+2025-10-17 08:30:40 - __main__ - INFO - Starting Newman execution...
+2025-10-17 08:30:40 - services.newman_executor - INFO - Starting Newman execution for session: f17ceba3-32f0-4394-86c0-67c4f80f7997
+2025-10-17 08:30:40 - services.newman_executor - INFO - Created environment file: temp_env_f17ceba3-32f0-4394-86c0-67c4f80f7997.json
+2025-10-17 08:30:40 - services.newman_executor - INFO - Executing module: product
+2025-10-17 08:30:40 - services.newman_executor - INFO - Running Newman command: C:\Users\ACER\AppData\Roaming\npm\newman.CMD run sub_collections/f17ceba3-32f0-4394-86c0-67c4f80f7997_product_collection.json -e temp_env_f17ceba3-32f0-4394-86c0-67c4f80f7997.json --reporters json --reporter-json-export reports/json/f17ceba3-32f0-4394-86c0-67c4f80f7997_product_newman.json --timeout-request 30000 --timeout-script 10000 --bail --verbose
+2025-10-17 08:30:43 - services.newman_executor - ERROR - Error executing module product: 'charmap' codec can't decode byte 0x9d in position 4910: character maps to <undefined>
+2025-10-17 08:30:43 - services.newman_executor - WARNING - Module product execution failed: 'charmap' codec can't decode byte 0x9d in position 4910: character maps to <undefined>
+2025-10-17 08:30:43 - services.newman_executor - INFO - Executing module: order
+2025-10-17 08:30:43 - services.newman_executor - INFO - Running Newman command: C:\Users\ACER\AppData\Roaming\npm\newman.CMD run sub_collections/f17ceba3-32f0-4394-86c0-67c4f80f7997_order_collection.json -e temp_env_f17ceba3-32f0-4394-86c0-67c4f80f7997.json --reporters json --reporter-json-export reports/json/f17ceba3-32f0-4394-86c0-67c4f80f7997_order_newman.json --timeout-request 30000 --timeout-script 10000 --bail --verbose
+2025-10-17 08:30:45 - services.newman_executor - ERROR - Error executing module order: 'charmap' codec can't decode byte 0x9d in position 1627: character maps to <undefined>
+2025-10-17 08:30:45 - services.newman_executor - WARNING - Module order execution failed: 'charmap' codec can't decode byte 0x9d in position 1627: character maps to <undefined>
+2025-10-17 08:30:46 - services.newman_executor - INFO - Executing module: general
+2025-10-17 08:30:46 - services.newman_executor - INFO - Running Newman command: C:\Users\ACER\AppData\Roaming\npm\newman.CMD run sub_collections/f17ceba3-32f0-4394-86c0-67c4f80f7997_general_collection.json -e temp_env_f17ceba3-32f0-4394-86c0-67c4f80f7997.json --reporters json --reporter-json-export reports/json/f17ceba3-32f0-4394-86c0-67c4f80f7997_general_newman.json --timeout-request 30000 --timeout-script 10000 --bail --verbose
+2025-10-17 08:30:49 - services.newman_executor - ERROR - Error executing module general: 'charmap' codec can't decode byte 0x9d in position 6551: character maps to <undefined>
+2025-10-17 08:30:49 - services.newman_executor - WARNING - Module general execution failed: 'charmap' codec can't decode byte 0x9d in position 6551: character maps to <undefined>
+2025-10-17 08:30:49 - services.newman_executor - INFO - Newman execution completed for session: f17ceba3-32f0-4394-86c0-67c4f80f7997
+2025-10-17 08:30:49 - services.newman_executor - INFO - Cleaned up temp file: temp_env_f17ceba3-32f0-4394-86c0-67c4f80f7997.json
+2025-10-17 08:30:49 - __main__ - INFO - Generating reports...
+2025-10-17 08:30:49 - services.report_generator - INFO - Generating reports for session: f17ceba3-32f0-4394-86c0-67c4f80f7997
+2025-10-17 08:30:49 - services.report_generator - INFO - JSON report saved: reports/json/f17ceba3-32f0-4394-86c0-67c4f80f7997_report.json
+2025-10-17 08:30:49 - services.report_generator - INFO - PDF report saved: reports/pdf/f17ceba3-32f0-4394-86c0-67c4f80f7997_report.pdf
+2025-10-17 08:30:49 - services.report_generator - INFO - Reports generated successfully for session: f17ceba3-32f0-4394-86c0-67c4f80f7997
+2025-10-17 08:30:49 - __main__ - INFO - Testing session completed: f17ceba3-32f0-4394-86c0-67c4f80f7997
+2025-10-17 08:44:23 - __main__ - INFO - Starting new testing session: 5c2f433c-43b6-4ce2-9be0-81c428417b5c
+2025-10-17 08:44:23 - utils.file_manager - INFO - File saved: uploads\5c2f433c-43b6-4ce2-9be0-81c428417b5c_collection.json
+2025-10-17 08:44:23 - utils.file_manager - INFO - File saved: uploads\5c2f433c-43b6-4ce2-9be0-81c428417b5c_frd.txt
+2025-10-17 08:44:23 - __main__ - INFO - Files uploaded: uploads\5c2f433c-43b6-4ce2-9be0-81c428417b5c_collection.json, uploads\5c2f433c-43b6-4ce2-9be0-81c428417b5c_frd.txt
+2025-10-17 08:44:23 - utils.file_manager - INFO - JSON file loaded: uploads\5c2f433c-43b6-4ce2-9be0-81c428417b5c_collection.json
+2025-10-17 08:44:23 - utils.file_manager - INFO - Text file loaded with utf-8 encoding: uploads\5c2f433c-43b6-4ce2-9be0-81c428417b5c_frd.txt
+2025-10-17 08:44:23 - __main__ - INFO - Starting AI analysis...
+2025-10-17 08:44:23 - services.ai_analyzer - INFO - Starting AI analysis for session: 5c2f433c-43b6-4ce2-9be0-81c428417b5c
+2025-10-17 08:44:23 - services.ai_analyzer - INFO - Extracted 3 requests from collection
+2025-10-17 08:44:23 - services.ai_analyzer - INFO - Identified 3 modules from FRD
+2025-10-17 08:44:23 - services.ai_analyzer - INFO - Grouped requests into 3 module flows
+2025-10-17 08:44:23 - services.ai_analyzer - INFO - Saved sub-collection: sub_collections/5c2f433c-43b6-4ce2-9be0-81c428417b5c_auth_collection.json
+2025-10-17 08:44:23 - services.ai_analyzer - INFO - Saved sub-collection: sub_collections/5c2f433c-43b6-4ce2-9be0-81c428417b5c_user_collection.json
+2025-10-17 08:44:23 - services.ai_analyzer - INFO - Saved sub-collection: sub_collections/5c2f433c-43b6-4ce2-9be0-81c428417b5c_general_collection.json
+2025-10-17 08:44:23 - services.ai_analyzer - INFO - AI analysis completed for session: 5c2f433c-43b6-4ce2-9be0-81c428417b5c
+2025-10-17 08:44:23 - __main__ - INFO - Starting Newman execution...
+2025-10-17 08:44:23 - services.newman_executor - INFO - Starting Newman execution for session: 5c2f433c-43b6-4ce2-9be0-81c428417b5c
+2025-10-17 08:44:23 - services.newman_executor - INFO - Created environment file: temp_env_5c2f433c-43b6-4ce2-9be0-81c428417b5c.json
+2025-10-17 08:44:23 - services.newman_executor - INFO - Executing module: auth
+2025-10-17 08:44:23 - services.newman_executor - INFO - Running Newman command: C:\Users\ACER\AppData\Roaming\npm\newman.CMD run sub_collections/5c2f433c-43b6-4ce2-9be0-81c428417b5c_auth_collection.json -e temp_env_5c2f433c-43b6-4ce2-9be0-81c428417b5c.json --reporters json --reporter-json-export reports/json/5c2f433c-43b6-4ce2-9be0-81c428417b5c_auth_newman.json --timeout-request 30000 --timeout-script 10000 --bail --verbose
+2025-10-17 08:44:25 - services.newman_executor - ERROR - Error executing module auth: 'charmap' codec can't decode byte 0x9d in position 4763: character maps to <undefined>
+2025-10-17 08:44:25 - services.newman_executor - WARNING - Module auth execution failed: 'charmap' codec can't decode byte 0x9d in position 4763: character maps to <undefined>
+2025-10-17 08:44:25 - services.newman_executor - INFO - Executing module: user
+2025-10-17 08:44:25 - services.newman_executor - INFO - Running Newman command: C:\Users\ACER\AppData\Roaming\npm\newman.CMD run sub_collections/5c2f433c-43b6-4ce2-9be0-81c428417b5c_user_collection.json -e temp_env_5c2f433c-43b6-4ce2-9be0-81c428417b5c.json --reporters json --reporter-json-export reports/json/5c2f433c-43b6-4ce2-9be0-81c428417b5c_user_newman.json --timeout-request 30000 --timeout-script 10000 --bail --verbose
+2025-10-17 08:44:26 - services.newman_executor - ERROR - Error executing module user: 'charmap' codec can't decode byte 0x9d in position 4763: character maps to <undefined>
+2025-10-17 08:44:26 - services.newman_executor - WARNING - Module user execution failed: 'charmap' codec can't decode byte 0x9d in position 4763: character maps to <undefined>
+2025-10-17 08:44:26 - services.newman_executor - INFO - Executing module: general
+2025-10-17 08:44:26 - services.newman_executor - INFO - Running Newman command: C:\Users\ACER\AppData\Roaming\npm\newman.CMD run sub_collections/5c2f433c-43b6-4ce2-9be0-81c428417b5c_general_collection.json -e temp_env_5c2f433c-43b6-4ce2-9be0-81c428417b5c.json --reporters json --reporter-json-export reports/json/5c2f433c-43b6-4ce2-9be0-81c428417b5c_general_newman.json --timeout-request 30000 --timeout-script 10000 --bail --verbose
+2025-10-17 08:44:27 - services.newman_executor - ERROR - Error executing module general: 'charmap' codec can't decode byte 0x9d in position 4763: character maps to <undefined>
+2025-10-17 08:44:27 - services.newman_executor - WARNING - Module general execution failed: 'charmap' codec can't decode byte 0x9d in position 4763: character maps to <undefined>
+2025-10-17 08:44:27 - services.newman_executor - INFO - Newman execution completed for session: 5c2f433c-43b6-4ce2-9be0-81c428417b5c
+2025-10-17 08:44:27 - services.newman_executor - INFO - Cleaned up temp file: temp_env_5c2f433c-43b6-4ce2-9be0-81c428417b5c.json
+2025-10-17 08:44:27 - __main__ - INFO - Generating reports...
+2025-10-17 08:44:27 - services.report_generator - INFO - Generating reports for session: 5c2f433c-43b6-4ce2-9be0-81c428417b5c
+2025-10-17 08:44:27 - services.report_generator - INFO - JSON report saved: reports/json/5c2f433c-43b6-4ce2-9be0-81c428417b5c_report.json
+2025-10-17 08:44:27 - services.report_generator - INFO - PDF report saved: reports/pdf/5c2f433c-43b6-4ce2-9be0-81c428417b5c_report.pdf
+2025-10-17 08:44:27 - services.report_generator - INFO - Reports generated successfully for session: 5c2f433c-43b6-4ce2-9be0-81c428417b5c
+2025-10-17 08:44:27 - __main__ - INFO - Testing session completed: 5c2f433c-43b6-4ce2-9be0-81c428417b5c
+2025-10-17 08:44:56 - root - INFO - Logging configured - Level: INFO, File: logs/integration_testing_20251017.log
+2025-10-17 08:44:58 - __main__ - WARNING - LangGraph AI analyzer not available: cannot import name 'InputTokenDetails' from 'langchain_core.messages.ai' (C:\Users\ACER\AppData\Local\Programs\Python\Python310\lib\site-packages\langchain_core\messages\ai.py)
+2025-10-17 08:44:58 - __main__ - INFO - Using pattern-based AI analyzer
+2025-10-17 08:44:58 - __main__ - INFO - Application started - directories created

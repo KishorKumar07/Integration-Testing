@@ -1,0 +1,921 @@
+{
+  "collection": {
+    "item": [
+      {
+        "id": "ecfac41d-3add-4603-ac5f-32c20523ba78",
+        "name": "Register (Customer)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "auth",
+              "register"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"name\": \"{{customerName}}\",\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"{{customerPassword}}\"\n}"
+          }
+        },
+        "response": [],
+        "event": []
+      },
+      {
+        "id": "09e84269-3be3-444e-92ef-2a1978d3b7d8",
+        "name": "Login (Customer)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "auth",
+              "login"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"{{customerPassword}}\"\n}"
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "03473b4f-b84b-41fa-a3f7-c60ac43e23d6",
+              "type": "text/javascript",
+              "exec": [
+                "const json = pm.response.json();",
+                "pm.collectionVariables.set('accessToken', json.accessToken || '');",
+                "pm.collectionVariables.set('refreshToken', json.refreshToken || '');"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "b8559785-9a1f-4140-917c-35370d944620",
+        "name": "Me (Customer)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "auth",
+              "me"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{accessToken}}"
+            }
+          ],
+          "method": "GET"
+        },
+        "response": [],
+        "event": []
+      },
+      {
+        "id": "8ddb5a10-f100-4798-875e-fb31b171db4d",
+        "name": "Create Order (Customer)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "orders"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{accessToken}}"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"items\": [\n    { \"product\": \"{{productId}}\", \"quantity\": 2 }\n  ]\n}"
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "63eef8e0-019d-43f1-9bf5-6117710c5de1",
+              "type": "text/javascript",
+              "exec": [
+                "const json = pm.response.json();",
+                "if (json.order && json.order._id) pm.collectionVariables.set('orderId', json.order._id);"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "d42a8e2f-d8f9-4b98-98f9-eacba9501b43",
+        "name": "My Orders (Customer)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "orders",
+              "me"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{accessToken}}"
+            }
+          ],
+          "method": "GET"
+        },
+        "response": [],
+        "event": []
+      },
+      {
+        "id": "98cbb11d-6524-4302-97d5-2ef5adfbda5c",
+        "name": "List Orders (Admin)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "orders"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{adminAccessToken}}"
+            }
+          ],
+          "method": "GET"
+        },
+        "response": [],
+        "event": []
+      },
+      {
+        "id": "69b16dca-ce6d-4dd9-9173-ae619cc84001",
+        "name": "Update Order Status (Admin)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "orders",
+              "{{orderId}}",
+              "status"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{adminAccessToken}}"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "PATCH",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"status\": \"shipped\"\n}"
+          }
+        },
+        "response": [],
+        "event": []
+      },
+      {
+        "id": "ab977a3b-9d67-4d0b-ab75-99e4b5dd8f7c",
+        "name": "Register (Customer)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "auth",
+              "register"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"name\": \"{{customerName}}\",\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"{{customerPassword}}\"\n}"
+          }
+        },
+        "response": [],
+        "event": []
+      },
+      {
+        "id": "e1a1d5ee-de7d-4d98-9255-e730be5d7a39",
+        "name": "Login (Customer)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "auth",
+              "login"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"{{customerPassword}}\"\n}"
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "edb17a39-d7fa-4a0f-a4c0-6e75d858450c",
+              "type": "text/javascript",
+              "exec": [
+                "const json = pm.response.json();",
+                "pm.collectionVariables.set('accessToken', json.accessToken || '');",
+                "pm.collectionVariables.set('refreshToken', json.refreshToken || '');"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "5a9a3efe-50f3-4b47-a804-feea91bc2858",
+        "name": "Me (Customer)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "auth",
+              "me"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{accessToken}}"
+            }
+          ],
+          "method": "GET"
+        },
+        "response": [],
+        "event": []
+      },
+      {
+        "id": "2ea039c8-a0bf-47b7-9e0a-4677cabc9db2",
+        "name": "Create Product (Admin)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "products"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{adminAccessToken}}"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"title\": \"Acme Wireless Headphones\",\n  \"description\": \"Noise-cancelling over-ear Bluetooth headphones.\",\n  \"price\": 129.99,\n  \"stock\": 50,\n  \"category\": \"electronics\",\n  \"images\": [\"https://picsum.photos/seed/headphones/800/600\"]\n}"
+          },
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "type": "string",
+                "value": "{{accessToken}}",
+                "key": "token"
+              }
+            ]
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "3efc1c3d-e30e-4815-88f1-0622120f091e",
+              "type": "text/javascript",
+              "packages": {},
+              "exec": [
+                "const json = pm.response.json();",
+                "if (json.product && json.product._id) pm.collectionVariables.set('productId', json.product._id);"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "9f571d62-77b0-421e-9111-d88e23d31c6f",
+        "name": "Get Product (Public)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "products",
+              "{{productId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": []
+      },
+      {
+        "id": "e72c66bf-6da8-425b-83e1-72b2735a6011",
+        "name": "Update Product (Admin)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "products",
+              "{{productId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{adminAccessToken}}"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"price\": 119.99,\n  \"stock\": 45\n}"
+          }
+        },
+        "response": [],
+        "event": []
+      },
+      {
+        "id": "0edcca6b-14a9-4cac-a251-b9f6aba463bb",
+        "name": "Delete Product (Admin)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "products",
+              "{{productId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{adminAccessToken}}"
+            }
+          ],
+          "method": "DELETE"
+        },
+        "response": [],
+        "event": []
+      }
+    ],
+    "event": [
+      {
+        "listen": "prerequest",
+        "script": {
+          "id": "1dbf6eba-9736-48cf-871b-2b8ba63fc4a4",
+          "type": "text/javascript",
+          "exec": [
+            "// Collection-level test script for general module",
+            "// Generated automatically for integration testing",
+            "",
+            "pm.test(\"Module general - Collection Status\", function () {",
+            "    console.log(\"Starting general module execution\");",
+            "    console.log(\"Requests in this module: 14\");",
+            "    console.log(\"Dependencies: \");",
+            "});",
+            "",
+            "pm.test(\"Environment Variables Check\", function () {",
+            "    // Check if required environment variables are set",
+            "    const requiredVars = [\"base_url\"];  // Add more as needed",
+            "    ",
+            "    requiredVars.forEach(varName => {",
+            "        const value = pm.environment.get(varName);",
+            "        pm.expect(value).to.not.be.undefined;",
+            "        console.log(`✓ ${varName}: ${value}`);",
+            "    });",
+            "});",
+            "",
+            "// Set collection start time",
+            "pm.globals.set(\"general_start_time\", new Date().getTime());"
+          ],
+          "_lastExecutionId": "d571d3fc-700a-446a-a742-98656a649a61"
+        }
+      }
+    ],
+    "variable": [
+      {
+        "type": "any",
+        "value": "http://localhost:4000",
+        "key": "baseUrl"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "accessToken"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "refreshToken"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "adminAccessToken"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "productId"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "orderId"
+      },
+      {
+        "type": "any",
+        "value": "Jane Doe",
+        "key": "customerName"
+      },
+      {
+        "type": "any",
+        "value": "jane.customer@example.com",
+        "key": "customerEmail"
+      },
+      {
+        "type": "any",
+        "value": "Password123!",
+        "key": "customerPassword"
+      },
+      {
+        "type": "any",
+        "value": "admin@example.com",
+        "key": "adminEmail"
+      },
+      {
+        "type": "any",
+        "value": "AdminPass123!",
+        "key": "adminPassword"
+      }
+    ],
+    "info": {
+      "_postman_id": "e528fba0-ce14-4f60-9428-c19d016ad91e",
+      "name": "E-Commerce API - general",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+      "description": {
+        "content": "General API requests",
+        "type": "text/plain"
+      }
+    }
+  },
+  "environment": {
+    "id": "eec07537-cead-4d97-9ffd-14c27eca0c52-environment",
+    "name": "Integration Test Environment - eec07537-cead-4d97-9ffd-14c27eca0c52",
+    "values": [
+      {
+        "type": "any",
+        "value": "https://api.example.com",
+        "key": "base_url"
+      },
+      {
+        "type": "any",
+        "value": "eec07537-cead-4d97-9ffd-14c27eca0c52",
+        "key": "session_id"
+      },
+      {
+        "type": "any",
+        "value": "2025-10-17T08:03:48.456035",
+        "key": "timestamp"
+      }
+    ]
+  },
+  "globals": {
+    "id": "d30ae190-fa17-48c8-883d-352addc52fae",
+    "values": [
+      {
+        "type": "any",
+        "value": 1760668433640,
+        "key": "general_start_time"
+      }
+    ]
+  },
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 1,
+        "pending": 0,
+        "failed": 1
+      },
+      "tests": {
+        "total": 0,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 2,
+        "pending": 0,
+        "failed": 0
+      },
+      "testScripts": {
+        "total": 0,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "timings": {
+      "responseAverage": 0,
+      "responseMin": 0,
+      "responseMax": 0,
+      "responseSd": 0,
+      "dnsAverage": 0,
+      "dnsMin": 0,
+      "dnsMax": 0,
+      "dnsSd": 0,
+      "firstByteAverage": 0,
+      "firstByteMin": 0,
+      "firstByteMax": 0,
+      "firstByteSd": 0,
+      "started": 1760668433624,
+      "completed": 1760668433707
+    },
+    "executions": [
+      {
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 14,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "24c660c4-5241-487b-8fb6-e6b05b280705",
+          "httpRequestId": "041419a6-7223-4304-b147-99bc0d1ada10"
+        },
+        "item": {
+          "id": "ecfac41d-3add-4603-ac5f-32c20523ba78",
+          "name": "Register (Customer)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{customerName}}\",\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"{{customerPassword}}\"\n}"
+            }
+          },
+          "response": [],
+          "event": []
+        },
+        "assertions": [
+          {
+            "assertion": "Module general - Collection Status",
+            "skipped": false
+          },
+          {
+            "assertion": "Environment Variables Check",
+            "skipped": false
+          }
+        ],
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "4000",
+            "path": [
+              "api",
+              "auth",
+              "register"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "51ebc753-40ad-4c46-b2b1-c02da68cf969",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:4000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"name\": \"Jane Doe\",\n  \"email\": \"jane.customer@example.com\",\n  \"password\": \"Password123!\"\n}"
+          }
+        },
+        "id": "ecfac41d-3add-4603-ac5f-32c20523ba78",
+        "requestError": {
+          "errno": -4078,
+          "code": "ECONNREFUSED",
+          "syscall": "connect",
+          "address": "127.0.0.1",
+          "port": 4000
+        }
+      }
+    ],
+    "transfers": {
+      "responseTotal": 0
+    },
+    "failures": [
+      {
+        "error": {
+          "errno": -4078,
+          "code": "ECONNREFUSED",
+          "syscall": "connect",
+          "address": "127.0.0.1",
+          "port": 4000,
+          "name": "Error",
+          "message": "connect ECONNREFUSED 127.0.0.1:4000",
+          "stack": "Error: connect ECONNREFUSED 127.0.0.1:4000\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1606:16)",
+          "checksum": "de7fc8a0d16a57e85f5dad383eefb587",
+          "id": "2beb9dbd-ef88-4649-98fa-36dfa4fc361a",
+          "timestamp": 1760668433690,
+          "stacktrace": [
+            {
+              "fileName": "node:net",
+              "lineNumber": 1606,
+              "functionName": "TCPConnectWrap.afterConnect [as oncomplete]",
+              "typeName": "TCPConnectWrap",
+              "methodName": "afterConnect [as oncomplete]",
+              "columnNumber": 16,
+              "native": false
+            }
+          ]
+        },
+        "at": "request",
+        "source": {
+          "id": "ecfac41d-3add-4603-ac5f-32c20523ba78",
+          "name": "Register (Customer)",
+          "request": {
+            "url": {
+              "protocol": "http",
+              "port": "4000",
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ],
+              "host": [
+                "localhost"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "PostmanRuntime/7.39.1",
+                "system": true
+              },
+              {
+                "key": "Accept",
+                "value": "*/*",
+                "system": true
+              },
+              {
+                "key": "Cache-Control",
+                "value": "no-cache",
+                "system": true
+              },
+              {
+                "key": "Postman-Token",
+                "value": "51ebc753-40ad-4c46-b2b1-c02da68cf969",
+                "system": true
+              },
+              {
+                "key": "Host",
+                "value": "localhost:4000",
+                "system": true
+              },
+              {
+                "key": "Accept-Encoding",
+                "value": "gzip, deflate, br",
+                "system": true
+              },
+              {
+                "key": "Connection",
+                "value": "keep-alive",
+                "system": true
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jane Doe\",\n  \"email\": \"jane.customer@example.com\",\n  \"password\": \"Password123!\"\n}"
+            }
+          },
+          "response": [],
+          "event": []
+        },
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 14,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "24c660c4-5241-487b-8fb6-e6b05b280705",
+          "httpRequestId": "041419a6-7223-4304-b147-99bc0d1ada10"
+        }
+      }
+    ],
+    "error": null
+  }
+}

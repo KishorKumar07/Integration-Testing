@@ -1,0 +1,5509 @@
+{
+  "collection": {
+    "item": [
+      {
+        "id": "c0b0d48a-4ca3-449a-baca-96875082731a",
+        "name": "Register (Customer)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "auth",
+              "register"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"name\": \"{{customerName}}\",\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"{{customerPassword}}\"\n}"
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "b634d27b-72a2-4dd4-adc2-fa542a69f6e4",
+              "type": "text/javascript",
+              "exec": [
+                "",
+                "if (pm.response.code === 201) {",
+                "    const jsonData = pm.response.json();",
+                "    if (jsonData.accessToken) {",
+                "        pm.environment.set(\"accessToken\", jsonData.accessToken);",
+                "        console.log(\"✓ Registration successful, access token saved\");",
+                "    }",
+                "    if (jsonData.user && jsonData.user._id) {",
+                "        pm.environment.set(\"userId\", jsonData.user._id);",
+                "    }",
+                "}"
+              ],
+              "_lastExecutionId": "1b330a01-4def-45f8-a10f-c19a31daae41"
+            }
+          }
+        ]
+      },
+      {
+        "id": "460d4c9f-e214-4649-9787-02b5fddb2e1b",
+        "name": "Login (Customer)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "auth",
+              "login"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"{{customerPassword}}\"\n}"
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "f6ace638-d937-4c4f-99b8-ecfaf3b89560",
+              "type": "text/javascript",
+              "exec": [
+                "const json = pm.response.json();",
+                "pm.collectionVariables.set('accessToken', json.accessToken || '');",
+                "pm.collectionVariables.set('refreshToken', json.refreshToken || '');"
+              ],
+              "_lastExecutionId": "3ccd3eb9-65c0-4e15-849f-69c41cff4d9d"
+            }
+          },
+          {
+            "listen": "test",
+            "script": {
+              "id": "5bb3bf50-2960-40c4-9c5c-7aa64d18cb08",
+              "type": "text/javascript",
+              "exec": [
+                "",
+                "if (pm.response.code === 200) {",
+                "    const jsonData = pm.response.json();",
+                "    if (jsonData.accessToken) {",
+                "        pm.environment.set(\"accessToken\", jsonData.accessToken);",
+                "        console.log(\"✓ Access token saved:\", jsonData.accessToken.substring(0, 20) + \"...\");",
+                "    }",
+                "    if (jsonData.refreshToken) {",
+                "        pm.environment.set(\"refreshToken\", jsonData.refreshToken);",
+                "    }",
+                "    // Check if this is admin login",
+                "    if (jsonData.user && jsonData.user.role === \"admin\") {",
+                "        pm.environment.set(\"adminAccessToken\", jsonData.accessToken);",
+                "        console.log(\"✓ Admin access token saved\");",
+                "    }",
+                "}"
+              ],
+              "_lastExecutionId": "ec39dbfd-fab6-4038-9297-ef0751f26216"
+            }
+          },
+          {
+            "listen": "test",
+            "script": {
+              "id": "eee73f3b-63c2-4700-97ca-6156275ac462",
+              "type": "text/javascript",
+              "exec": [
+                "",
+                "if (pm.response.code === 200) {",
+                "    const jsonData = pm.response.json();",
+                "    if (jsonData.accessToken) {",
+                "        pm.environment.set(\"accessToken\", jsonData.accessToken);",
+                "        console.log(\"✓ Access token saved:\", jsonData.accessToken.substring(0, 20) + \"...\");",
+                "    }",
+                "    if (jsonData.refreshToken) {",
+                "        pm.environment.set(\"refreshToken\", jsonData.refreshToken);",
+                "    }",
+                "    // Check if this is admin login",
+                "    if (jsonData.user && jsonData.user.role === \"admin\") {",
+                "        pm.environment.set(\"adminAccessToken\", jsonData.accessToken);",
+                "        console.log(\"✓ Admin access token saved\");",
+                "    }",
+                "}"
+              ],
+              "_lastExecutionId": "63152651-11a2-4bed-aa46-8438553d4bcd"
+            }
+          }
+        ]
+      },
+      {
+        "id": "f7940913-1252-4094-91c3-6eb455675fd5",
+        "name": "Me (Customer)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "auth",
+              "me"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{accessToken}}"
+            }
+          ],
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "97a4b0d5-30c0-4b59-b3d5-e9689f67befe",
+              "type": "text/javascript",
+              "exec": [
+                "",
+                "// Basic response validation",
+                "if (pm.response.code < 400) {",
+                "    console.log(\"✓ Request successful:\", pm.info.requestName);",
+                "} else {",
+                "    console.log(\"❌ Request failed:\", pm.info.requestName, \"Status:\", pm.response.code);",
+                "}"
+              ],
+              "_lastExecutionId": "0b8d5e94-efa9-40a6-8438-03e61f5e0bbb"
+            }
+          }
+        ]
+      },
+      {
+        "id": "c43384e3-4b1c-4d55-b4f7-8bc59ab178c5",
+        "name": "Create Order (Customer)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "orders"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{accessToken}}"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"items\": [\n    { \"product\": \"{{productId}}\", \"quantity\": 2 }\n  ]\n}"
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "e357c51c-52d6-43a9-964c-90d7c179141c",
+              "type": "text/javascript",
+              "exec": [
+                "const json = pm.response.json();",
+                "if (json.order && json.order._id) pm.collectionVariables.set('orderId', json.order._id);"
+              ],
+              "_lastExecutionId": "15249b0d-4b17-4424-819a-5cd995b9bd70"
+            }
+          },
+          {
+            "listen": "test",
+            "script": {
+              "id": "1241bc4b-b564-4013-937e-09ce0b302ed3",
+              "type": "text/javascript",
+              "exec": [
+                "",
+                "if (pm.response.code === 201) {",
+                "    const jsonData = pm.response.json();",
+                "    if (jsonData.order && jsonData.order._id) {",
+                "        pm.environment.set(\"orderId\", jsonData.order._id);",
+                "        console.log(\"✓ Order created, ID saved:\", jsonData.order._id);",
+                "    }",
+                "}"
+              ],
+              "_lastExecutionId": "e2255793-d4f6-48e2-b34a-d2e595a93f80"
+            }
+          },
+          {
+            "listen": "test",
+            "script": {
+              "id": "ce381244-c6b5-43c2-bca0-ec5d45a22b12",
+              "type": "text/javascript",
+              "exec": [
+                "",
+                "if (pm.response.code === 201) {",
+                "    const jsonData = pm.response.json();",
+                "    if (jsonData.order && jsonData.order._id) {",
+                "        pm.environment.set(\"orderId\", jsonData.order._id);",
+                "        console.log(\"✓ Order created, ID saved:\", jsonData.order._id);",
+                "    }",
+                "}"
+              ],
+              "_lastExecutionId": "5c53404e-191b-4004-a4e7-13d369e5fc62"
+            }
+          }
+        ]
+      },
+      {
+        "id": "44baf286-a453-4707-a308-f9dec815d9da",
+        "name": "My Orders (Customer)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "orders",
+              "me"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{accessToken}}"
+            }
+          ],
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "a9e03d1b-66b1-4e54-9cc7-942182a6175e",
+              "type": "text/javascript",
+              "exec": [
+                "",
+                "// Basic response validation",
+                "if (pm.response.code < 400) {",
+                "    console.log(\"✓ Request successful:\", pm.info.requestName);",
+                "} else {",
+                "    console.log(\"❌ Request failed:\", pm.info.requestName, \"Status:\", pm.response.code);",
+                "}"
+              ],
+              "_lastExecutionId": "cc7b635d-3f15-4997-8cfa-8dd30180d853"
+            }
+          }
+        ]
+      },
+      {
+        "id": "cbb61d6e-c468-4089-b722-0c26525456bd",
+        "name": "List Orders (Admin)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "orders"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{adminAccessToken}}"
+            }
+          ],
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "bb244d15-52d5-48fd-a8fd-506526e34901",
+              "type": "text/javascript",
+              "exec": [
+                "",
+                "// Basic response validation",
+                "if (pm.response.code < 400) {",
+                "    console.log(\"✓ Request successful:\", pm.info.requestName);",
+                "} else {",
+                "    console.log(\"❌ Request failed:\", pm.info.requestName, \"Status:\", pm.response.code);",
+                "}"
+              ],
+              "_lastExecutionId": "c5ce04a6-c1c8-4db0-a338-4f802939380b"
+            }
+          }
+        ]
+      },
+      {
+        "id": "d00432a8-8f04-4651-a942-c9596f42775f",
+        "name": "Update Order Status (Admin)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "orders",
+              "{{orderId}}",
+              "status"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{adminAccessToken}}"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "PATCH",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"status\": \"shipped\"\n}"
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "4ee39ea4-62a4-41fa-9538-f48f1935a5e9",
+              "type": "text/javascript",
+              "exec": [
+                "",
+                "// Basic response validation",
+                "if (pm.response.code < 400) {",
+                "    console.log(\"✓ Request successful:\", pm.info.requestName);",
+                "} else {",
+                "    console.log(\"❌ Request failed:\", pm.info.requestName, \"Status:\", pm.response.code);",
+                "}"
+              ],
+              "_lastExecutionId": "65bcd786-7859-4320-98a3-d8ee1b5ab27e"
+            }
+          }
+        ]
+      },
+      {
+        "id": "b456be83-f7b8-45c4-8b2c-47bfd7674ded",
+        "name": "Register (Customer)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "auth",
+              "register"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"name\": \"{{customerName}}\",\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"{{customerPassword}}\"\n}"
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "4f4b5b58-9509-436f-97c1-b498e793463d",
+              "type": "text/javascript",
+              "exec": [
+                "",
+                "if (pm.response.code === 201) {",
+                "    const jsonData = pm.response.json();",
+                "    if (jsonData.accessToken) {",
+                "        pm.environment.set(\"accessToken\", jsonData.accessToken);",
+                "        console.log(\"✓ Registration successful, access token saved\");",
+                "    }",
+                "    if (jsonData.user && jsonData.user._id) {",
+                "        pm.environment.set(\"userId\", jsonData.user._id);",
+                "    }",
+                "}"
+              ],
+              "_lastExecutionId": "4f4885d4-932c-4bd5-9986-a53aa2a89b3b"
+            }
+          }
+        ]
+      },
+      {
+        "id": "38734aab-1f48-4d02-9165-3ceaa83c44e4",
+        "name": "Login (Customer)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "auth",
+              "login"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"{{customerPassword}}\"\n}"
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "c95ac0b2-8462-4194-b2d1-ca83b1ecdc10",
+              "type": "text/javascript",
+              "exec": [
+                "const json = pm.response.json();",
+                "pm.collectionVariables.set('accessToken', json.accessToken || '');",
+                "pm.collectionVariables.set('refreshToken', json.refreshToken || '');"
+              ],
+              "_lastExecutionId": "a34da8f2-ed27-42fc-9360-f65f365855b9"
+            }
+          },
+          {
+            "listen": "test",
+            "script": {
+              "id": "414ed4dc-b381-4bc8-879a-590ca8187fff",
+              "type": "text/javascript",
+              "exec": [
+                "",
+                "if (pm.response.code === 200) {",
+                "    const jsonData = pm.response.json();",
+                "    if (jsonData.accessToken) {",
+                "        pm.environment.set(\"accessToken\", jsonData.accessToken);",
+                "        console.log(\"✓ Access token saved:\", jsonData.accessToken.substring(0, 20) + \"...\");",
+                "    }",
+                "    if (jsonData.refreshToken) {",
+                "        pm.environment.set(\"refreshToken\", jsonData.refreshToken);",
+                "    }",
+                "    // Check if this is admin login",
+                "    if (jsonData.user && jsonData.user.role === \"admin\") {",
+                "        pm.environment.set(\"adminAccessToken\", jsonData.accessToken);",
+                "        console.log(\"✓ Admin access token saved\");",
+                "    }",
+                "}"
+              ],
+              "_lastExecutionId": "bc9cf63a-44fc-44dd-b307-2fe16fde1cbc"
+            }
+          },
+          {
+            "listen": "test",
+            "script": {
+              "id": "b782b7c0-ce4a-40ab-8745-5c1241fc3348",
+              "type": "text/javascript",
+              "exec": [
+                "",
+                "if (pm.response.code === 200) {",
+                "    const jsonData = pm.response.json();",
+                "    if (jsonData.accessToken) {",
+                "        pm.environment.set(\"accessToken\", jsonData.accessToken);",
+                "        console.log(\"✓ Access token saved:\", jsonData.accessToken.substring(0, 20) + \"...\");",
+                "    }",
+                "    if (jsonData.refreshToken) {",
+                "        pm.environment.set(\"refreshToken\", jsonData.refreshToken);",
+                "    }",
+                "    // Check if this is admin login",
+                "    if (jsonData.user && jsonData.user.role === \"admin\") {",
+                "        pm.environment.set(\"adminAccessToken\", jsonData.accessToken);",
+                "        console.log(\"✓ Admin access token saved\");",
+                "    }",
+                "}"
+              ],
+              "_lastExecutionId": "f9dd71fa-ea8e-49a6-85a4-8ce2e552843f"
+            }
+          }
+        ]
+      },
+      {
+        "id": "22e75988-929d-4b14-9cb8-a28d0a50f25e",
+        "name": "Me (Customer)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "auth",
+              "me"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{accessToken}}"
+            }
+          ],
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "e7c31ff0-0181-4e2a-8a4c-a51de259af42",
+              "type": "text/javascript",
+              "exec": [
+                "",
+                "// Basic response validation",
+                "if (pm.response.code < 400) {",
+                "    console.log(\"✓ Request successful:\", pm.info.requestName);",
+                "} else {",
+                "    console.log(\"❌ Request failed:\", pm.info.requestName, \"Status:\", pm.response.code);",
+                "}"
+              ],
+              "_lastExecutionId": "507cb366-01dd-4712-ad0f-9d3e5df2b496"
+            }
+          }
+        ]
+      },
+      {
+        "id": "2f56e30e-fea3-4f3b-a661-1c74722e4c76",
+        "name": "Create Product (Admin)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "products"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{adminAccessToken}}"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"title\": \"Acme Wireless Headphones\",\n  \"description\": \"Noise-cancelling over-ear Bluetooth headphones.\",\n  \"price\": 129.99,\n  \"stock\": 50,\n  \"category\": \"electronics\",\n  \"images\": [\"https://picsum.photos/seed/headphones/800/600\"]\n}"
+          },
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "type": "string",
+                "value": "{{accessToken}}",
+                "key": "token"
+              }
+            ]
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "d730e60a-f047-4d37-99fe-82a46f272f64",
+              "type": "text/javascript",
+              "packages": {},
+              "exec": [
+                "const json = pm.response.json();",
+                "if (json.product && json.product._id) pm.collectionVariables.set('productId', json.product._id);"
+              ],
+              "_lastExecutionId": "d82fb4ea-fd9d-4436-9239-96578ad26fd5"
+            }
+          },
+          {
+            "listen": "test",
+            "script": {
+              "id": "3b28b53d-909d-483c-91da-7e831bb3bcb1",
+              "type": "text/javascript",
+              "exec": [
+                "",
+                "if (pm.response.code === 201) {",
+                "    const jsonData = pm.response.json();",
+                "    if (jsonData.product && jsonData.product._id) {",
+                "        pm.environment.set(\"productId\", jsonData.product._id);",
+                "        console.log(\"✓ Product created, ID saved:\", jsonData.product._id);",
+                "    }",
+                "}"
+              ],
+              "_lastExecutionId": "6528552f-6e4f-479b-b74d-42e0c359147a"
+            }
+          },
+          {
+            "listen": "test",
+            "script": {
+              "id": "ddc3d1cd-405b-4d78-ab6c-075b0b984249",
+              "type": "text/javascript",
+              "exec": [
+                "",
+                "if (pm.response.code === 201) {",
+                "    const jsonData = pm.response.json();",
+                "    if (jsonData.product && jsonData.product._id) {",
+                "        pm.environment.set(\"productId\", jsonData.product._id);",
+                "        console.log(\"✓ Product created, ID saved:\", jsonData.product._id);",
+                "    }",
+                "}"
+              ],
+              "_lastExecutionId": "872e771a-138d-4457-a860-9ecb0bcdb641"
+            }
+          }
+        ]
+      },
+      {
+        "id": "a183fd83-9746-4b06-9a5b-67ffb442ec6d",
+        "name": "Get Product (Public)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "products",
+              "{{productId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "eb6d50c0-135b-4804-b197-0a997e84e060",
+              "type": "text/javascript",
+              "exec": [
+                "",
+                "// Basic response validation",
+                "if (pm.response.code < 400) {",
+                "    console.log(\"✓ Request successful:\", pm.info.requestName);",
+                "} else {",
+                "    console.log(\"❌ Request failed:\", pm.info.requestName, \"Status:\", pm.response.code);",
+                "}"
+              ],
+              "_lastExecutionId": "e4b72260-bd96-489c-9291-a2e2565af8cb"
+            }
+          }
+        ]
+      },
+      {
+        "id": "c1e9352c-7f11-4bfc-b021-2ea4e451bb45",
+        "name": "Update Product (Admin)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "products",
+              "{{productId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{adminAccessToken}}"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"price\": 119.99,\n  \"stock\": 45\n}"
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "93b517c1-00cc-41b2-aca9-0619f180ab4c",
+              "type": "text/javascript",
+              "exec": [
+                "",
+                "// Basic response validation",
+                "if (pm.response.code < 400) {",
+                "    console.log(\"✓ Request successful:\", pm.info.requestName);",
+                "} else {",
+                "    console.log(\"❌ Request failed:\", pm.info.requestName, \"Status:\", pm.response.code);",
+                "}"
+              ],
+              "_lastExecutionId": "f9b9e6cd-fc9f-4a93-a08f-dc336b124dc6"
+            }
+          }
+        ]
+      },
+      {
+        "id": "465e3f3d-a3be-4541-8321-cb4679a4292e",
+        "name": "Delete Product (Admin)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "products",
+              "{{productId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{adminAccessToken}}"
+            }
+          ],
+          "method": "DELETE"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "bc6b9ecb-2ce8-4dc6-96e6-40f6e0f7029a",
+              "type": "text/javascript",
+              "exec": [
+                "",
+                "// Basic response validation",
+                "if (pm.response.code < 400) {",
+                "    console.log(\"✓ Request successful:\", pm.info.requestName);",
+                "} else {",
+                "    console.log(\"❌ Request failed:\", pm.info.requestName, \"Status:\", pm.response.code);",
+                "}"
+              ],
+              "_lastExecutionId": "8a837bd1-c2e2-48c3-a51a-6e67eaf8bd2e"
+            }
+          }
+        ]
+      }
+    ],
+    "event": [
+      {
+        "listen": "prerequest",
+        "script": {
+          "id": "fa16b0c7-4bb4-4260-93dd-f9558c3cbe31",
+          "type": "text/javascript",
+          "exec": [
+            "// Collection-level test script for general module",
+            "// Generated automatically for integration testing",
+            "",
+            "// Authentication Setup for Customer",
+            "if (!pm.environment.get(\"accessToken\")) {",
+            "    console.log(\"Setting up customer authentication...\");",
+            "    ",
+            "    // Get customer login credentials",
+            "    const customerEmail = pm.environment.get(\"customerEmail\") || \"customer@test.com\";",
+            "    const customerPassword = pm.environment.get(\"customerPassword\") || \"password123\";",
+            "    ",
+            "    // Customer login request",
+            "    pm.sendRequest({",
+            "        url: pm.environment.get(\"baseUrl\") + \"/api/auth/login\",",
+            "        method: 'POST',",
+            "        header: {",
+            "            'Content-Type': 'application/json'",
+            "        },",
+            "        body: {",
+            "            mode: 'raw',",
+            "            raw: JSON.stringify({",
+            "                email: customerEmail,",
+            "                password: customerPassword",
+            "            })",
+            "        }",
+            "    }, function (err, response) {",
+            "        if (!err && response.code === 200) {",
+            "            const jsonData = response.json();",
+            "            if (jsonData.accessToken) {",
+            "                pm.environment.set(\"accessToken\", jsonData.accessToken);",
+            "                console.log(\"✓ Customer access token obtained\");",
+            "            }",
+            "            if (jsonData.refreshToken) {",
+            "                pm.environment.set(\"refreshToken\", jsonData.refreshToken);",
+            "            }",
+            "        } else {",
+            "            console.log(\"❌ Failed to get customer token:\", err || response.code);",
+            "        }",
+            "    });",
+            "}",
+            "",
+            "// Authentication Setup for Admin",
+            "if (!pm.environment.get(\"adminAccessToken\")) {",
+            "    console.log(\"Setting up admin authentication...\");",
+            "    ",
+            "    // Get admin login credentials",
+            "    const adminEmail = pm.environment.get(\"adminEmail\") || \"admin@test.com\";",
+            "    const adminPassword = pm.environment.get(\"adminPassword\") || \"admin123\";",
+            "    ",
+            "    // Admin login request",
+            "    pm.sendRequest({",
+            "        url: pm.environment.get(\"baseUrl\") + \"/api/auth/login\",",
+            "        method: 'POST',",
+            "        header: {",
+            "            'Content-Type': 'application/json'",
+            "        },",
+            "        body: {",
+            "            mode: 'raw',",
+            "            raw: JSON.stringify({",
+            "                email: adminEmail,",
+            "                password: adminPassword",
+            "            })",
+            "        }",
+            "    }, function (err, response) {",
+            "        if (!err && response.code === 200) {",
+            "            const jsonData = response.json();",
+            "            if (jsonData.accessToken) {",
+            "                pm.environment.set(\"adminAccessToken\", jsonData.accessToken);",
+            "                console.log(\"✓ Admin access token obtained\");",
+            "            }",
+            "        } else {",
+            "            console.log(\"❌ Failed to get admin token:\", err || response.code);",
+            "        }",
+            "    });",
+            "}",
+            "",
+            "pm.test(\"Module general - Collection Status\", function () {",
+            "    console.log(\"Starting general module execution\");",
+            "    console.log(\"Requests in this module: 14\");",
+            "    console.log(\"Dependencies: \");",
+            "});",
+            "",
+            "pm.test(\"Environment Variables Check\", function () {",
+            "    // Check if required environment variables are set",
+            "    const requiredVars = [\"baseUrl\", \"customerEmail\"];",
+            "    ",
+            "    requiredVars.forEach(varName => {",
+            "        const value = pm.environment.get(varName);",
+            "        pm.expect(value).to.not.be.undefined;",
+            "        console.log(`✓ ${varName}: ${value}`);",
+            "    });",
+            "});",
+            "",
+            "// Set collection start time",
+            "pm.globals.set(\"general_start_time\", new Date().getTime());"
+          ],
+          "_lastExecutionId": "33b12be2-ef6e-4948-952e-484621fffbcc"
+        }
+      }
+    ],
+    "variable": [
+      {
+        "type": "any",
+        "value": "http://localhost:4000",
+        "key": "baseUrl"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "accessToken"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "refreshToken"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "adminAccessToken"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "productId"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "orderId"
+      },
+      {
+        "type": "any",
+        "value": "Jane Doe",
+        "key": "customerName"
+      },
+      {
+        "type": "any",
+        "value": "jane.customer@example.com",
+        "key": "customerEmail"
+      },
+      {
+        "type": "any",
+        "value": "Password123!",
+        "key": "customerPassword"
+      },
+      {
+        "type": "any",
+        "value": "admin@example.com",
+        "key": "adminEmail"
+      },
+      {
+        "type": "any",
+        "value": "AdminPass123!",
+        "key": "adminPassword"
+      }
+    ],
+    "info": {
+      "_postman_id": "82ddaf73-2c78-4090-9a4e-97cc5e0bfba5",
+      "name": "E-Commerce API - general",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+      "description": {
+        "content": "General API requests",
+        "type": "text/plain"
+      }
+    }
+  },
+  "environment": {
+    "id": "f17ceba3-32f0-4394-86c0-67c4f80f7997-environment",
+    "name": "Integration Test Environment - f17ceba3-32f0-4394-86c0-67c4f80f7997",
+    "values": [
+      {
+        "type": "any",
+        "value": "http://localhost:4000",
+        "key": "baseUrl"
+      },
+      {
+        "type": "any",
+        "value": "http://localhost:4000",
+        "key": "base_url"
+      },
+      {
+        "type": "any",
+        "value": "http://localhost:4000",
+        "key": "api_base_url"
+      },
+      {
+        "type": "any",
+        "value": "localhost:4000",
+        "key": "host"
+      },
+      {
+        "type": "any",
+        "value": "f17ceba3-32f0-4394-86c0-67c4f80f7997",
+        "key": "session_id"
+      },
+      {
+        "type": "any",
+        "value": "2025-10-17T08:30:40.349880",
+        "key": "timestamp"
+      },
+      {
+        "type": "any",
+        "value": "customer@test.com",
+        "key": "customerEmail"
+      },
+      {
+        "type": "any",
+        "value": "password123",
+        "key": "customerPassword"
+      },
+      {
+        "type": "any",
+        "value": "Test Customer",
+        "key": "customerName"
+      },
+      {
+        "type": "any",
+        "value": "admin@test.com",
+        "key": "adminEmail"
+      },
+      {
+        "type": "any",
+        "value": "admin123",
+        "key": "adminPassword"
+      },
+      {
+        "type": "any",
+        "value": "Test Admin",
+        "key": "adminName"
+      },
+      {
+        "type": "any",
+        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoidXNlcl90ZXN0IiwiZW1haWwiOiJjdXN0b21lckB0ZXN0LmNvbSIsInJvbGUiOiJjdXN0b21lciIsImV4cCI6MTc2MDc1NjQ0OH0.uJH0T8qCUO5fotS5pQvgle9sCSv7PLKTXemqW40Wq3k",
+        "key": "accessToken"
+      },
+      {
+        "type": "any",
+        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoidXNlcl90ZXN0IiwiZW1haWwiOiJhZG1pbkB0ZXN0LmNvbSIsInJvbGUiOiJhZG1pbiIsImV4cCI6MTc2MDc1NjQ0N30.aOwqbMr_dHpOReDckDveC1Po6CIaXeXGxuKiSMrrZmo",
+        "key": "adminAccessToken"
+      },
+      {
+        "type": "any",
+        "value": "refresh_sCSv7PLKTXemqW40Wq3k",
+        "key": "refreshToken"
+      },
+      {
+        "type": "any",
+        "value": "prod1",
+        "key": "productId"
+      },
+      {
+        "type": "any",
+        "value": "order1",
+        "key": "orderId"
+      }
+    ]
+  },
+  "globals": {
+    "id": "440af5f0-7d16-4973-a7d7-5f9f9ef8c63f",
+    "values": [
+      {
+        "type": "any",
+        "value": 1760670048893,
+        "key": "general_start_time"
+      }
+    ]
+  },
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 14,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 36,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 14,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 16,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 14,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 28,
+        "pending": 0,
+        "failed": 0
+      },
+      "testScripts": {
+        "total": 22,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 14,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "timings": {
+      "responseAverage": 8.8125,
+      "responseMin": 3,
+      "responseMax": 37,
+      "responseSd": 10.369539225539391,
+      "dnsAverage": 6.72300000000007,
+      "dnsMin": 5.526900000000069,
+      "dnsMax": 7.919100000000071,
+      "dnsSd": 1.1961000000000013,
+      "firstByteAverage": 4.312087499999947,
+      "firstByteMin": 1.3469999999997526,
+      "firstByteMax": 21.776799999999866,
+      "firstByteSd": 4.724633731554609,
+      "started": 1760670047622,
+      "completed": 1760670048965
+    },
+    "executions": [
+      {
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 14,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "653bc689-00ae-43da-b2be-4b0a2a00fb3f",
+          "httpRequestId": "de9a018b-f3dd-4932-b12f-51e512bf51e6"
+        },
+        "item": {
+          "id": "c0b0d48a-4ca3-449a-baca-96875082731a",
+          "name": "Register (Customer)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{customerName}}\",\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"{{customerPassword}}\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "b634d27b-72a2-4dd4-adc2-fa542a69f6e4",
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "if (pm.response.code === 201) {",
+                  "    const jsonData = pm.response.json();",
+                  "    if (jsonData.accessToken) {",
+                  "        pm.environment.set(\"accessToken\", jsonData.accessToken);",
+                  "        console.log(\"✓ Registration successful, access token saved\");",
+                  "    }",
+                  "    if (jsonData.user && jsonData.user._id) {",
+                  "        pm.environment.set(\"userId\", jsonData.user._id);",
+                  "    }",
+                  "}"
+                ],
+                "_lastExecutionId": "1b330a01-4def-45f8-a10f-c19a31daae41"
+              }
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "assertion": "Module general - Collection Status",
+            "skipped": false
+          },
+          {
+            "assertion": "Environment Variables Check",
+            "skipped": false
+          }
+        ],
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "4000",
+            "path": [
+              "api",
+              "auth",
+              "register"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "b03c2867-d3e6-4bf4-aa22-c317489efcd2",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:4000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "90",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"name\": \"Test Customer\",\n  \"email\": \"customer@test.com\",\n  \"password\": \"password123\"\n}"
+          }
+        },
+        "response": {
+          "id": "6afa5a89-24c1-47ae-a0ef-9fcdf5838f0f",
+          "status": "Conflict",
+          "code": 409,
+          "header": [
+            {
+              "key": "date",
+              "value": "Fri, 17 Oct 2025 03:00:46 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "32"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              100,
+              101,
+              116,
+              97,
+              105,
+              108,
+              34,
+              58,
+              34,
+              85,
+              115,
+              101,
+              114,
+              32,
+              97,
+              108,
+              114,
+              101,
+              97,
+              100,
+              121,
+              32,
+              101,
+              120,
+              105,
+              115,
+              116,
+              115,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 3,
+          "responseSize": 32
+        },
+        "id": "c0b0d48a-4ca3-449a-baca-96875082731a"
+      },
+      {
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 14,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "653bc689-00ae-43da-b2be-4b0a2a00fb3f",
+          "httpRequestId": "de9a018b-f3dd-4932-b12f-51e512bf51e6"
+        },
+        "item": {
+          "id": "c0b0d48a-4ca3-449a-baca-96875082731a",
+          "name": "Register (Customer)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{customerName}}\",\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"{{customerPassword}}\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "b634d27b-72a2-4dd4-adc2-fa542a69f6e4",
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "if (pm.response.code === 201) {",
+                  "    const jsonData = pm.response.json();",
+                  "    if (jsonData.accessToken) {",
+                  "        pm.environment.set(\"accessToken\", jsonData.accessToken);",
+                  "        console.log(\"✓ Registration successful, access token saved\");",
+                  "    }",
+                  "    if (jsonData.user && jsonData.user._id) {",
+                  "        pm.environment.set(\"userId\", jsonData.user._id);",
+                  "    }",
+                  "}"
+                ],
+                "_lastExecutionId": "1b330a01-4def-45f8-a10f-c19a31daae41"
+              }
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "assertion": "Module general - Collection Status",
+            "skipped": false
+          },
+          {
+            "assertion": "Environment Variables Check",
+            "skipped": false
+          }
+        ],
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "4000",
+            "path": [
+              "api",
+              "auth",
+              "register"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "b03c2867-d3e6-4bf4-aa22-c317489efcd2",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:4000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "90",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"name\": \"Test Customer\",\n  \"email\": \"customer@test.com\",\n  \"password\": \"password123\"\n}"
+          }
+        },
+        "response": {
+          "id": "6afa5a89-24c1-47ae-a0ef-9fcdf5838f0f",
+          "status": "Conflict",
+          "code": 409,
+          "header": [
+            {
+              "key": "date",
+              "value": "Fri, 17 Oct 2025 03:00:46 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "32"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              100,
+              101,
+              116,
+              97,
+              105,
+              108,
+              34,
+              58,
+              34,
+              85,
+              115,
+              101,
+              114,
+              32,
+              97,
+              108,
+              114,
+              101,
+              97,
+              100,
+              121,
+              32,
+              101,
+              120,
+              105,
+              115,
+              116,
+              115,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 3,
+          "responseSize": 32
+        },
+        "id": "c0b0d48a-4ca3-449a-baca-96875082731a"
+      },
+      {
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 14,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "653bc689-00ae-43da-b2be-4b0a2a00fb3f",
+          "httpRequestId": "de9a018b-f3dd-4932-b12f-51e512bf51e6"
+        },
+        "item": {
+          "id": "c0b0d48a-4ca3-449a-baca-96875082731a",
+          "name": "Register (Customer)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{customerName}}\",\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"{{customerPassword}}\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "b634d27b-72a2-4dd4-adc2-fa542a69f6e4",
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "if (pm.response.code === 201) {",
+                  "    const jsonData = pm.response.json();",
+                  "    if (jsonData.accessToken) {",
+                  "        pm.environment.set(\"accessToken\", jsonData.accessToken);",
+                  "        console.log(\"✓ Registration successful, access token saved\");",
+                  "    }",
+                  "    if (jsonData.user && jsonData.user._id) {",
+                  "        pm.environment.set(\"userId\", jsonData.user._id);",
+                  "    }",
+                  "}"
+                ],
+                "_lastExecutionId": "1b330a01-4def-45f8-a10f-c19a31daae41"
+              }
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "assertion": "Module general - Collection Status",
+            "skipped": false
+          },
+          {
+            "assertion": "Environment Variables Check",
+            "skipped": false
+          }
+        ],
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "4000",
+            "path": [
+              "api",
+              "auth",
+              "register"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "b03c2867-d3e6-4bf4-aa22-c317489efcd2",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:4000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "90",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"name\": \"Test Customer\",\n  \"email\": \"customer@test.com\",\n  \"password\": \"password123\"\n}"
+          }
+        },
+        "response": {
+          "id": "6afa5a89-24c1-47ae-a0ef-9fcdf5838f0f",
+          "status": "Conflict",
+          "code": 409,
+          "header": [
+            {
+              "key": "date",
+              "value": "Fri, 17 Oct 2025 03:00:46 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "32"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              100,
+              101,
+              116,
+              97,
+              105,
+              108,
+              34,
+              58,
+              34,
+              85,
+              115,
+              101,
+              114,
+              32,
+              97,
+              108,
+              114,
+              101,
+              97,
+              100,
+              121,
+              32,
+              101,
+              120,
+              105,
+              115,
+              116,
+              115,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 3,
+          "responseSize": 32
+        },
+        "id": "c0b0d48a-4ca3-449a-baca-96875082731a"
+      },
+      {
+        "cursor": {
+          "ref": "d1b7cad5-62d0-4341-9f8f-9847dbe56623",
+          "length": 14,
+          "cycles": 1,
+          "position": 1,
+          "iteration": 0,
+          "httpRequestId": "70e21156-0b3c-4adc-98c5-e8d852c45ff9"
+        },
+        "item": {
+          "id": "460d4c9f-e214-4649-9787-02b5fddb2e1b",
+          "name": "Login (Customer)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"{{customerPassword}}\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "f6ace638-d937-4c4f-99b8-ecfaf3b89560",
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('accessToken', json.accessToken || '');",
+                  "pm.collectionVariables.set('refreshToken', json.refreshToken || '');"
+                ],
+                "_lastExecutionId": "3ccd3eb9-65c0-4e15-849f-69c41cff4d9d"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "id": "5bb3bf50-2960-40c4-9c5c-7aa64d18cb08",
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "if (pm.response.code === 200) {",
+                  "    const jsonData = pm.response.json();",
+                  "    if (jsonData.accessToken) {",
+                  "        pm.environment.set(\"accessToken\", jsonData.accessToken);",
+                  "        console.log(\"✓ Access token saved:\", jsonData.accessToken.substring(0, 20) + \"...\");",
+                  "    }",
+                  "    if (jsonData.refreshToken) {",
+                  "        pm.environment.set(\"refreshToken\", jsonData.refreshToken);",
+                  "    }",
+                  "    // Check if this is admin login",
+                  "    if (jsonData.user && jsonData.user.role === \"admin\") {",
+                  "        pm.environment.set(\"adminAccessToken\", jsonData.accessToken);",
+                  "        console.log(\"✓ Admin access token saved\");",
+                  "    }",
+                  "}"
+                ],
+                "_lastExecutionId": "ec39dbfd-fab6-4038-9297-ef0751f26216"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "id": "eee73f3b-63c2-4700-97ca-6156275ac462",
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "if (pm.response.code === 200) {",
+                  "    const jsonData = pm.response.json();",
+                  "    if (jsonData.accessToken) {",
+                  "        pm.environment.set(\"accessToken\", jsonData.accessToken);",
+                  "        console.log(\"✓ Access token saved:\", jsonData.accessToken.substring(0, 20) + \"...\");",
+                  "    }",
+                  "    if (jsonData.refreshToken) {",
+                  "        pm.environment.set(\"refreshToken\", jsonData.refreshToken);",
+                  "    }",
+                  "    // Check if this is admin login",
+                  "    if (jsonData.user && jsonData.user.role === \"admin\") {",
+                  "        pm.environment.set(\"adminAccessToken\", jsonData.accessToken);",
+                  "        console.log(\"✓ Admin access token saved\");",
+                  "    }",
+                  "}"
+                ],
+                "_lastExecutionId": "63152651-11a2-4bed-aa46-8438553d4bcd"
+              }
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "assertion": "Module general - Collection Status",
+            "skipped": false
+          },
+          {
+            "assertion": "Environment Variables Check",
+            "skipped": false
+          }
+        ],
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "4000",
+            "path": [
+              "api",
+              "auth",
+              "login"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "91ef1b52-9592-45a5-949d-1b6656e0f0cc",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:4000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "63",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"email\": \"customer@test.com\",\n  \"password\": \"password123\"\n}"
+          }
+        },
+        "response": {
+          "id": "fe0ce123-90a4-4fec-a80f-bcf744c6ecef",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "date",
+              "value": "Fri, 17 Oct 2025 03:00:47 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "385"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              76,
+              111,
+              103,
+              105,
+              110,
+              32,
+              115,
+              117,
+              99,
+              99,
+              101,
+              115,
+              115,
+              102,
+              117,
+              108,
+              34,
+              44,
+              34,
+              117,
+              115,
+              101,
+              114,
+              34,
+              58,
+              123,
+              34,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              117,
+              115,
+              101,
+              114,
+              95,
+              116,
+              101,
+              115,
+              116,
+              34,
+              44,
+              34,
+              101,
+              109,
+              97,
+              105,
+              108,
+              34,
+              58,
+              34,
+              99,
+              117,
+              115,
+              116,
+              111,
+              109,
+              101,
+              114,
+              64,
+              116,
+              101,
+              115,
+              116,
+              46,
+              99,
+              111,
+              109,
+              34,
+              44,
+              34,
+              102,
+              117,
+              108,
+              108,
+              78,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              84,
+              101,
+              115,
+              116,
+              32,
+              85,
+              115,
+              101,
+              114,
+              34,
+              44,
+              34,
+              114,
+              111,
+              108,
+              101,
+              34,
+              58,
+              34,
+              99,
+              117,
+              115,
+              116,
+              111,
+              109,
+              101,
+              114,
+              34,
+              125,
+              44,
+              34,
+              97,
+              99,
+              99,
+              101,
+              115,
+              115,
+              84,
+              111,
+              107,
+              101,
+              110,
+              34,
+              58,
+              34,
+              101,
+              121,
+              74,
+              104,
+              98,
+              71,
+              99,
+              105,
+              79,
+              105,
+              74,
+              73,
+              85,
+              122,
+              73,
+              49,
+              78,
+              105,
+              73,
+              115,
+              73,
+              110,
+              82,
+              53,
+              99,
+              67,
+              73,
+              54,
+              73,
+              107,
+              112,
+              88,
+              86,
+              67,
+              74,
+              57,
+              46,
+              101,
+              121,
+              74,
+              49,
+              99,
+              50,
+              86,
+              121,
+              88,
+              50,
+              108,
+              107,
+              73,
+              106,
+              111,
+              105,
+              100,
+              88,
+              78,
+              108,
+              99,
+              108,
+              57,
+              48,
+              90,
+              88,
+              78,
+              48,
+              73,
+              105,
+              119,
+              105,
+              90,
+              87,
+              49,
+              104,
+              97,
+              87,
+              119,
+              105,
+              79,
+              105,
+              74,
+              106,
+              100,
+              88,
+              78,
+              48,
+              98,
+              50,
+              49,
+              108,
+              99,
+              107,
+              66,
+              48,
+              90,
+              88,
+              78,
+              48,
+              76,
+              109,
+              78,
+              118,
+              98,
+              83,
+              73,
+              115,
+              73,
+              110,
+              74,
+              118,
+              98,
+              71,
+              85,
+              105,
+              79,
+              105,
+              74,
+              106,
+              100,
+              88,
+              78,
+              48,
+              98,
+              50,
+              49,
+              108,
+              99,
+              105,
+              73,
+              115,
+              73,
+              109,
+              86,
+              52,
+              99,
+              67,
+              73,
+              54,
+              77,
+              84,
+              99,
+              50,
+              77,
+              68,
+              99,
+              49,
+              78,
+              106,
+              81,
+              48,
+              78,
+              51,
+              48,
+              46,
+              102,
+              53,
+              97,
+              115,
+              55,
+              104,
+              53,
+              98,
+              103,
+              120,
+              53,
+              102,
+              84,
+              117,
+              107,
+              78,
+              90,
+              97,
+              76,
+              118,
+              108,
+              53,
+              90,
+              95,
+              89,
+              110,
+              57,
+              65,
+              57,
+              68,
+              69,
+              121,
+              115,
+              87,
+              74,
+              112,
+              95,
+              79,
+              49,
+              121,
+              72,
+              101,
+              81,
+              34,
+              44,
+              34,
+              114,
+              101,
+              102,
+              114,
+              101,
+              115,
+              104,
+              84,
+              111,
+              107,
+              101,
+              110,
+              34,
+              58,
+              34,
+              114,
+              101,
+              102,
+              114,
+              101,
+              115,
+              104,
+              95,
+              95,
+              89,
+              110,
+              57,
+              65,
+              57,
+              68,
+              69,
+              121,
+              115,
+              87,
+              74,
+              112,
+              95,
+              79,
+              49,
+              121,
+              72,
+              101,
+              81,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 7,
+          "responseSize": 385
+        },
+        "id": "460d4c9f-e214-4649-9787-02b5fddb2e1b"
+      },
+      {
+        "cursor": {
+          "ref": "892f6a0b-640d-4b00-b2d8-5a52ae89ec6d",
+          "length": 14,
+          "cycles": 1,
+          "position": 2,
+          "iteration": 0,
+          "httpRequestId": "254aeb68-00fe-4096-9c2a-0d5665e6f2df"
+        },
+        "item": {
+          "id": "f7940913-1252-4094-91c3-6eb455675fd5",
+          "name": "Me (Customer)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "97a4b0d5-30c0-4b59-b3d5-e9689f67befe",
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "// Basic response validation",
+                  "if (pm.response.code < 400) {",
+                  "    console.log(\"✓ Request successful:\", pm.info.requestName);",
+                  "} else {",
+                  "    console.log(\"❌ Request failed:\", pm.info.requestName, \"Status:\", pm.response.code);",
+                  "}"
+                ],
+                "_lastExecutionId": "0b8d5e94-efa9-40a6-8438-03e61f5e0bbb"
+              }
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "assertion": "Module general - Collection Status",
+            "skipped": false
+          },
+          {
+            "assertion": "Environment Variables Check",
+            "skipped": false
+          }
+        ],
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "4000",
+            "path": [
+              "api",
+              "auth",
+              "me"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoidXNlcl90ZXN0IiwiZW1haWwiOiJjdXN0b21lckB0ZXN0LmNvbSIsInJvbGUiOiJjdXN0b21lciIsImV4cCI6MTc2MDc1NjQ0N30.f5as7h5bgx5fTukNZaLvl5Z_Yn9A9DEysWJp_O1yHeQ"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "4098767d-9c43-4d86-8ea9-dfca128704fc",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:4000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "c5a0b144-9916-4652-a79c-8c70b9ef7ef1",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "date",
+              "value": "Fri, 17 Oct 2025 03:00:47 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "91"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              117,
+              115,
+              101,
+              114,
+              34,
+              58,
+              123,
+              34,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              117,
+              115,
+              101,
+              114,
+              95,
+              116,
+              101,
+              115,
+              116,
+              34,
+              44,
+              34,
+              101,
+              109,
+              97,
+              105,
+              108,
+              34,
+              58,
+              34,
+              97,
+              100,
+              109,
+              105,
+              110,
+              64,
+              116,
+              101,
+              115,
+              116,
+              46,
+              99,
+              111,
+              109,
+              34,
+              44,
+              34,
+              102,
+              117,
+              108,
+              108,
+              78,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              84,
+              101,
+              115,
+              116,
+              32,
+              85,
+              115,
+              101,
+              114,
+              34,
+              44,
+              34,
+              114,
+              111,
+              108,
+              101,
+              34,
+              58,
+              34,
+              97,
+              100,
+              109,
+              105,
+              110,
+              34,
+              125,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 7,
+          "responseSize": 91
+        },
+        "id": "f7940913-1252-4094-91c3-6eb455675fd5"
+      },
+      {
+        "cursor": {
+          "ref": "72872564-7bc6-45ad-80ee-bc336493cabf",
+          "length": 14,
+          "cycles": 1,
+          "position": 3,
+          "iteration": 0,
+          "httpRequestId": "84d5102b-e290-4ec9-ab7c-26bcdb0ef334"
+        },
+        "item": {
+          "id": "c43384e3-4b1c-4d55-b4f7-8bc59ab178c5",
+          "name": "Create Order (Customer)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "orders"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    { \"product\": \"{{productId}}\", \"quantity\": 2 }\n  ]\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "e357c51c-52d6-43a9-964c-90d7c179141c",
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.order && json.order._id) pm.collectionVariables.set('orderId', json.order._id);"
+                ],
+                "_lastExecutionId": "15249b0d-4b17-4424-819a-5cd995b9bd70"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "id": "1241bc4b-b564-4013-937e-09ce0b302ed3",
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "if (pm.response.code === 201) {",
+                  "    const jsonData = pm.response.json();",
+                  "    if (jsonData.order && jsonData.order._id) {",
+                  "        pm.environment.set(\"orderId\", jsonData.order._id);",
+                  "        console.log(\"✓ Order created, ID saved:\", jsonData.order._id);",
+                  "    }",
+                  "}"
+                ],
+                "_lastExecutionId": "e2255793-d4f6-48e2-b34a-d2e595a93f80"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "id": "ce381244-c6b5-43c2-bca0-ec5d45a22b12",
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "if (pm.response.code === 201) {",
+                  "    const jsonData = pm.response.json();",
+                  "    if (jsonData.order && jsonData.order._id) {",
+                  "        pm.environment.set(\"orderId\", jsonData.order._id);",
+                  "        console.log(\"✓ Order created, ID saved:\", jsonData.order._id);",
+                  "    }",
+                  "}"
+                ],
+                "_lastExecutionId": "5c53404e-191b-4004-a4e7-13d369e5fc62"
+              }
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "assertion": "Module general - Collection Status",
+            "skipped": false
+          },
+          {
+            "assertion": "Environment Variables Check",
+            "skipped": false
+          }
+        ],
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "4000",
+            "path": [
+              "api",
+              "orders"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoidXNlcl90ZXN0IiwiZW1haWwiOiJjdXN0b21lckB0ZXN0LmNvbSIsInJvbGUiOiJjdXN0b21lciIsImV4cCI6MTc2MDc1NjQ0N30.f5as7h5bgx5fTukNZaLvl5Z_Yn9A9DEysWJp_O1yHeQ"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "26e34d31-00c2-47ad-9227-fb166f1d4268",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:4000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "62",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"items\": [\n    { \"product\": \"prod1\", \"quantity\": 2 }\n  ]\n}"
+          }
+        },
+        "response": {
+          "id": "2b5779a3-b699-47f5-9e78-70c712359832",
+          "status": "Unprocessable Entity",
+          "code": 422,
+          "header": [
+            {
+              "key": "date",
+              "value": "Fri, 17 Oct 2025 03:00:47 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "190"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              100,
+              101,
+              116,
+              97,
+              105,
+              108,
+              34,
+              58,
+              91,
+              123,
+              34,
+              116,
+              121,
+              112,
+              101,
+              34,
+              58,
+              34,
+              109,
+              105,
+              115,
+              115,
+              105,
+              110,
+              103,
+              34,
+              44,
+              34,
+              108,
+              111,
+              99,
+              34,
+              58,
+              91,
+              34,
+              98,
+              111,
+              100,
+              121,
+              34,
+              44,
+              34,
+              115,
+              104,
+              105,
+              112,
+              112,
+              105,
+              110,
+              103,
+              65,
+              100,
+              100,
+              114,
+              101,
+              115,
+              115,
+              34,
+              93,
+              44,
+              34,
+              109,
+              115,
+              103,
+              34,
+              58,
+              34,
+              70,
+              105,
+              101,
+              108,
+              100,
+              32,
+              114,
+              101,
+              113,
+              117,
+              105,
+              114,
+              101,
+              100,
+              34,
+              44,
+              34,
+              105,
+              110,
+              112,
+              117,
+              116,
+              34,
+              58,
+              123,
+              34,
+              105,
+              116,
+              101,
+              109,
+              115,
+              34,
+              58,
+              91,
+              123,
+              34,
+              112,
+              114,
+              111,
+              100,
+              117,
+              99,
+              116,
+              34,
+              58,
+              34,
+              112,
+              114,
+              111,
+              100,
+              49,
+              34,
+              44,
+              34,
+              113,
+              117,
+              97,
+              110,
+              116,
+              105,
+              116,
+              121,
+              34,
+              58,
+              50,
+              125,
+              93,
+              125,
+              44,
+              34,
+              117,
+              114,
+              108,
+              34,
+              58,
+              34,
+              104,
+              116,
+              116,
+              112,
+              115,
+              58,
+              47,
+              47,
+              101,
+              114,
+              114,
+              111,
+              114,
+              115,
+              46,
+              112,
+              121,
+              100,
+              97,
+              110,
+              116,
+              105,
+              99,
+              46,
+              100,
+              101,
+              118,
+              47,
+              50,
+              46,
+              53,
+              47,
+              118,
+              47,
+              109,
+              105,
+              115,
+              115,
+              105,
+              110,
+              103,
+              34,
+              125,
+              93,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 4,
+          "responseSize": 190
+        },
+        "id": "c43384e3-4b1c-4d55-b4f7-8bc59ab178c5"
+      },
+      {
+        "cursor": {
+          "ref": "2e662aaa-facc-45b6-b114-6d8f26d5995f",
+          "length": 14,
+          "cycles": 1,
+          "position": 4,
+          "iteration": 0,
+          "httpRequestId": "80afb9ca-c0a6-46a0-bab1-fb5596a99d20"
+        },
+        "item": {
+          "id": "44baf286-a453-4707-a308-f9dec815d9da",
+          "name": "My Orders (Customer)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "orders",
+                "me"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "a9e03d1b-66b1-4e54-9cc7-942182a6175e",
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "// Basic response validation",
+                  "if (pm.response.code < 400) {",
+                  "    console.log(\"✓ Request successful:\", pm.info.requestName);",
+                  "} else {",
+                  "    console.log(\"❌ Request failed:\", pm.info.requestName, \"Status:\", pm.response.code);",
+                  "}"
+                ],
+                "_lastExecutionId": "cc7b635d-3f15-4997-8cfa-8dd30180d853"
+              }
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "assertion": "Module general - Collection Status",
+            "skipped": false
+          },
+          {
+            "assertion": "Environment Variables Check",
+            "skipped": false
+          }
+        ],
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "4000",
+            "path": [
+              "api",
+              "orders",
+              "me"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoidXNlcl90ZXN0IiwiZW1haWwiOiJjdXN0b21lckB0ZXN0LmNvbSIsInJvbGUiOiJjdXN0b21lciIsImV4cCI6MTc2MDc1NjQ0N30.f5as7h5bgx5fTukNZaLvl5Z_Yn9A9DEysWJp_O1yHeQ"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "078d8fa5-c47e-4997-81f6-d3fa6a2125f0",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:4000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "8283c228-77ee-49f8-85c5-306e0524cf22",
+          "status": "Method Not Allowed",
+          "code": 405,
+          "header": [
+            {
+              "key": "date",
+              "value": "Fri, 17 Oct 2025 03:00:47 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "allow",
+              "value": "PUT"
+            },
+            {
+              "key": "content-length",
+              "value": "31"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              100,
+              101,
+              116,
+              97,
+              105,
+              108,
+              34,
+              58,
+              34,
+              77,
+              101,
+              116,
+              104,
+              111,
+              100,
+              32,
+              78,
+              111,
+              116,
+              32,
+              65,
+              108,
+              108,
+              111,
+              119,
+              101,
+              100,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 5,
+          "responseSize": 31
+        },
+        "id": "44baf286-a453-4707-a308-f9dec815d9da"
+      },
+      {
+        "cursor": {
+          "ref": "eccdfde3-e659-4cab-8d6b-e9b838acd1e3",
+          "length": 14,
+          "cycles": 1,
+          "position": 5,
+          "iteration": 0,
+          "httpRequestId": "05044408-e9e8-44da-bf3f-5a4aae965170"
+        },
+        "item": {
+          "id": "cbb61d6e-c468-4089-b722-0c26525456bd",
+          "name": "List Orders (Admin)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "orders"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminAccessToken}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "bb244d15-52d5-48fd-a8fd-506526e34901",
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "// Basic response validation",
+                  "if (pm.response.code < 400) {",
+                  "    console.log(\"✓ Request successful:\", pm.info.requestName);",
+                  "} else {",
+                  "    console.log(\"❌ Request failed:\", pm.info.requestName, \"Status:\", pm.response.code);",
+                  "}"
+                ],
+                "_lastExecutionId": "c5ce04a6-c1c8-4db0-a338-4f802939380b"
+              }
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "assertion": "Module general - Collection Status",
+            "skipped": false
+          },
+          {
+            "assertion": "Environment Variables Check",
+            "skipped": false
+          }
+        ],
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "4000",
+            "path": [
+              "api",
+              "orders"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoidXNlcl90ZXN0IiwiZW1haWwiOiJhZG1pbkB0ZXN0LmNvbSIsInJvbGUiOiJhZG1pbiIsImV4cCI6MTc2MDc1NjQ0N30.aOwqbMr_dHpOReDckDveC1Po6CIaXeXGxuKiSMrrZmo"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "ef941b7e-6293-4882-808c-aba79b3eb770",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:4000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "46f0a327-c401-4df7-b4e8-4dcff0064b08",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "date",
+              "value": "Fri, 17 Oct 2025 03:00:47 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "23"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              111,
+              114,
+              100,
+              101,
+              114,
+              115,
+              34,
+              58,
+              91,
+              93,
+              44,
+              34,
+              116,
+              111,
+              116,
+              97,
+              108,
+              34,
+              58,
+              48,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 6,
+          "responseSize": 23
+        },
+        "id": "cbb61d6e-c468-4089-b722-0c26525456bd"
+      },
+      {
+        "cursor": {
+          "ref": "fc112601-1644-47e0-979a-10c5356b2fd7",
+          "length": 14,
+          "cycles": 1,
+          "position": 6,
+          "iteration": 0,
+          "httpRequestId": "2cc37f0a-5004-4363-a637-19cc675dad10"
+        },
+        "item": {
+          "id": "d00432a8-8f04-4651-a942-c9596f42775f",
+          "name": "Update Order Status (Admin)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "orders",
+                "{{orderId}}",
+                "status"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminAccessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PATCH",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"shipped\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "4ee39ea4-62a4-41fa-9538-f48f1935a5e9",
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "// Basic response validation",
+                  "if (pm.response.code < 400) {",
+                  "    console.log(\"✓ Request successful:\", pm.info.requestName);",
+                  "} else {",
+                  "    console.log(\"❌ Request failed:\", pm.info.requestName, \"Status:\", pm.response.code);",
+                  "}"
+                ],
+                "_lastExecutionId": "65bcd786-7859-4320-98a3-d8ee1b5ab27e"
+              }
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "assertion": "Module general - Collection Status",
+            "skipped": false
+          },
+          {
+            "assertion": "Environment Variables Check",
+            "skipped": false
+          }
+        ],
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "4000",
+            "path": [
+              "api",
+              "orders",
+              "order1",
+              "status"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoidXNlcl90ZXN0IiwiZW1haWwiOiJhZG1pbkB0ZXN0LmNvbSIsInJvbGUiOiJhZG1pbiIsImV4cCI6MTc2MDc1NjQ0N30.aOwqbMr_dHpOReDckDveC1Po6CIaXeXGxuKiSMrrZmo"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "87c5ec33-d7b6-46c7-9a25-016e7ea3b9a5",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:4000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "25",
+              "system": true
+            }
+          ],
+          "method": "PATCH",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"status\": \"shipped\"\n}"
+          }
+        },
+        "response": {
+          "id": "b52d4f98-2c75-4b45-8c29-79e221f57451",
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "date",
+              "value": "Fri, 17 Oct 2025 03:00:47 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "22"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              100,
+              101,
+              116,
+              97,
+              105,
+              108,
+              34,
+              58,
+              34,
+              78,
+              111,
+              116,
+              32,
+              70,
+              111,
+              117,
+              110,
+              100,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 3,
+          "responseSize": 22
+        },
+        "id": "d00432a8-8f04-4651-a942-c9596f42775f"
+      },
+      {
+        "cursor": {
+          "ref": "819955f8-699e-4465-a732-958550646c97",
+          "length": 14,
+          "cycles": 1,
+          "position": 7,
+          "iteration": 0,
+          "httpRequestId": "f4c3fe86-3d9c-45ab-95da-66633d3b6421"
+        },
+        "item": {
+          "id": "b456be83-f7b8-45c4-8b2c-47bfd7674ded",
+          "name": "Register (Customer)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{customerName}}\",\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"{{customerPassword}}\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "4f4b5b58-9509-436f-97c1-b498e793463d",
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "if (pm.response.code === 201) {",
+                  "    const jsonData = pm.response.json();",
+                  "    if (jsonData.accessToken) {",
+                  "        pm.environment.set(\"accessToken\", jsonData.accessToken);",
+                  "        console.log(\"✓ Registration successful, access token saved\");",
+                  "    }",
+                  "    if (jsonData.user && jsonData.user._id) {",
+                  "        pm.environment.set(\"userId\", jsonData.user._id);",
+                  "    }",
+                  "}"
+                ],
+                "_lastExecutionId": "4f4885d4-932c-4bd5-9986-a53aa2a89b3b"
+              }
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "assertion": "Module general - Collection Status",
+            "skipped": false
+          },
+          {
+            "assertion": "Environment Variables Check",
+            "skipped": false
+          }
+        ],
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "4000",
+            "path": [
+              "api",
+              "auth",
+              "register"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "6b5edf24-d720-466d-992a-8abd53da5f06",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:4000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "90",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"name\": \"Test Customer\",\n  \"email\": \"customer@test.com\",\n  \"password\": \"password123\"\n}"
+          }
+        },
+        "response": {
+          "id": "245358fa-7848-4820-9c05-58cd8164387d",
+          "status": "Conflict",
+          "code": 409,
+          "header": [
+            {
+              "key": "date",
+              "value": "Fri, 17 Oct 2025 03:00:47 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "32"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              100,
+              101,
+              116,
+              97,
+              105,
+              108,
+              34,
+              58,
+              34,
+              85,
+              115,
+              101,
+              114,
+              32,
+              97,
+              108,
+              114,
+              101,
+              97,
+              100,
+              121,
+              32,
+              101,
+              120,
+              105,
+              115,
+              116,
+              115,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 7,
+          "responseSize": 32
+        },
+        "id": "b456be83-f7b8-45c4-8b2c-47bfd7674ded"
+      },
+      {
+        "cursor": {
+          "ref": "0eb43a23-d4d1-4cb7-8919-12d9961bd921",
+          "length": 14,
+          "cycles": 1,
+          "position": 8,
+          "iteration": 0,
+          "httpRequestId": "6d8746fa-ab44-4556-afb8-448b3ba1d29c"
+        },
+        "item": {
+          "id": "38734aab-1f48-4d02-9165-3ceaa83c44e4",
+          "name": "Login (Customer)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"{{customerPassword}}\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "c95ac0b2-8462-4194-b2d1-ca83b1ecdc10",
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('accessToken', json.accessToken || '');",
+                  "pm.collectionVariables.set('refreshToken', json.refreshToken || '');"
+                ],
+                "_lastExecutionId": "a34da8f2-ed27-42fc-9360-f65f365855b9"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "id": "414ed4dc-b381-4bc8-879a-590ca8187fff",
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "if (pm.response.code === 200) {",
+                  "    const jsonData = pm.response.json();",
+                  "    if (jsonData.accessToken) {",
+                  "        pm.environment.set(\"accessToken\", jsonData.accessToken);",
+                  "        console.log(\"✓ Access token saved:\", jsonData.accessToken.substring(0, 20) + \"...\");",
+                  "    }",
+                  "    if (jsonData.refreshToken) {",
+                  "        pm.environment.set(\"refreshToken\", jsonData.refreshToken);",
+                  "    }",
+                  "    // Check if this is admin login",
+                  "    if (jsonData.user && jsonData.user.role === \"admin\") {",
+                  "        pm.environment.set(\"adminAccessToken\", jsonData.accessToken);",
+                  "        console.log(\"✓ Admin access token saved\");",
+                  "    }",
+                  "}"
+                ],
+                "_lastExecutionId": "bc9cf63a-44fc-44dd-b307-2fe16fde1cbc"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "id": "b782b7c0-ce4a-40ab-8745-5c1241fc3348",
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "if (pm.response.code === 200) {",
+                  "    const jsonData = pm.response.json();",
+                  "    if (jsonData.accessToken) {",
+                  "        pm.environment.set(\"accessToken\", jsonData.accessToken);",
+                  "        console.log(\"✓ Access token saved:\", jsonData.accessToken.substring(0, 20) + \"...\");",
+                  "    }",
+                  "    if (jsonData.refreshToken) {",
+                  "        pm.environment.set(\"refreshToken\", jsonData.refreshToken);",
+                  "    }",
+                  "    // Check if this is admin login",
+                  "    if (jsonData.user && jsonData.user.role === \"admin\") {",
+                  "        pm.environment.set(\"adminAccessToken\", jsonData.accessToken);",
+                  "        console.log(\"✓ Admin access token saved\");",
+                  "    }",
+                  "}"
+                ],
+                "_lastExecutionId": "f9dd71fa-ea8e-49a6-85a4-8ce2e552843f"
+              }
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "assertion": "Module general - Collection Status",
+            "skipped": false
+          },
+          {
+            "assertion": "Environment Variables Check",
+            "skipped": false
+          }
+        ],
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "4000",
+            "path": [
+              "api",
+              "auth",
+              "login"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "09e369c8-9bf7-4fde-9369-bd6e915512a2",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:4000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "63",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"email\": \"customer@test.com\",\n  \"password\": \"password123\"\n}"
+          }
+        },
+        "response": {
+          "id": "3f60f2e3-662a-4df6-8687-d195e9385d59",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "date",
+              "value": "Fri, 17 Oct 2025 03:00:47 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "385"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              76,
+              111,
+              103,
+              105,
+              110,
+              32,
+              115,
+              117,
+              99,
+              99,
+              101,
+              115,
+              115,
+              102,
+              117,
+              108,
+              34,
+              44,
+              34,
+              117,
+              115,
+              101,
+              114,
+              34,
+              58,
+              123,
+              34,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              117,
+              115,
+              101,
+              114,
+              95,
+              116,
+              101,
+              115,
+              116,
+              34,
+              44,
+              34,
+              101,
+              109,
+              97,
+              105,
+              108,
+              34,
+              58,
+              34,
+              99,
+              117,
+              115,
+              116,
+              111,
+              109,
+              101,
+              114,
+              64,
+              116,
+              101,
+              115,
+              116,
+              46,
+              99,
+              111,
+              109,
+              34,
+              44,
+              34,
+              102,
+              117,
+              108,
+              108,
+              78,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              84,
+              101,
+              115,
+              116,
+              32,
+              85,
+              115,
+              101,
+              114,
+              34,
+              44,
+              34,
+              114,
+              111,
+              108,
+              101,
+              34,
+              58,
+              34,
+              99,
+              117,
+              115,
+              116,
+              111,
+              109,
+              101,
+              114,
+              34,
+              125,
+              44,
+              34,
+              97,
+              99,
+              99,
+              101,
+              115,
+              115,
+              84,
+              111,
+              107,
+              101,
+              110,
+              34,
+              58,
+              34,
+              101,
+              121,
+              74,
+              104,
+              98,
+              71,
+              99,
+              105,
+              79,
+              105,
+              74,
+              73,
+              85,
+              122,
+              73,
+              49,
+              78,
+              105,
+              73,
+              115,
+              73,
+              110,
+              82,
+              53,
+              99,
+              67,
+              73,
+              54,
+              73,
+              107,
+              112,
+              88,
+              86,
+              67,
+              74,
+              57,
+              46,
+              101,
+              121,
+              74,
+              49,
+              99,
+              50,
+              86,
+              121,
+              88,
+              50,
+              108,
+              107,
+              73,
+              106,
+              111,
+              105,
+              100,
+              88,
+              78,
+              108,
+              99,
+              108,
+              57,
+              48,
+              90,
+              88,
+              78,
+              48,
+              73,
+              105,
+              119,
+              105,
+              90,
+              87,
+              49,
+              104,
+              97,
+              87,
+              119,
+              105,
+              79,
+              105,
+              74,
+              106,
+              100,
+              88,
+              78,
+              48,
+              98,
+              50,
+              49,
+              108,
+              99,
+              107,
+              66,
+              48,
+              90,
+              88,
+              78,
+              48,
+              76,
+              109,
+              78,
+              118,
+              98,
+              83,
+              73,
+              115,
+              73,
+              110,
+              74,
+              118,
+              98,
+              71,
+              85,
+              105,
+              79,
+              105,
+              74,
+              106,
+              100,
+              88,
+              78,
+              48,
+              98,
+              50,
+              49,
+              108,
+              99,
+              105,
+              73,
+              115,
+              73,
+              109,
+              86,
+              52,
+              99,
+              67,
+              73,
+              54,
+              77,
+              84,
+              99,
+              50,
+              77,
+              68,
+              99,
+              49,
+              78,
+              106,
+              81,
+              48,
+              79,
+              72,
+              48,
+              46,
+              117,
+              74,
+              72,
+              48,
+              84,
+              56,
+              113,
+              67,
+              85,
+              79,
+              53,
+              102,
+              111,
+              116,
+              83,
+              53,
+              112,
+              81,
+              118,
+              103,
+              108,
+              101,
+              57,
+              115,
+              67,
+              83,
+              118,
+              55,
+              80,
+              76,
+              75,
+              84,
+              88,
+              101,
+              109,
+              113,
+              87,
+              52,
+              48,
+              87,
+              113,
+              51,
+              107,
+              34,
+              44,
+              34,
+              114,
+              101,
+              102,
+              114,
+              101,
+              115,
+              104,
+              84,
+              111,
+              107,
+              101,
+              110,
+              34,
+              58,
+              34,
+              114,
+              101,
+              102,
+              114,
+              101,
+              115,
+              104,
+              95,
+              115,
+              67,
+              83,
+              118,
+              55,
+              80,
+              76,
+              75,
+              84,
+              88,
+              101,
+              109,
+              113,
+              87,
+              52,
+              48,
+              87,
+              113,
+              51,
+              107,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 3,
+          "responseSize": 385
+        },
+        "id": "38734aab-1f48-4d02-9165-3ceaa83c44e4"
+      },
+      {
+        "cursor": {
+          "ref": "7657bba8-80c5-44c7-88c6-2c772348f59d",
+          "length": 14,
+          "cycles": 1,
+          "position": 9,
+          "iteration": 0,
+          "httpRequestId": "dd9ccb15-70e3-48f2-a0e5-7d4e6f8c36dd"
+        },
+        "item": {
+          "id": "22e75988-929d-4b14-9cb8-a28d0a50f25e",
+          "name": "Me (Customer)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "e7c31ff0-0181-4e2a-8a4c-a51de259af42",
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "// Basic response validation",
+                  "if (pm.response.code < 400) {",
+                  "    console.log(\"✓ Request successful:\", pm.info.requestName);",
+                  "} else {",
+                  "    console.log(\"❌ Request failed:\", pm.info.requestName, \"Status:\", pm.response.code);",
+                  "}"
+                ],
+                "_lastExecutionId": "507cb366-01dd-4712-ad0f-9d3e5df2b496"
+              }
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "assertion": "Module general - Collection Status",
+            "skipped": false
+          },
+          {
+            "assertion": "Environment Variables Check",
+            "skipped": false
+          }
+        ],
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "4000",
+            "path": [
+              "api",
+              "auth",
+              "me"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoidXNlcl90ZXN0IiwiZW1haWwiOiJjdXN0b21lckB0ZXN0LmNvbSIsInJvbGUiOiJjdXN0b21lciIsImV4cCI6MTc2MDc1NjQ0OH0.uJH0T8qCUO5fotS5pQvgle9sCSv7PLKTXemqW40Wq3k"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "13ee1d82-bed9-47fa-89b0-1c1897c438e6",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:4000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "0a75cbbd-c214-44c5-8de9-1b22f103c15a",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "date",
+              "value": "Fri, 17 Oct 2025 03:00:47 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "91"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              117,
+              115,
+              101,
+              114,
+              34,
+              58,
+              123,
+              34,
+              95,
+              105,
+              100,
+              34,
+              58,
+              34,
+              117,
+              115,
+              101,
+              114,
+              95,
+              116,
+              101,
+              115,
+              116,
+              34,
+              44,
+              34,
+              101,
+              109,
+              97,
+              105,
+              108,
+              34,
+              58,
+              34,
+              97,
+              100,
+              109,
+              105,
+              110,
+              64,
+              116,
+              101,
+              115,
+              116,
+              46,
+              99,
+              111,
+              109,
+              34,
+              44,
+              34,
+              102,
+              117,
+              108,
+              108,
+              78,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              84,
+              101,
+              115,
+              116,
+              32,
+              85,
+              115,
+              101,
+              114,
+              34,
+              44,
+              34,
+              114,
+              111,
+              108,
+              101,
+              34,
+              58,
+              34,
+              97,
+              100,
+              109,
+              105,
+              110,
+              34,
+              125,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 4,
+          "responseSize": 91
+        },
+        "id": "22e75988-929d-4b14-9cb8-a28d0a50f25e"
+      },
+      {
+        "cursor": {
+          "ref": "88d047f7-3e86-4751-95cd-216ef3d258a1",
+          "length": 14,
+          "cycles": 1,
+          "position": 10,
+          "iteration": 0,
+          "httpRequestId": "5c98b1ac-b584-460a-b28d-b1ab32cea18e"
+        },
+        "item": {
+          "id": "2f56e30e-fea3-4f3b-a661-1c74722e4c76",
+          "name": "Create Product (Admin)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "products"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminAccessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Acme Wireless Headphones\",\n  \"description\": \"Noise-cancelling over-ear Bluetooth headphones.\",\n  \"price\": 129.99,\n  \"stock\": 50,\n  \"category\": \"electronics\",\n  \"images\": [\"https://picsum.photos/seed/headphones/800/600\"]\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "type": "string",
+                  "value": "{{accessToken}}",
+                  "key": "token"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "d730e60a-f047-4d37-99fe-82a46f272f64",
+                "type": "text/javascript",
+                "packages": {},
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.product && json.product._id) pm.collectionVariables.set('productId', json.product._id);"
+                ],
+                "_lastExecutionId": "d82fb4ea-fd9d-4436-9239-96578ad26fd5"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "id": "3b28b53d-909d-483c-91da-7e831bb3bcb1",
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "if (pm.response.code === 201) {",
+                  "    const jsonData = pm.response.json();",
+                  "    if (jsonData.product && jsonData.product._id) {",
+                  "        pm.environment.set(\"productId\", jsonData.product._id);",
+                  "        console.log(\"✓ Product created, ID saved:\", jsonData.product._id);",
+                  "    }",
+                  "}"
+                ],
+                "_lastExecutionId": "6528552f-6e4f-479b-b74d-42e0c359147a"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "id": "ddc3d1cd-405b-4d78-ab6c-075b0b984249",
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "if (pm.response.code === 201) {",
+                  "    const jsonData = pm.response.json();",
+                  "    if (jsonData.product && jsonData.product._id) {",
+                  "        pm.environment.set(\"productId\", jsonData.product._id);",
+                  "        console.log(\"✓ Product created, ID saved:\", jsonData.product._id);",
+                  "    }",
+                  "}"
+                ],
+                "_lastExecutionId": "872e771a-138d-4457-a860-9ecb0bcdb641"
+              }
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "assertion": "Module general - Collection Status",
+            "skipped": false
+          },
+          {
+            "assertion": "Environment Variables Check",
+            "skipped": false
+          }
+        ],
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "4000",
+            "path": [
+              "api",
+              "products"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoidXNlcl90ZXN0IiwiZW1haWwiOiJjdXN0b21lckB0ZXN0LmNvbSIsInJvbGUiOiJjdXN0b21lciIsImV4cCI6MTc2MDc1NjQ0OH0.uJH0T8qCUO5fotS5pQvgle9sCSv7PLKTXemqW40Wq3k",
+              "system": true
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "1f0dd45f-515c-46e8-866a-538cebd712cf",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:4000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "235",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"title\": \"Acme Wireless Headphones\",\n  \"description\": \"Noise-cancelling over-ear Bluetooth headphones.\",\n  \"price\": 129.99,\n  \"stock\": 50,\n  \"category\": \"electronics\",\n  \"images\": [\"https://picsum.photos/seed/headphones/800/600\"]\n}"
+          },
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "type": "string",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoidXNlcl90ZXN0IiwiZW1haWwiOiJjdXN0b21lckB0ZXN0LmNvbSIsInJvbGUiOiJjdXN0b21lciIsImV4cCI6MTc2MDc1NjQ0OH0.uJH0T8qCUO5fotS5pQvgle9sCSv7PLKTXemqW40Wq3k",
+                "key": "token"
+              }
+            ]
+          }
+        },
+        "response": {
+          "id": "1c8db0c9-03c2-4cdb-a518-84c5fb69a1cf",
+          "status": "Forbidden",
+          "code": 403,
+          "header": [
+            {
+              "key": "date",
+              "value": "Fri, 17 Oct 2025 03:00:47 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "34"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              100,
+              101,
+              116,
+              97,
+              105,
+              108,
+              34,
+              58,
+              34,
+              65,
+              100,
+              109,
+              105,
+              110,
+              32,
+              97,
+              99,
+              99,
+              101,
+              115,
+              115,
+              32,
+              114,
+              101,
+              113,
+              117,
+              105,
+              114,
+              101,
+              100,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 5,
+          "responseSize": 34
+        },
+        "id": "2f56e30e-fea3-4f3b-a661-1c74722e4c76"
+      },
+      {
+        "cursor": {
+          "ref": "2a6799bf-047a-438f-976b-31b6390cb92d",
+          "length": 14,
+          "cycles": 1,
+          "position": 11,
+          "iteration": 0,
+          "httpRequestId": "f55baf73-a9b4-4f57-b44a-71e5a621c981"
+        },
+        "item": {
+          "id": "a183fd83-9746-4b06-9a5b-67ffb442ec6d",
+          "name": "Get Product (Public)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "products",
+                "{{productId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "eb6d50c0-135b-4804-b197-0a997e84e060",
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "// Basic response validation",
+                  "if (pm.response.code < 400) {",
+                  "    console.log(\"✓ Request successful:\", pm.info.requestName);",
+                  "} else {",
+                  "    console.log(\"❌ Request failed:\", pm.info.requestName, \"Status:\", pm.response.code);",
+                  "}"
+                ],
+                "_lastExecutionId": "e4b72260-bd96-489c-9291-a2e2565af8cb"
+              }
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "assertion": "Module general - Collection Status",
+            "skipped": false
+          },
+          {
+            "assertion": "Environment Variables Check",
+            "skipped": false
+          }
+        ],
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "4000",
+            "path": [
+              "api",
+              "products",
+              "prod1"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "e4bdbda5-c68d-49ec-b155-66a83c0df1c3",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:4000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "56214d6f-1567-4f72-aa1e-bab8eac1c3c5",
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "date",
+              "value": "Fri, 17 Oct 2025 03:00:47 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "30"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              100,
+              101,
+              116,
+              97,
+              105,
+              108,
+              34,
+              58,
+              34,
+              80,
+              114,
+              111,
+              100,
+              117,
+              99,
+              116,
+              32,
+              110,
+              111,
+              116,
+              32,
+              102,
+              111,
+              117,
+              110,
+              100,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 6,
+          "responseSize": 30
+        },
+        "id": "a183fd83-9746-4b06-9a5b-67ffb442ec6d"
+      },
+      {
+        "cursor": {
+          "ref": "9eca5ba3-036a-44b0-ba4d-ba2dbcbb3def",
+          "length": 14,
+          "cycles": 1,
+          "position": 12,
+          "iteration": 0,
+          "httpRequestId": "92413453-a63c-4275-8c7b-0c953ef350d1"
+        },
+        "item": {
+          "id": "c1e9352c-7f11-4bfc-b021-2ea4e451bb45",
+          "name": "Update Product (Admin)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "products",
+                "{{productId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminAccessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 119.99,\n  \"stock\": 45\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "93b517c1-00cc-41b2-aca9-0619f180ab4c",
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "// Basic response validation",
+                  "if (pm.response.code < 400) {",
+                  "    console.log(\"✓ Request successful:\", pm.info.requestName);",
+                  "} else {",
+                  "    console.log(\"❌ Request failed:\", pm.info.requestName, \"Status:\", pm.response.code);",
+                  "}"
+                ],
+                "_lastExecutionId": "f9b9e6cd-fc9f-4a93-a08f-dc336b124dc6"
+              }
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "assertion": "Module general - Collection Status",
+            "skipped": false
+          },
+          {
+            "assertion": "Environment Variables Check",
+            "skipped": false
+          }
+        ],
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "4000",
+            "path": [
+              "api",
+              "products",
+              "prod1"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoidXNlcl90ZXN0IiwiZW1haWwiOiJhZG1pbkB0ZXN0LmNvbSIsInJvbGUiOiJhZG1pbiIsImV4cCI6MTc2MDc1NjQ0N30.aOwqbMr_dHpOReDckDveC1Po6CIaXeXGxuKiSMrrZmo"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "42b0308c-e73e-4798-ac62-7dd316fafc6e",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:4000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "36",
+              "system": true
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"price\": 119.99,\n  \"stock\": 45\n}"
+          }
+        },
+        "response": {
+          "id": "e1294b58-197d-41f4-b405-e6b09aaac3be",
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "date",
+              "value": "Fri, 17 Oct 2025 03:00:48 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "30"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              100,
+              101,
+              116,
+              97,
+              105,
+              108,
+              34,
+              58,
+              34,
+              80,
+              114,
+              111,
+              100,
+              117,
+              99,
+              116,
+              32,
+              110,
+              111,
+              116,
+              32,
+              102,
+              111,
+              117,
+              110,
+              100,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 5,
+          "responseSize": 30
+        },
+        "id": "c1e9352c-7f11-4bfc-b021-2ea4e451bb45"
+      },
+      {
+        "cursor": {
+          "ref": "b1a71885-10d9-4a9c-a528-e83708174e34",
+          "length": 14,
+          "cycles": 1,
+          "position": 13,
+          "iteration": 0,
+          "httpRequestId": "e0097912-6ddc-4ba4-92dd-4f9c2ffa26da"
+        },
+        "item": {
+          "id": "465e3f3d-a3be-4541-8321-cb4679a4292e",
+          "name": "Delete Product (Admin)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "products",
+                "{{productId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminAccessToken}}"
+              }
+            ],
+            "method": "DELETE"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "bc6b9ecb-2ce8-4dc6-96e6-40f6e0f7029a",
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "// Basic response validation",
+                  "if (pm.response.code < 400) {",
+                  "    console.log(\"✓ Request successful:\", pm.info.requestName);",
+                  "} else {",
+                  "    console.log(\"❌ Request failed:\", pm.info.requestName, \"Status:\", pm.response.code);",
+                  "}"
+                ],
+                "_lastExecutionId": "8a837bd1-c2e2-48c3-a51a-6e67eaf8bd2e"
+              }
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "assertion": "Module general - Collection Status",
+            "skipped": false
+          },
+          {
+            "assertion": "Environment Variables Check",
+            "skipped": false
+          }
+        ],
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "4000",
+            "path": [
+              "api",
+              "products",
+              "prod1"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoidXNlcl90ZXN0IiwiZW1haWwiOiJhZG1pbkB0ZXN0LmNvbSIsInJvbGUiOiJhZG1pbiIsImV4cCI6MTc2MDc1NjQ0N30.aOwqbMr_dHpOReDckDveC1Po6CIaXeXGxuKiSMrrZmo"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "02a6e5c2-7fba-4402-83f2-84c614c02031",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:4000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "DELETE"
+        },
+        "response": {
+          "id": "2fdd3b0a-059e-45a6-bfe1-b2b20ad1310f",
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "date",
+              "value": "Fri, 17 Oct 2025 03:00:48 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "30"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              100,
+              101,
+              116,
+              97,
+              105,
+              108,
+              34,
+              58,
+              34,
+              80,
+              114,
+              111,
+              100,
+              117,
+              99,
+              116,
+              32,
+              110,
+              111,
+              116,
+              32,
+              102,
+              111,
+              117,
+              110,
+              100,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 4,
+          "responseSize": 30
+        },
+        "id": "465e3f3d-a3be-4541-8321-cb4679a4292e"
+      }
+    ],
+    "transfers": {
+      "responseTotal": 2162
+    },
+    "failures": [],
+    "error": null
+  }
+}

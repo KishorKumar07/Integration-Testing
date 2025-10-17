@@ -1,0 +1,118 @@
+{
+  "session_id": "ed77db94-bc48-4673-a4ef-08799604248f",
+  "timestamp": "2025-10-17T07:04:00.672448",
+  "summary": {
+    "total_modules": 3,
+    "completed_modules": 0,
+    "failed_modules": 3,
+    "partial_modules": 0,
+    "total_requests": 0,
+    "total_passed_requests": 0,
+    "total_failed_requests": 0,
+    "total_duration_seconds": 0.067429,
+    "success_rate_percentage": 0,
+    "module_success_rate_percentage": 0.0
+  },
+  "ai_analysis": {
+    "analysis_summary": "AI Analysis Summary:\n- Total modules identified: 3\n- Total requests: 24\n- Modules with dependencies: 0\n- Estimated total execution time: 120 seconds\n\nModule Details:\n- product: 5 requests\n- order: 5 requests\n- general: 14 requests",
+    "module_flows": [
+      {
+        "module_name": "product",
+        "description": "Module for product related functionality",
+        "requests": [
+          "Create Product (Admin)",
+          "List Products (Public)",
+          "Get Product (Public)",
+          "Update Product (Admin)",
+          "Delete Product (Admin)"
+        ],
+        "dependencies": [],
+        "estimated_duration": 25
+      },
+      {
+        "module_name": "order",
+        "description": "Module for order related functionality",
+        "requests": [
+          "List Products (Public)",
+          "Create Order (Customer)",
+          "My Orders (Customer)",
+          "List Orders (Admin)",
+          "Update Order Status (Admin)"
+        ],
+        "dependencies": [],
+        "estimated_duration": 25
+      },
+      {
+        "module_name": "general",
+        "description": "General API requests",
+        "requests": [
+          "Register (Customer)",
+          "Login (Customer)",
+          "Me (Customer)",
+          "Create Order (Customer)",
+          "My Orders (Customer)",
+          "List Orders (Admin)",
+          "Update Order Status (Admin)",
+          "Register (Customer)",
+          "Login (Customer)",
+          "Me (Customer)",
+          "Create Product (Admin)",
+          "Get Product (Public)",
+          "Update Product (Admin)",
+          "Delete Product (Admin)"
+        ],
+        "dependencies": [],
+        "estimated_duration": 70
+      }
+    ]
+  },
+  "module_results": [
+    {
+      "module_name": "product",
+      "collection_path": "sub_collections/ed77db94-bc48-4673-a4ef-08799604248f_product_collection.json",
+      "status": "failed",
+      "start_time": "2025-10-17T07:04:00.481386",
+      "end_time": "2025-10-17T07:04:00.503577",
+      "duration_seconds": 0.022191,
+      "total_requests": 0,
+      "passed_requests": 0,
+      "failed_requests": 0,
+      "success_rate": 0,
+      "test_results": [],
+      "error_message": "[WinError 2] The system cannot find the file specified",
+      "newman_output_preview": null
+    },
+    {
+      "module_name": "order",
+      "collection_path": "sub_collections/ed77db94-bc48-4673-a4ef-08799604248f_order_collection.json",
+      "status": "failed",
+      "start_time": "2025-10-17T07:04:00.515480",
+      "end_time": "2025-10-17T07:04:00.543065",
+      "duration_seconds": 0.027585,
+      "total_requests": 0,
+      "passed_requests": 0,
+      "failed_requests": 0,
+      "success_rate": 0,
+      "test_results": [],
+      "error_message": "[WinError 2] The system cannot find the file specified",
+      "newman_output_preview": null
+    },
+    {
+      "module_name": "general",
+      "collection_path": "sub_collections/ed77db94-bc48-4673-a4ef-08799604248f_general_collection.json",
+      "status": "failed",
+      "start_time": "2025-10-17T07:04:00.557619",
+      "end_time": "2025-10-17T07:04:00.575272",
+      "duration_seconds": 0.017653,
+      "total_requests": 0,
+      "passed_requests": 0,
+      "failed_requests": 0,
+      "success_rate": 0,
+      "test_results": [],
+      "error_message": "[WinError 2] The system cannot find the file specified",
+      "newman_output_preview": null
+    }
+  ],
+  "failed_requests": [],
+  "performance_metrics": {}
+}

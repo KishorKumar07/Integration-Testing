@@ -1,0 +1,197 @@
+{
+  "session_id": "eec07537-cead-4d97-9ffd-14c27eca0c52",
+  "timestamp": "2025-10-17T08:03:53.755378",
+  "summary": {
+    "total_modules": 3,
+    "completed_modules": 0,
+    "failed_modules": 0,
+    "partial_modules": 3,
+    "total_requests": 3,
+    "total_passed_requests": 0,
+    "total_failed_requests": 3,
+    "total_duration_seconds": 5.280339,
+    "success_rate_percentage": 0.0,
+    "module_success_rate_percentage": 0.0
+  },
+  "ai_analysis": {
+    "analysis_summary": "AI Analysis Summary:\n- Total modules identified: 3\n- Total requests: 24\n- Modules with dependencies: 0\n- Estimated total execution time: 120 seconds\n\nModule Details:\n- product: 5 requests\n- order: 5 requests\n- general: 14 requests",
+    "module_flows": [
+      {
+        "module_name": "product",
+        "description": "Module for product related functionality",
+        "requests": [
+          "Create Product (Admin)",
+          "List Products (Public)",
+          "Get Product (Public)",
+          "Update Product (Admin)",
+          "Delete Product (Admin)"
+        ],
+        "dependencies": [],
+        "estimated_duration": 25
+      },
+      {
+        "module_name": "order",
+        "description": "Module for order related functionality",
+        "requests": [
+          "List Products (Public)",
+          "Create Order (Customer)",
+          "My Orders (Customer)",
+          "List Orders (Admin)",
+          "Update Order Status (Admin)"
+        ],
+        "dependencies": [],
+        "estimated_duration": 25
+      },
+      {
+        "module_name": "general",
+        "description": "General API requests",
+        "requests": [
+          "Register (Customer)",
+          "Login (Customer)",
+          "Me (Customer)",
+          "Create Order (Customer)",
+          "My Orders (Customer)",
+          "List Orders (Admin)",
+          "Update Order Status (Admin)",
+          "Register (Customer)",
+          "Login (Customer)",
+          "Me (Customer)",
+          "Create Product (Admin)",
+          "Get Product (Public)",
+          "Update Product (Admin)",
+          "Delete Product (Admin)"
+        ],
+        "dependencies": [],
+        "estimated_duration": 70
+      }
+    ]
+  },
+  "module_results": [
+    {
+      "module_name": "product",
+      "collection_path": "sub_collections/eec07537-cead-4d97-9ffd-14c27eca0c52_product_collection.json",
+      "status": "partial",
+      "start_time": "2025-10-17T08:03:48.457030",
+      "end_time": "2025-10-17T08:03:50.319349",
+      "duration_seconds": 1.862319,
+      "total_requests": 1,
+      "passed_requests": 0,
+      "failed_requests": 1,
+      "success_rate": 0.0,
+      "test_results": [
+        {
+          "request_name": "Create Product (Admin)",
+          "status": "failed",
+          "response_code": null,
+          "response_time_ms": null,
+          "assertions": [
+            {
+              "assertion": "Module product - Collection Status",
+              "skipped": false,
+              "error": {}
+            },
+            {
+              "assertion": "Environment Variables Check",
+              "skipped": false,
+              "error": {}
+            }
+          ],
+          "error_message": "{'errno': -4078, 'code': 'ECONNREFUSED', 'syscall': 'connect', 'address': '127.0.0.1', 'port': 4000}"
+        }
+      ],
+      "error_message": null,
+      "newman_output_preview": null
+    },
+    {
+      "module_name": "order",
+      "collection_path": "sub_collections/eec07537-cead-4d97-9ffd-14c27eca0c52_order_collection.json",
+      "status": "partial",
+      "start_time": "2025-10-17T08:03:50.329356",
+      "end_time": "2025-10-17T08:03:52.121686",
+      "duration_seconds": 1.79233,
+      "total_requests": 1,
+      "passed_requests": 0,
+      "failed_requests": 1,
+      "success_rate": 0.0,
+      "test_results": [
+        {
+          "request_name": "List Products (Public)",
+          "status": "failed",
+          "response_code": null,
+          "response_time_ms": null,
+          "assertions": [
+            {
+              "assertion": "Module order - Collection Status",
+              "skipped": false,
+              "error": {}
+            },
+            {
+              "assertion": "Environment Variables Check",
+              "skipped": false,
+              "error": {}
+            }
+          ],
+          "error_message": "{'errno': -4078, 'code': 'ECONNREFUSED', 'syscall': 'connect', 'address': '127.0.0.1', 'port': 4000}"
+        }
+      ],
+      "error_message": null,
+      "newman_output_preview": null
+    },
+    {
+      "module_name": "general",
+      "collection_path": "sub_collections/eec07537-cead-4d97-9ffd-14c27eca0c52_general_collection.json",
+      "status": "partial",
+      "start_time": "2025-10-17T08:03:52.123687",
+      "end_time": "2025-10-17T08:03:53.749377",
+      "duration_seconds": 1.62569,
+      "total_requests": 1,
+      "passed_requests": 0,
+      "failed_requests": 1,
+      "success_rate": 0.0,
+      "test_results": [
+        {
+          "request_name": "Register (Customer)",
+          "status": "failed",
+          "response_code": null,
+          "response_time_ms": null,
+          "assertions": [
+            {
+              "assertion": "Module general - Collection Status",
+              "skipped": false,
+              "error": {}
+            },
+            {
+              "assertion": "Environment Variables Check",
+              "skipped": false,
+              "error": {}
+            }
+          ],
+          "error_message": "{'errno': -4078, 'code': 'ECONNREFUSED', 'syscall': 'connect', 'address': '127.0.0.1', 'port': 4000}"
+        }
+      ],
+      "error_message": null,
+      "newman_output_preview": null
+    }
+  ],
+  "failed_requests": [
+    {
+      "module": "product",
+      "request_name": "Create Product (Admin)",
+      "error_message": "{'errno': -4078, 'code': 'ECONNREFUSED', 'syscall': 'connect', 'address': '127.0.0.1', 'port': 4000}",
+      "response_code": null
+    },
+    {
+      "module": "order",
+      "request_name": "List Products (Public)",
+      "error_message": "{'errno': -4078, 'code': 'ECONNREFUSED', 'syscall': 'connect', 'address': '127.0.0.1', 'port': 4000}",
+      "response_code": null
+    },
+    {
+      "module": "general",
+      "request_name": "Register (Customer)",
+      "error_message": "{'errno': -4078, 'code': 'ECONNREFUSED', 'syscall': 'connect', 'address': '127.0.0.1', 'port': 4000}",
+      "response_code": null
+    }
+  ],
+  "performance_metrics": {}
+}

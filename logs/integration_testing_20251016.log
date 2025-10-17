@@ -1,0 +1,56 @@
+2025-10-16 23:45:38 - root - INFO - Logging configured - Level: INFO, File: logs/integration_testing_20251016.log
+2025-10-16 23:46:00 - root - INFO - Logging configured - Level: INFO, File: logs/integration_testing_20251016.log
+2025-10-16 23:46:42 - root - INFO - Logging configured - Level: INFO, File: logs/integration_testing_20251016.log
+2025-10-16 23:46:42 - __main__ - INFO - Application started - directories created
+2025-10-16 23:49:13 - __main__ - INFO - Starting new testing session: 9437abad-db68-4f7e-afef-f3e8fac3bebc
+2025-10-16 23:49:13 - utils.file_manager - INFO - File saved: uploads\9437abad-db68-4f7e-afef-f3e8fac3bebc_collection.json
+2025-10-16 23:49:13 - utils.file_manager - INFO - File saved: uploads\9437abad-db68-4f7e-afef-f3e8fac3bebc_frd.txt
+2025-10-16 23:49:13 - __main__ - INFO - Files uploaded: uploads\9437abad-db68-4f7e-afef-f3e8fac3bebc_collection.json, uploads\9437abad-db68-4f7e-afef-f3e8fac3bebc_frd.txt
+2025-10-16 23:49:13 - utils.file_manager - INFO - JSON file loaded: uploads\9437abad-db68-4f7e-afef-f3e8fac3bebc_collection.json
+2025-10-16 23:49:13 - utils.file_manager - ERROR - Error loading text file uploads\9437abad-db68-4f7e-afef-f3e8fac3bebc_frd.txt: 'utf-8' codec can't decode byte 0xd3 in position 10: invalid continuation byte
+2025-10-16 23:49:13 - __main__ - ERROR - Error in testing session 9437abad-db68-4f7e-afef-f3e8fac3bebc: 'utf-8' codec can't decode byte 0xd3 in position 10: invalid continuation byte
+2025-10-16 23:49:53 - __main__ - INFO - Application shutting down
+2025-10-16 23:57:18 - root - INFO - Logging configured - Level: INFO, File: logs/integration_testing_20251016.log
+2025-10-16 23:57:18 - __main__ - INFO - Application started - directories created
+2025-10-16 23:57:24 - __main__ - INFO - Starting new testing session: fc5d2d5e-b4a2-4f58-912e-3e410d2c572c
+2025-10-16 23:57:24 - utils.file_manager - INFO - File saved: uploads\fc5d2d5e-b4a2-4f58-912e-3e410d2c572c_collection.json
+2025-10-16 23:57:24 - utils.file_manager - INFO - File saved: uploads\fc5d2d5e-b4a2-4f58-912e-3e410d2c572c_frd.txt
+2025-10-16 23:57:24 - __main__ - INFO - Files uploaded: uploads\fc5d2d5e-b4a2-4f58-912e-3e410d2c572c_collection.json, uploads\fc5d2d5e-b4a2-4f58-912e-3e410d2c572c_frd.txt
+2025-10-16 23:57:24 - utils.file_manager - INFO - JSON file loaded: uploads\fc5d2d5e-b4a2-4f58-912e-3e410d2c572c_collection.json
+2025-10-16 23:57:24 - utils.file_manager - WARNING - File uploads\fc5d2d5e-b4a2-4f58-912e-3e410d2c572c_frd.txt appears to be a PDF. Consider using a PDF parser for better text extraction.
+2025-10-16 23:57:24 - utils.file_manager - WARNING - Failed to decode uploads\fc5d2d5e-b4a2-4f58-912e-3e410d2c572c_frd.txt with utf-8 encoding, trying next...
+2025-10-16 23:57:24 - utils.file_manager - WARNING - Failed to decode uploads\fc5d2d5e-b4a2-4f58-912e-3e410d2c572c_frd.txt with utf-8-sig encoding, trying next...
+2025-10-16 23:57:24 - utils.file_manager - WARNING - Failed to decode uploads\fc5d2d5e-b4a2-4f58-912e-3e410d2c572c_frd.txt with windows-1252 encoding, trying next...
+2025-10-16 23:57:24 - utils.file_manager - INFO - Text file loaded with latin-1 encoding: uploads\fc5d2d5e-b4a2-4f58-912e-3e410d2c572c_frd.txt
+2025-10-16 23:57:24 - __main__ - INFO - Starting AI analysis...
+2025-10-16 23:57:24 - services.ai_analyzer - INFO - Starting AI analysis for session: fc5d2d5e-b4a2-4f58-912e-3e410d2c572c
+2025-10-16 23:57:24 - services.ai_analyzer - INFO - Extracted 12 requests from collection
+2025-10-16 23:57:24 - services.ai_analyzer - INFO - Identified 2 modules from FRD
+2025-10-16 23:57:24 - services.ai_analyzer - INFO - Grouped requests into 3 module flows
+2025-10-16 23:57:24 - services.ai_analyzer - INFO - Saved sub-collection: sub_collections/fc5d2d5e-b4a2-4f58-912e-3e410d2c572c_product_collection.json
+2025-10-16 23:57:24 - services.ai_analyzer - INFO - Saved sub-collection: sub_collections/fc5d2d5e-b4a2-4f58-912e-3e410d2c572c_order_collection.json
+2025-10-16 23:57:24 - services.ai_analyzer - INFO - Saved sub-collection: sub_collections/fc5d2d5e-b4a2-4f58-912e-3e410d2c572c_general_collection.json
+2025-10-16 23:57:24 - services.ai_analyzer - INFO - AI analysis completed for session: fc5d2d5e-b4a2-4f58-912e-3e410d2c572c
+2025-10-16 23:57:24 - __main__ - INFO - Starting Newman execution...
+2025-10-16 23:57:24 - services.newman_executor - INFO - Starting Newman execution for session: fc5d2d5e-b4a2-4f58-912e-3e410d2c572c
+2025-10-16 23:57:24 - services.newman_executor - INFO - Created environment file: temp_env_fc5d2d5e-b4a2-4f58-912e-3e410d2c572c.json
+2025-10-16 23:57:24 - services.newman_executor - INFO - Executing module: product
+2025-10-16 23:57:24 - services.newman_executor - INFO - Running Newman command: newman run sub_collections/fc5d2d5e-b4a2-4f58-912e-3e410d2c572c_product_collection.json -e temp_env_fc5d2d5e-b4a2-4f58-912e-3e410d2c572c.json --reporters json --reporter-json-export reports/json/fc5d2d5e-b4a2-4f58-912e-3e410d2c572c_product_newman.json --timeout-request 30000 --timeout-script 10000 --bail --verbose
+2025-10-16 23:57:24 - services.newman_executor - ERROR - Error executing module product: [WinError 2] The system cannot find the file specified
+2025-10-16 23:57:24 - services.newman_executor - WARNING - Module product execution failed: [WinError 2] The system cannot find the file specified
+2025-10-16 23:57:24 - services.newman_executor - INFO - Executing module: order
+2025-10-16 23:57:24 - services.newman_executor - INFO - Running Newman command: newman run sub_collections/fc5d2d5e-b4a2-4f58-912e-3e410d2c572c_order_collection.json -e temp_env_fc5d2d5e-b4a2-4f58-912e-3e410d2c572c.json --reporters json --reporter-json-export reports/json/fc5d2d5e-b4a2-4f58-912e-3e410d2c572c_order_newman.json --timeout-request 30000 --timeout-script 10000 --bail --verbose
+2025-10-16 23:57:24 - services.newman_executor - ERROR - Error executing module order: [WinError 2] The system cannot find the file specified
+2025-10-16 23:57:24 - services.newman_executor - WARNING - Module order execution failed: [WinError 2] The system cannot find the file specified
+2025-10-16 23:57:24 - services.newman_executor - INFO - Executing module: general
+2025-10-16 23:57:24 - services.newman_executor - INFO - Running Newman command: newman run sub_collections/fc5d2d5e-b4a2-4f58-912e-3e410d2c572c_general_collection.json -e temp_env_fc5d2d5e-b4a2-4f58-912e-3e410d2c572c.json --reporters json --reporter-json-export reports/json/fc5d2d5e-b4a2-4f58-912e-3e410d2c572c_general_newman.json --timeout-request 30000 --timeout-script 10000 --bail --verbose
+2025-10-16 23:57:24 - services.newman_executor - ERROR - Error executing module general: [WinError 2] The system cannot find the file specified
+2025-10-16 23:57:24 - services.newman_executor - WARNING - Module general execution failed: [WinError 2] The system cannot find the file specified
+2025-10-16 23:57:24 - services.newman_executor - INFO - Newman execution completed for session: fc5d2d5e-b4a2-4f58-912e-3e410d2c572c
+2025-10-16 23:57:24 - services.newman_executor - INFO - Cleaned up temp file: temp_env_fc5d2d5e-b4a2-4f58-912e-3e410d2c572c.json
+2025-10-16 23:57:24 - __main__ - INFO - Generating reports...
+2025-10-16 23:57:24 - services.report_generator - INFO - Generating reports for session: fc5d2d5e-b4a2-4f58-912e-3e410d2c572c
+2025-10-16 23:57:24 - services.report_generator - INFO - JSON report saved: reports/json/fc5d2d5e-b4a2-4f58-912e-3e410d2c572c_report.json
+2025-10-16 23:57:24 - services.report_generator - INFO - PDF report saved: reports/pdf/fc5d2d5e-b4a2-4f58-912e-3e410d2c572c_report.pdf
+2025-10-16 23:57:24 - services.report_generator - INFO - Reports generated successfully for session: fc5d2d5e-b4a2-4f58-912e-3e410d2c572c
+2025-10-16 23:57:24 - __main__ - INFO - Testing session completed: fc5d2d5e-b4a2-4f58-912e-3e410d2c572c

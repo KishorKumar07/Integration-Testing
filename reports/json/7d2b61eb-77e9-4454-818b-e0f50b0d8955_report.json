@@ -1,0 +1,582 @@
+{
+  "session_id": "7d2b61eb-77e9-4454-818b-e0f50b0d8955",
+  "timestamp": "2025-10-17T08:15:13.713730",
+  "summary": {
+    "total_modules": 3,
+    "completed_modules": 3,
+    "failed_modules": 0,
+    "partial_modules": 0,
+    "total_requests": 24,
+    "total_passed_requests": 24,
+    "total_failed_requests": 0,
+    "total_duration_seconds": 11.454532,
+    "success_rate_percentage": 100.0,
+    "module_success_rate_percentage": 100.0
+  },
+  "ai_analysis": {
+    "analysis_summary": "AI Analysis Summary:\n- Total modules identified: 3\n- Total requests: 24\n- Modules with dependencies: 0\n- Estimated total execution time: 120 seconds\n\nModule Details:\n- product: 5 requests\n- order: 5 requests\n- general: 14 requests",
+    "module_flows": [
+      {
+        "module_name": "product",
+        "description": "Module for product related functionality",
+        "requests": [
+          "Create Product (Admin)",
+          "List Products (Public)",
+          "Get Product (Public)",
+          "Update Product (Admin)",
+          "Delete Product (Admin)"
+        ],
+        "dependencies": [],
+        "estimated_duration": 25
+      },
+      {
+        "module_name": "order",
+        "description": "Module for order related functionality",
+        "requests": [
+          "List Products (Public)",
+          "Create Order (Customer)",
+          "My Orders (Customer)",
+          "List Orders (Admin)",
+          "Update Order Status (Admin)"
+        ],
+        "dependencies": [],
+        "estimated_duration": 25
+      },
+      {
+        "module_name": "general",
+        "description": "General API requests",
+        "requests": [
+          "Register (Customer)",
+          "Login (Customer)",
+          "Me (Customer)",
+          "Create Order (Customer)",
+          "My Orders (Customer)",
+          "List Orders (Admin)",
+          "Update Order Status (Admin)",
+          "Register (Customer)",
+          "Login (Customer)",
+          "Me (Customer)",
+          "Create Product (Admin)",
+          "Get Product (Public)",
+          "Update Product (Admin)",
+          "Delete Product (Admin)"
+        ],
+        "dependencies": [],
+        "estimated_duration": 70
+      }
+    ]
+  },
+  "module_results": [
+    {
+      "module_name": "product",
+      "collection_path": "sub_collections/7d2b61eb-77e9-4454-818b-e0f50b0d8955_product_collection.json",
+      "status": "completed",
+      "start_time": "2025-10-17T08:15:02.241175",
+      "end_time": "2025-10-17T08:15:06.327820",
+      "duration_seconds": 4.086645,
+      "total_requests": 5,
+      "passed_requests": 5,
+      "failed_requests": 0,
+      "success_rate": 100.0,
+      "test_results": [
+        {
+          "request_name": "Create Product (Admin)",
+          "status": "passed",
+          "response_code": 401,
+          "response_time_ms": 377.0,
+          "assertions": [
+            {
+              "assertion": "Module product - Collection Status",
+              "skipped": false,
+              "error": {}
+            },
+            {
+              "assertion": "Environment Variables Check",
+              "skipped": false,
+              "error": {}
+            }
+          ],
+          "error_message": null
+        },
+        {
+          "request_name": "List Products (Public)",
+          "status": "passed",
+          "response_code": 200,
+          "response_time_ms": 190.0,
+          "assertions": [
+            {
+              "assertion": "Module product - Collection Status",
+              "skipped": false,
+              "error": {}
+            },
+            {
+              "assertion": "Environment Variables Check",
+              "skipped": false,
+              "error": {}
+            }
+          ],
+          "error_message": null
+        },
+        {
+          "request_name": "Get Product (Public)",
+          "status": "passed",
+          "response_code": 200,
+          "response_time_ms": 21.0,
+          "assertions": [
+            {
+              "assertion": "Module product - Collection Status",
+              "skipped": false,
+              "error": {}
+            },
+            {
+              "assertion": "Environment Variables Check",
+              "skipped": false,
+              "error": {}
+            }
+          ],
+          "error_message": null
+        },
+        {
+          "request_name": "Update Product (Admin)",
+          "status": "passed",
+          "response_code": 404,
+          "response_time_ms": 9.0,
+          "assertions": [
+            {
+              "assertion": "Module product - Collection Status",
+              "skipped": false,
+              "error": {}
+            },
+            {
+              "assertion": "Environment Variables Check",
+              "skipped": false,
+              "error": {}
+            }
+          ],
+          "error_message": null
+        },
+        {
+          "request_name": "Delete Product (Admin)",
+          "status": "passed",
+          "response_code": 404,
+          "response_time_ms": 8.0,
+          "assertions": [
+            {
+              "assertion": "Module product - Collection Status",
+              "skipped": false,
+              "error": {}
+            },
+            {
+              "assertion": "Environment Variables Check",
+              "skipped": false,
+              "error": {}
+            }
+          ],
+          "error_message": null
+        }
+      ],
+      "error_message": null,
+      "newman_output_preview": null
+    },
+    {
+      "module_name": "order",
+      "collection_path": "sub_collections/7d2b61eb-77e9-4454-818b-e0f50b0d8955_order_collection.json",
+      "status": "completed",
+      "start_time": "2025-10-17T08:15:06.332824",
+      "end_time": "2025-10-17T08:15:09.427636",
+      "duration_seconds": 3.094812,
+      "total_requests": 5,
+      "passed_requests": 5,
+      "failed_requests": 0,
+      "success_rate": 100.0,
+      "test_results": [
+        {
+          "request_name": "List Products (Public)",
+          "status": "passed",
+          "response_code": 200,
+          "response_time_ms": 68.0,
+          "assertions": [
+            {
+              "assertion": "Module order - Collection Status",
+              "skipped": false,
+              "error": {}
+            },
+            {
+              "assertion": "Environment Variables Check",
+              "skipped": false,
+              "error": {}
+            }
+          ],
+          "error_message": null
+        },
+        {
+          "request_name": "Create Order (Customer)",
+          "status": "passed",
+          "response_code": 401,
+          "response_time_ms": 31.0,
+          "assertions": [
+            {
+              "assertion": "Module order - Collection Status",
+              "skipped": false,
+              "error": {}
+            },
+            {
+              "assertion": "Environment Variables Check",
+              "skipped": false,
+              "error": {}
+            }
+          ],
+          "error_message": null
+        },
+        {
+          "request_name": "My Orders (Customer)",
+          "status": "passed",
+          "response_code": 401,
+          "response_time_ms": 11.0,
+          "assertions": [
+            {
+              "assertion": "Module order - Collection Status",
+              "skipped": false,
+              "error": {}
+            },
+            {
+              "assertion": "Environment Variables Check",
+              "skipped": false,
+              "error": {}
+            }
+          ],
+          "error_message": null
+        },
+        {
+          "request_name": "List Orders (Admin)",
+          "status": "passed",
+          "response_code": 401,
+          "response_time_ms": 8.0,
+          "assertions": [
+            {
+              "assertion": "Module order - Collection Status",
+              "skipped": false,
+              "error": {}
+            },
+            {
+              "assertion": "Environment Variables Check",
+              "skipped": false,
+              "error": {}
+            }
+          ],
+          "error_message": null
+        },
+        {
+          "request_name": "Update Order Status (Admin)",
+          "status": "passed",
+          "response_code": 404,
+          "response_time_ms": 13.0,
+          "assertions": [
+            {
+              "assertion": "Module order - Collection Status",
+              "skipped": false,
+              "error": {}
+            },
+            {
+              "assertion": "Environment Variables Check",
+              "skipped": false,
+              "error": {}
+            }
+          ],
+          "error_message": null
+        }
+      ],
+      "error_message": null,
+      "newman_output_preview": null
+    },
+    {
+      "module_name": "general",
+      "collection_path": "sub_collections/7d2b61eb-77e9-4454-818b-e0f50b0d8955_general_collection.json",
+      "status": "completed",
+      "start_time": "2025-10-17T08:15:09.433635",
+      "end_time": "2025-10-17T08:15:13.706710",
+      "duration_seconds": 4.273075,
+      "total_requests": 14,
+      "passed_requests": 14,
+      "failed_requests": 0,
+      "success_rate": 100.0,
+      "test_results": [
+        {
+          "request_name": "Register (Customer)",
+          "status": "passed",
+          "response_code": 201,
+          "response_time_ms": 207.0,
+          "assertions": [
+            {
+              "assertion": "Module general - Collection Status",
+              "skipped": false,
+              "error": {}
+            },
+            {
+              "assertion": "Environment Variables Check",
+              "skipped": false,
+              "error": {}
+            }
+          ],
+          "error_message": null
+        },
+        {
+          "request_name": "Login (Customer)",
+          "status": "passed",
+          "response_code": 200,
+          "response_time_ms": 74.0,
+          "assertions": [
+            {
+              "assertion": "Module general - Collection Status",
+              "skipped": false,
+              "error": {}
+            },
+            {
+              "assertion": "Environment Variables Check",
+              "skipped": false,
+              "error": {}
+            }
+          ],
+          "error_message": null
+        },
+        {
+          "request_name": "Me (Customer)",
+          "status": "passed",
+          "response_code": 200,
+          "response_time_ms": 9.0,
+          "assertions": [
+            {
+              "assertion": "Module general - Collection Status",
+              "skipped": false,
+              "error": {}
+            },
+            {
+              "assertion": "Environment Variables Check",
+              "skipped": false,
+              "error": {}
+            }
+          ],
+          "error_message": null
+        },
+        {
+          "request_name": "Create Order (Customer)",
+          "status": "passed",
+          "response_code": 400,
+          "response_time_ms": 7.0,
+          "assertions": [
+            {
+              "assertion": "Module general - Collection Status",
+              "skipped": false,
+              "error": {}
+            },
+            {
+              "assertion": "Environment Variables Check",
+              "skipped": false,
+              "error": {}
+            }
+          ],
+          "error_message": null
+        },
+        {
+          "request_name": "My Orders (Customer)",
+          "status": "passed",
+          "response_code": 200,
+          "response_time_ms": 15.0,
+          "assertions": [
+            {
+              "assertion": "Module general - Collection Status",
+              "skipped": false,
+              "error": {}
+            },
+            {
+              "assertion": "Environment Variables Check",
+              "skipped": false,
+              "error": {}
+            }
+          ],
+          "error_message": null
+        },
+        {
+          "request_name": "List Orders (Admin)",
+          "status": "passed",
+          "response_code": 401,
+          "response_time_ms": 4.0,
+          "assertions": [
+            {
+              "assertion": "Module general - Collection Status",
+              "skipped": false,
+              "error": {}
+            },
+            {
+              "assertion": "Environment Variables Check",
+              "skipped": false,
+              "error": {}
+            }
+          ],
+          "error_message": null
+        },
+        {
+          "request_name": "Update Order Status (Admin)",
+          "status": "passed",
+          "response_code": 404,
+          "response_time_ms": 4.0,
+          "assertions": [
+            {
+              "assertion": "Module general - Collection Status",
+              "skipped": false,
+              "error": {}
+            },
+            {
+              "assertion": "Environment Variables Check",
+              "skipped": false,
+              "error": {}
+            }
+          ],
+          "error_message": null
+        },
+        {
+          "request_name": "Register (Customer)",
+          "status": "passed",
+          "response_code": 409,
+          "response_time_ms": 14.0,
+          "assertions": [
+            {
+              "assertion": "Module general - Collection Status",
+              "skipped": false,
+              "error": {}
+            },
+            {
+              "assertion": "Environment Variables Check",
+              "skipped": false,
+              "error": {}
+            }
+          ],
+          "error_message": null
+        },
+        {
+          "request_name": "Login (Customer)",
+          "status": "passed",
+          "response_code": 200,
+          "response_time_ms": 70.0,
+          "assertions": [
+            {
+              "assertion": "Module general - Collection Status",
+              "skipped": false,
+              "error": {}
+            },
+            {
+              "assertion": "Environment Variables Check",
+              "skipped": false,
+              "error": {}
+            }
+          ],
+          "error_message": null
+        },
+        {
+          "request_name": "Me (Customer)",
+          "status": "passed",
+          "response_code": 200,
+          "response_time_ms": 12.0,
+          "assertions": [
+            {
+              "assertion": "Module general - Collection Status",
+              "skipped": false,
+              "error": {}
+            },
+            {
+              "assertion": "Environment Variables Check",
+              "skipped": false,
+              "error": {}
+            }
+          ],
+          "error_message": null
+        },
+        {
+          "request_name": "Create Product (Admin)",
+          "status": "passed",
+          "response_code": 403,
+          "response_time_ms": 5.0,
+          "assertions": [
+            {
+              "assertion": "Module general - Collection Status",
+              "skipped": false,
+              "error": {}
+            },
+            {
+              "assertion": "Environment Variables Check",
+              "skipped": false,
+              "error": {}
+            }
+          ],
+          "error_message": null
+        },
+        {
+          "request_name": "Get Product (Public)",
+          "status": "passed",
+          "response_code": 200,
+          "response_time_ms": 8.0,
+          "assertions": [
+            {
+              "assertion": "Module general - Collection Status",
+              "skipped": false,
+              "error": {}
+            },
+            {
+              "assertion": "Environment Variables Check",
+              "skipped": false,
+              "error": {}
+            }
+          ],
+          "error_message": null
+        },
+        {
+          "request_name": "Update Product (Admin)",
+          "status": "passed",
+          "response_code": 404,
+          "response_time_ms": 3.0,
+          "assertions": [
+            {
+              "assertion": "Module general - Collection Status",
+              "skipped": false,
+              "error": {}
+            },
+            {
+              "assertion": "Environment Variables Check",
+              "skipped": false,
+              "error": {}
+            }
+          ],
+          "error_message": null
+        },
+        {
+          "request_name": "Delete Product (Admin)",
+          "status": "passed",
+          "response_code": 404,
+          "response_time_ms": 2.0,
+          "assertions": [
+            {
+              "assertion": "Module general - Collection Status",
+              "skipped": false,
+              "error": {}
+            },
+            {
+              "assertion": "Environment Variables Check",
+              "skipped": false,
+              "error": {}
+            }
+          ],
+          "error_message": null
+        }
+      ],
+      "error_message": null,
+      "newman_output_preview": null
+    }
+  ],
+  "failed_requests": [],
+  "performance_metrics": {
+    "average_response_time_ms": 48.75,
+    "min_response_time_ms": 2.0,
+    "max_response_time_ms": 377.0,
+    "total_requests_with_timing": 24
+  }
+}
